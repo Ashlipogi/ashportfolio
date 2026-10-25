@@ -319,13 +319,13 @@ const handleSubmit = async (e: React.FormEvent) => {
         </div>
 
         {/* Footer */}
-        <footer className="py-6 mt-16 flex justify-center">
-          <div className="w-full mx-auto bg-white/10 border border-white/20 rounded-xl text-center text-gray-300 shadow-lg transition-all duration-300 hover:border-white/30 hover:scale-105">
-            <span className="block py-4 px-6 text-sm md:text-base font-medium">
-              © 2025 John Ashley Villanueva. All Rights Reserved.
-            </span>
-          </div>
-        </footer>
+<footer className="py-6 mt-16 flex justify-center">
+  <div className="w-full mx-auto bg-white/10 border border-white/20 rounded-xl text-center text-gray-300 shadow-lg transition-all duration-300 hover:border-white/30 hover:scale-105">
+    <span className="block py-4 px-6 text-sm md:text-base font-medium">
+      © {new Date().getFullYear()} John Ashley Villanueva. All Rights Reserved.
+    </span>
+  </div>
+</footer>
       </div>
     </section>
   );
