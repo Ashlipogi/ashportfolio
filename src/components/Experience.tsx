@@ -105,33 +105,6 @@ const Experience = () => {
       projectId: 0
     },
     {
-      title: 'RedShop - Affiliate Business Automation System',
-      subtitle: 'E-commerce Affiliate Product Management & Platform Integration',
-      period: '2024 - 2025',
-      description:
-        'A comprehensive affiliate business automation system designed to streamline the management and display of affiliate products. The system allows administrators to create, manage, and showcase affiliate products with integrated platform selection (TikTok & Shopee) for seamless e-commerce transitions.',
-      achievements: [
-        'Built secure admin authentication system with role-based access',
-        'Developed comprehensive product management dashboard with real-time statistics',
-        'Created dynamic product catalog with category filtering and search functionality',
-        'Implemented platform selection modal for TikTok and Shopee integration',
-        'Designed responsive frontend with gradient backgrounds and modern UI',
-        'Built product carousel with navigation controls and category organization',
-        'Integrated TikTok embed functionality for product demonstrations',
-        'Developed admin panel for adding, editing, and managing affiliate products'
-      ],
-      technologies: [
-        'PHP Native',
-        'HTML5',
-        'CSS3',
-        'MySQL Database',
-        'JavaScript',
-        'Responsive Design',
-      ],
-      hasProject: true,
-      projectId: 1
-    },
-    {
       title: 'Inventory Management System',
       subtitle: 'Comprehensive Stock Control & Warehouse Management Platform',
       period: '2024 - 2025',
@@ -385,7 +358,7 @@ const Experience = () => {
         }
       ]
     },
-    // RedShop Affiliate System Images
+
     {
       projectId: 1,
       categories: [

@@ -32,7 +32,10 @@ const About = () => {
     { id: 4, img: "/imgs/stack/4.jpg" },
     { id: 5, img: "/imgs/stack/5.jpg" },
     { id: 6, img: "/imgs/stack/6.jpg" },
-    { id: 7, img: "/imgs/stack/7.jpg" }
+    { id: 7, img: "/imgs/stack/7.jpg" },
+    { id: 8, img: "/imgs/stack/8.jpg" },
+    { id: 9, img: "/imgs/stack/9.jpg" }
+    
   ];
 
   const certifications = [
@@ -105,8 +108,7 @@ const About = () => {
               className="text-base md:text-lg text-gray-300 leading-relaxed"
               style={{ textAlign: 'justify' }}
             >
-              I'm a passionate mobile app and web developer with a Bachelor of Science in Information Technology (BSIT) degree and hands-on experience using React Native (Expo), React with TypeScript, Tailwind CSS, Laravel, PHP, and SQLite. I specialize in building end-to-end solutions — from sleek user interfaces to back-end systems like inventory, costing, and purchase order tools. Whether it's a business automation app or a responsive website, I deliver clean, scalable code and modern UI/UX design. I thrive on challenges and love turning ideas into fully functional, real-world applications.
-            </p>
+I am a motivated and detail-oriented IT professional with experience in web development and WordPress website customization. I have hands-on experience using WordPress and YOOtheme Builder to create responsive and user-friendly websites, along with skills in HTML, CSS, and modern development tools. I am a fast learner, adaptable, and committed to problem-solving, continuous learning, and delivering quality work. I aim to contribute my technical skills and creativity to a team while continuing to grow professionally in the IT industry.            </p>
 
             <div className="flex flex-wrap gap-3 md:gap-4">
               {['Problem Solver', 'Fast Learner', 'Team Player'].map((skill, index) => (
@@ -178,7 +180,7 @@ const About = () => {
 
           {/* Skills/Topics Covered - Using type as fallback */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {[cert.type, ...(cert.skills || [])].slice(0, 4).map((skill, i) => (
+            {[cert.type].map((skill, i) => (
               <span 
                 key={i} 
                 className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300"

@@ -63,10 +63,6 @@ He maintains a strong focus on **web development best practices** while continuo
 • Implemented real-time analytics, role-based access, and workflow automation  
 • Integrated inventory, transfers, and returns management
 
-**RedShop – E-commerce Platform** (2024–2025)  
-• Created affiliate e-commerce platform with PHP and MySQL  
-• Integrated TikTok/Shopee for product management  
-• Developed admin panel and dynamic product catalog
 
 Each project showcases his ability to combine technical precision with user-focused design.`
 },

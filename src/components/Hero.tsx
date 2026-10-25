@@ -38,10 +38,10 @@ useEffect(() => {
 
 useEffect(() => {
 const titles = [
-  "Aspiring Web Developer",
-  "Web Design Learner",
-  "Frontend Enthusiast",
-  "Backend Beginner"
+  "Web Developer",
+  "WordPress Developer",
+  "Front-End Developer",
+  "YOOtheme Pro\nSpecialist"
 ];
 
   let titleIndex = 0;
@@ -130,8 +130,9 @@ const scrollToExperience = () => {
             <div className={`text-left space-y-4 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
 
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                <span className="text-gray-300">Available for work</span>
+                {/* CHANGED: blue dot + new badge text */}
+                <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                <span className="text-gray-300">Currently working at Getmilk</span>
               </div>
               
               <div>
@@ -143,8 +144,9 @@ const scrollToExperience = () => {
 
               </div>
               
+              {/* CHANGED: new tagline */}
               <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-                Crafting digital experiences with clean code and innovative solutions
+                Building responsive, client-focused websites with WordPress, YOOtheme Pro, and clean code
               </p>
             </div>
           </div>
@@ -178,16 +180,17 @@ const scrollToExperience = () => {
             <div className={`text-right space-y-4 transition-all duration-700 ${visible ? 'animate-fade-in-right' : 'animate-fade-out-right'}`}>
 
               <div className="space-y-2">
-                <div className="text-2xl md:text-4xl text-white font-bold min-h-[2.5rem]">
+                <div className="text-2xl md:text-4xl text-white font-bold min-h-[5rem] leading-tight whitespace-pre-line">
                   <span>{text}</span>
                   <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
                 </div>
+                {/* CHANGED: new description */}
                 <div className="gap-3">
                 <p className="text-gray-400 text-sm">
-                  Bachelor of Science in Information Technology graduate
+                  Web Developer at Getmilk with a BS in Information Technology,
                 </p>
                 <p className="text-gray-400 text-sm">
-                with expertise in web development and modern frameworks.
+                  building responsive WordPress and YOOtheme Pro websites.
                 </p>
                 </div>
               </div>
@@ -200,7 +203,7 @@ const scrollToExperience = () => {
                   View My Work
                 </button>
                 <a
-                  href="/Villanueva, John Ashley D. CV2Resume.pdf"
+                  href="/Villanueva, John Ashley D. CV2.pdf"
                   download
                   className="px-6 py-2 border md:w-[350px] rounded-lg border-white text-white font-medium hover:bg-white hover:text-black transition-all duration-300 hover:scale-105 text-center text-sm"
                 >
@@ -238,8 +241,9 @@ const scrollToExperience = () => {
         <div className="lg:hidden flex flex-col items-center text-center space-y-6 animate-fade-in">
           {/* Status Badge */}
           <div className="inline-flex -mb-10 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
-            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-            <span className="text-gray-300">Available for work</span>
+            {/* CHANGED: blue dot + new badge text */}
+            <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+            <span className="text-gray-300">Currently working at Getmilk</span>
           </div>
           
           {/* Photo with Background Effects */}
@@ -279,13 +283,14 @@ const scrollToExperience = () => {
             </div>
             
             {/* Animated Title */}
-            <div className="text-xl text-white font-bold min-h-[1.5rem]">
+            <div className="text-xl text-white font-bold min-h-[3rem] leading-tight whitespace-pre-line">
               <span>{text}</span>
               <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
             </div>
             
+            {/* CHANGED: new description */}
             <p className="text-gray-400 text-sm px-4 leading-relaxed">
-              Bachelor of Science in Information Technology graduate with expertise in web development and modern frameworks.
+              Web Developer at Getmilk with a BS in Information Technology, building responsive WordPress and YOOtheme Pro websites for clients.
             </p>
           </div>
           
@@ -298,7 +303,7 @@ const scrollToExperience = () => {
               View My Work
             </button>
             <a
-              href="/Villanueva, John Ashley D. CV2Resume.pdf"
+              href="/Villanueva, John Ashley D. CV2.pdf"
               download
               className="w-full px-6 py-3 border border-white text-white rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 text-center text-sm"
             >

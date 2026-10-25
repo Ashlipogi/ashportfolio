@@ -21,10 +21,18 @@ const techStack = [
 ];
 
 const toolsData = [
-    { 
-      name: 'Visual Studio Code', 
-      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/512px-Visual_Studio_Code_1.35_icon.svg.png'
-    },
+{ 
+  name: 'Visual Studio Code', 
+  image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg'
+},
+{ 
+  name: 'WordPress', 
+  image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg'
+},
+{ 
+  name: 'YOOtheme Pro', 
+  image: 'https://www.google.com/s2/favicons?domain=yootheme.com&sz=128'
+},
     { 
       name: 'XAMPP', 
       image: 'imgs/XAMPP_logo.svg.png'
