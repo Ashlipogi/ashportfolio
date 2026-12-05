@@ -24,26 +24,26 @@ const Index = () => {
 useEffect(() => {
   const sections = document.querySelectorAll('section[id]');
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visibleSections = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio); // prioritize largest visibility
+  const updateActiveSection = () => {
+    const activationOffset = 72;
+    let activeSection = sections[0] as HTMLElement | undefined;
 
-      if (visibleSections.length > 0) {
-        const topSection = visibleSections[0].target as HTMLElement;
-        setActiveSection(topSection.id);
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= activationOffset) {
+        activeSection = section as HTMLElement;
       }
-    },
-    {
-      threshold: 0.1, // tweak as needed
-    }
-  );
+    });
 
-  sections.forEach((section) => observer.observe(section));
+    if (activeSection) {
+      setActiveSection(activeSection.id);
+    }
+  };
+
+  updateActiveSection();
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
 
   return () => {
-    sections.forEach((section) => observer.unobserve(section));
+    window.removeEventListener('scroll', updateActiveSection);
   };
 }, []);
 
