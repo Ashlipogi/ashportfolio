@@ -91,14 +91,15 @@ export default function Stack({
   };
 
   return (
-    <div
-      className="relative"
-      style={{
-        width: cardDimensions.width,
-        height: cardDimensions.height,
-        perspective: 600,
-      }}
-    >
+    <div className="flex w-full justify-center">
+      <div
+        className="relative"
+        style={{
+          width: cardDimensions.width,
+          height: cardDimensions.height,
+          perspective: 600,
+        }}
+      >
       {cards.map((card, index) => {
         const randomRotate = randomRotation ? Math.random() * 10 - 5 : 0;
 
@@ -109,7 +110,7 @@ export default function Stack({
             sensitivity={sensitivity}
           >
             <motion.div
-              className="rounded-2xl overflow-hidden border-4 border-gray-800 shadow-lg"
+              className="rounded-2xl overflow-hidden border-2 border-gray-800 shadow-lg"
               onClick={() => sendToBackOnClick && sendToBack(card.id)}
               animate={{
                 rotateZ: (cards.length - index - 1) * 4 + randomRotate,
@@ -136,6 +137,7 @@ export default function Stack({
           </CardRotate>
         );
       })}
+      </div>
     </div>
   );
 }

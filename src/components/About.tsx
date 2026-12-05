@@ -12,7 +12,12 @@ const About = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
       { threshold: isMobile ? 0.1 : 0.1 }
     );
 
@@ -95,26 +100,28 @@ const About = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-            About Me
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto" />
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-12 md:mb-16">
+        <div className="grid min-[960px]:grid-cols-2 gap-8 min-[960px]:gap-12 items-center mb-12 md:mb-16">
           <div className="space-y-4 md:space-y-6">
+            <div>
+              <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+                Get to know me
+              </p>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
+                About Me
+              </h2>
+            </div>
+
             <p
-              className="text-base md:text-lg text-gray-300 leading-relaxed"
-              style={{ textAlign: 'justify' }}
+              className="text-sm md:text-base text-gray-400 leading-relaxed"
             >
-I am a motivated and detail-oriented IT professional with experience in web development and WordPress website customization. I have hands-on experience using WordPress and YOOtheme Builder to create responsive and user-friendly websites, along with skills in HTML, CSS, and modern development tools. I am a fast learner, adaptable, and committed to problem-solving, continuous learning, and delivering quality work. I aim to contribute my technical skills and creativity to a team while continuing to grow professionally in the IT industry.            </p>
+              I am a motivated and detail-oriented IT professional with experience in web development and WordPress website customization. I have hands-on experience using WordPress and YOOtheme Builder to create responsive and user-friendly websites, along with skills in HTML, CSS, and modern development tools. I am a fast learner, adaptable, and committed to problem-solving, continuous learning, and delivering quality work. I aim to contribute my technical skills and creativity to a team while continuing to grow professionally in the IT industry.
+            </p>
 
             <div className="flex flex-wrap gap-3 md:gap-4">
               {['Problem Solver', 'Fast Learner', 'Team Player'].map((skill, index) => (
                 <SpotlightCard 
                   key={skill}
-                  className="px-3 md:px-4 py-1.5 md:py-2 bg-gradient-to-r from-white/10 to-white/5 border border-white/20 rounded-full hover:from-white/20 hover:to-white/10 hover:border-white/40 transition-all duration-300 hover:scale-105"
+                  className="px-3 md:px-4 py-1.5 md:py-2 bg-gradient-to-r from-white/10 to-white/5 border border-white/20 rounded-full hover:from-white/20 hover:to-white/10 hover:border-white/40 transition-all duration-300"
                 >
                   <span className="text-white text-sm md:text-base">{skill}</span>
                 </SpotlightCard>
@@ -127,7 +134,7 @@ I am a motivated and detail-oriented IT professional with experience in web deve
               randomRotation={true}
               sensitivity={180}
               sendToBackOnClick={false}
-              cardDimensions={{ width: 350, height: 300 }}
+              cardDimensions={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }}
               cardsData={stackImages}
             />
           </div>
@@ -137,10 +144,12 @@ I am a motivated and detail-oriented IT professional with experience in web deve
 {/* Certifications Section */}
 <div className="mt-16 md:mt-20">
   <div className="text-center mb-8 md:mb-12">
+    <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+      Continuous Learning
+    </p>
     <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-white">
       Certifications & Training
     </h3>
-    <div className="w-16 h-1 bg-gradient-to-r from-transparent via-white/60 to-transparent rounded-full mx-auto" />
     <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
       Professional certifications and specialized training that demonstrate my commitment to continuous learning and technical excellence.
     </p>
@@ -151,7 +160,7 @@ I am a motivated and detail-oriented IT professional with experience in web deve
     {certifications.map((cert, index) => (
       <SpotlightCard
         key={index}
-        className="group relative p-0 bg-white/5 border border-white/10 rounded-xl hover:border-white/20 transition-all duration-300 hover:scale-[1.02]"
+        className="site-card group relative p-0"
       >
         {/* Certification Image */}
         {cert.image && (
@@ -159,7 +168,7 @@ I am a motivated and detail-oriented IT professional with experience in web deve
             <img
               src={cert.image}
               alt={cert.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
           </div>
         )}
@@ -200,7 +209,7 @@ I am a motivated and detail-oriented IT professional with experience in web deve
                 href={cert.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition-all text-sm flex items-center gap-1"
+                className="site-button site-button-primary"
               >
                 <span>View</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

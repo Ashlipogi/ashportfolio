@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, User, Bot } from 'lucide-react';
+import { MessageCircle, X, User, Mail, Linkedin, Facebook, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -70,12 +70,12 @@ Each project showcases his ability to combine technical precision with user-focu
 {
   id: '4',
   question: 'How can I contact John Ashley?',
-  answer: `You can reach out to **John Ashley** through any of the following channels:
+  answer: `  You can reach out to **John Ashley** through any of the following channels:
 
-- 📧 Email: [villanuevajohn519@gmail.com](mailto:villanuevajohn519@gmail.com)  
-- 💼 LinkedIn: [linkedin.com/in/john-ashley-villanueva-29b607265](https://www.linkedin.com/in/john-ashley-villanueva-29b607265)  
-- 🌐 Facebook: [facebook.com/AZHLEEH](https://www.facebook.com/AZHLEEH)  
-- 💻 GitHub: [github.com/Ashlipogi](https://github.com/Ashlipogi)
+  - [villanuevajohn519@gmail.com](mailto:villanuevajohn519@gmail.com)
+  - [linkedin.com/in/john-ashley-villanueva-29b607265](https://www.linkedin.com/in/john-ashley-villanueva-29b607265)
+  - [facebook.com/AZHLEEH](https://www.facebook.com/AZHLEEH)
+  - [github.com/Ashlipogi](https://github.com/Ashlipogi)
 
 You can also reach out via this website — go to **Contact** and fill out the **Send Message** form.
 
@@ -212,7 +212,9 @@ const ChatBot = () => {
       {/* Toggle Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-                className="fixed bottom-6 right-6 z-[1000] h-14 w-14 rounded-full bg-black text-white hover:bg-black-200 shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-white/20 animate-glow-pulse"
+        aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
+        aria-expanded={isOpen}
+        className="fixed bottom-6 right-6 z-[1000] h-14 w-14 rounded-full border-2 border-white/20 bg-black text-white shadow-2xl transition-all duration-300 hover:bg-gray-900 animate-glow-pulse"
         size="icon"
       >
         {isOpen ? (
@@ -224,66 +226,112 @@ const ChatBot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-          <Card className="fixed bottom-24 right-6 z-[1000] w-80 h-[30rem] shadow-2xl border border-gray-200 bg-white/95 backdrop-blur-lg flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          
-            <CardTitle className="pb-3 pt-3 ml-4 text-lg font-semibold flex items-center gap-2 text-gray-800">
-                  <img
-      src="imgs/Layer.png"
-      alt="AshDev Logo"
-      className="w-7 h-auto object-contain -ml-2"
-  
-    />
-              Ash AI Assistant
-            </CardTitle>
+        <Card
+          role="dialog"
+          aria-label="Ash AI Assistant"
+          className="fixed bottom-24 right-4 z-[1000] flex h-[30rem] max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-gray-200 bg-white/95 shadow-2xl backdrop-blur-lg animate-in slide-in-from-bottom-5 duration-300 sm:right-6"
+        >
+          <CardHeader className="flex shrink-0 flex-row items-center justify-between gap-3 border-b border-gray-200 bg-white p-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <img
+                src="imgs/Layer.png"
+                alt=""
+                className="h-8 w-8 shrink-0 object-contain"
+              />
+              <div className="min-w-0">
+                <CardTitle className="truncate text-base font-semibold text-gray-800">
+                  Ash AI Assistant
+                </CardTitle>
+                <p className="text-xs text-gray-500">Ask me about John Ashley</p>
+              </div>
+            </div>
             <Button
               onClick={clearChat}
               variant="ghost"
               size="sm"
-              className="absolute top-2 right-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100"
+              className="shrink-0 text-gray-600 hover:bg-gray-100 hover:text-gray-800"
             >
               Clear
             </Button>
-          
-          
-          <CardContent className="p-0 flex flex-col flex-1 overflow-hidden">
+          </CardHeader>
+
+          <CardContent className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
             {/* Messages (scrollable) */}
             <ScrollArea 
               ref={scrollAreaRef}
-              className="flex-1 p-0"              
+              className="min-h-0 flex-1 p-0"
             >
-              <div className="space-y-4 p-1">
+              <div className="space-y-3 p-3">
                 {messages.map((message) => (
                   <div
                     key={message.id}
                     data-message-id={message.id}
-                    className={`flex ${message.isUser ? 'justify-end' : 'justify-start'} transition-all duration-300` }
+                    className={`flex ${message.isUser ? 'justify-end' : 'justify-start'} transition-all duration-300`}
                   >
                     <div
-                      className={`max-w-[80%] rounded-lg p-3 shadow-sm ${
+                      className={`max-w-[88%] rounded-xl p-3 shadow-sm ${
                         message.isUser
-                          ? 'bg-gray-500 text-white'
-                          : 'bg-gray-200 text-gray-800 border border-gray-300'
+                          ? 'bg-black text-white'
+                          : 'border border-gray-200 bg-gray-100 text-gray-800'
                       }`}
                     >
-                      <div className="flex items-start gap-2">
-                        {!message.isUser && <img
-      src="imgs/Logo Ash.png"
-      alt="AshDev Logo"
-      className="w-6 h-6 object-contain"
-  
-    />}
-                        {message.isUser && <User className="h-4 w-4 mt-0.5 flex-shrink-0" />}
-                        <div>
-                          <div className="text-sm leading-relaxed whitespace-pre-line">
+                      <div className="flex min-w-0 items-start gap-2">
+                        {!message.isUser && (
+                          <img
+                            src="imgs/Layer.png"
+                            alt=""
+                            className="h-6 w-6 shrink-0 object-contain"
+                          />
+                        )}
+                        {message.isUser && <User className="mt-0.5 h-4 w-4 flex-shrink-0" />}
+                        <div className="min-w-0 flex-1">
+                          <div className="break-words text-sm leading-relaxed whitespace-pre-line">
                             {message.text === "__thinking__" ? (
                               <span className="flex items-center">
                                 Thinking <ThinkingDots />
                               </span>
                             ) : (
-                              <ReactMarkdown>{message.text}</ReactMarkdown>
+                              <ReactMarkdown
+                                components={{
+                                  p: ({ children }) => (
+                                    <p className="mb-2 last:mb-0">{children}</p>
+                                  ),
+                                  ul: ({ children }) => (
+                                    <ul className="my-2 list-disc space-y-2 pl-4">{children}</ul>
+                                  ),
+                                  li: ({ children }) => (
+                                    <li className="pl-1">{children}</li>
+                                  ),
+                                  a: ({ href, children }) => {
+                                    const Icon = href?.startsWith('mailto:')
+                                      ? Mail
+                                      : href?.includes('linkedin.com')
+                                        ? Linkedin
+                                        : href?.includes('facebook.com')
+                                          ? Facebook
+                                          : href?.includes('github.com')
+                                            ? Github
+                                            : null;
+
+                                    return (
+                                      <a
+                                        href={href}
+                                        target={href?.startsWith('mailto:') ? undefined : '_blank'}
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 break-words text-blue-700 underline"
+                                      >
+                                        {Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />}
+                                        {children}
+                                      </a>
+                                    );
+                                  },
+                                }}
+                              >
+                                {message.text}
+                              </ReactMarkdown>
                             )}
                           </div>
-                          <span className="text-xs opacity-70 mt-1 block">
+                          <span className="mt-1 block text-xs opacity-70">
                             {message.timestamp.toLocaleTimeString()}
                           </span>
                         </div>
@@ -296,20 +344,20 @@ const ChatBot = () => {
             </ScrollArea>
 
             {/* Question suggestions */}
-            <div className="border-t border-gray-200 bg-gray-50/50 p-4">
-              <p className="text-sm text-gray-600 mb-3 font-medium">Questions about John Ashley:</p>
-              <ScrollArea className="h-40">
-                <div className="space-y-2 pr-4">
+            <div className="shrink-0 border-t border-gray-200 bg-gray-50/80 p-3">
+              <p className="mb-2 text-xs font-semibold text-gray-600">Suggested questions</p>
+              <ScrollArea className="h-32">
+                <div className="space-y-2 pr-3">
                   {predefinedQuestions.map((question) => (
-<Button
-  key={question.id}
-  onClick={() => handleQuestionClick(question)}
-  variant="outline"
-  size="sm"
-  className="w-full text-left justify-start text-xs h-9 bg-white hover:bg-gray-50 hover:text-blue-700 hover:border-black-700 transition-all duration-200 border-black-700 whitespace-normal break-words line-clamp-2"
->
-  {question.question}
-</Button>
+                    <Button
+                      key={question.id}
+                      onClick={() => handleQuestionClick(question)}
+                      variant="outline"
+                      size="sm"
+                      className="h-auto min-h-9 w-full justify-start whitespace-normal break-words border-gray-200 bg-white px-3 py-2 text-left text-xs leading-snug transition-colors hover:border-gray-400 hover:bg-gray-100 hover:text-gray-900"
+                    >
+                      {question.question}
+                    </Button>
                   ))}
                 </div>
               </ScrollArea>

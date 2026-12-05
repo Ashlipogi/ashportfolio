@@ -2,6 +2,7 @@ import { useState,useRef,useEffect } from 'react';
 import { X, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useIsMobile } from '../hooks/use-mobile';
 import SpotlightCard from './SpotlightCard';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 const Experience = () => {
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -9,13 +10,16 @@ const Experience = () => {
   const [modalType, setModalType] = useState<'work' | 'major' | null>(null);
   const experienceRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  const majorRef = useRef(null);
-  const [majorVisible, setMajorVisible] = useState(false);
   const isMobile = useIsMobile();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
       { threshold: 0.1, rootMargin: '50px 0px -50px 0px' }
     );
 
@@ -28,22 +32,6 @@ const Experience = () => {
     };
   }, [isMobile]);
 
-// this is for Major effects
-  useEffect(() => {
-  const observer = new IntersectionObserver(
-    ([entry]) => setMajorVisible(entry.isIntersecting),
-    { threshold: 0.1, rootMargin: '50px 0px -50px 0px' }
-  );
-
-  if (majorRef.current) {
-    observer.observe(majorRef.current);
-  }
-
-  return () => {
-    if (majorRef.current) observer.unobserve(majorRef.current);
-  };
-}, [isMobile]);
-
   // --- Work Experience Data ---
   // ... keep existing code (experiences array, majorProjects array, projects object, allMajorProjectImages array)
   const experiences = [
@@ -53,6 +41,12 @@ const Experience = () => {
       company: 'AIA Philippines',
       period: 'August 2024 - November 2024',
       description: 'Assisted in developing and maintaining the company website, improving user experience and functionality.',
+      highlights: [
+        'Website development',
+        'HTML, CSS & JavaScript',
+        'Laravel backend',
+        'Database management'
+      ],
       achievements: [
         'Worked with HTML, CSS, JavaScript, and PHP to build dynamic web pages',
         'Contributed to backend development using Laravel and managed databases',
@@ -66,6 +60,12 @@ const Experience = () => {
       company: 'T-Mobelli Kitchens & Closets Inc.',
       period: 'August 2024 - November 2024',
       description: 'Developed an automated system to streamline product management, including inventory, costing, and purchase order systems.',
+      highlights: [
+        'Inventory management',
+        'Product costing',
+        'Purchase orders',
+        'Laravel system'
+      ],
       achievements: [
         'Utilized the Laravel framework to build and deploy the system locally for internal use',
         'Created user-friendly interfaces to simplify data entry and improve efficiency for employees',
@@ -491,7 +491,7 @@ const Experience = () => {
   // --- Render ---
   return (
     <>
-      {/* Work Experience Section */}
+      {/* Experience and projects */}
     <section 
       id="experience" 
       ref={experienceRef}
@@ -500,16 +500,38 @@ const Experience = () => {
       }`}
     >
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-10 md:mb-12">
+            <p className="mx-auto inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+              Skills &amp; Career Highlights
+            </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-              Work Experience
+              Experience &amp; Selected Projects
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto animate-scale-in" />
             <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base">
-              My professional journey and the impact I've made in various roles
+              Explore my professional journey and the projects I've built along the way.
             </p>
           </div>
 
+          <Tabs defaultValue="work" className="w-full">
+            <TabsList
+              aria-label="Experience and projects"
+              className="mx-auto grid h-12 w-full max-w-md grid-cols-2 rounded-md border border-white/10 bg-white/5 p-1"
+            >
+              <TabsTrigger
+                value="work"
+                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
+              >
+                Work Experience
+              </TabsTrigger>
+              <TabsTrigger
+                value="major"
+                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
+              >
+                Major Projects
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="work" className="mt-8">
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
   {experiences.map((exp, index) => {
     // Get the first image of the project for the card
@@ -520,7 +542,7 @@ const Experience = () => {
     return (
       <SpotlightCard
         key={index}
-        className="group relative p-0 bg-white/5 border border-white/10 rounded-xl hover:border-white/20 transition-all duration-300 hover:scale-[1.02]"
+        className="site-card group relative p-0"
       >
         {/* Featured Image */}
         {featuredImage && (
@@ -531,7 +553,7 @@ const Experience = () => {
             <img
               src={featuredImage.src}
               alt={featuredImage.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
           </div>
         )}
@@ -548,14 +570,14 @@ const Experience = () => {
             {exp.description.split('.').slice(0, 2).join('.') + '.'}
           </p>
 
-          {/* Tech Stack */}
+          {/* Project highlights */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {exp.achievements.slice(0, 4).map((tech, i) => (
+            {exp.highlights.map((highlight, i) => (
               <span 
                 key={i} 
                 className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300"
               >
-                {tech.split(' ').slice(0, 2).join(' ')}
+                {highlight}
               </span>
             ))}
           </div>
@@ -569,7 +591,7 @@ const Experience = () => {
             {exp.hasProject && (
               <button
                 onClick={() => openProjectModal(exp.projectKey, 'work')}
-                 className="px-4 py-2 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition-all text-sm flex items-center gap-1"
+                 className="site-button site-button-primary"
               >
                   <span>Explore</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -583,28 +605,9 @@ const Experience = () => {
     );
   })}
 </div>
-        </div>
-      </section>
+</TabsContent>
 
-      {/* Major Projects Section */}
-<section
-      id="experience" 
-  ref={majorRef}
-  className={`py-12 md:py-20 px-4 transition-all duration-700 ease-in-out ${
-    majorVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-  }`}
->
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-              Major Projects
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto animate-scale-in" />
-            <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base">
-              Comprehensive projects showcasing full-stack development capabilities and system integration
-            </p>
-          </div>
-
+            <TabsContent value="major" className="mt-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
   {majorProjects.map((project, index) => {
     // Get the first image of the project for the card
@@ -614,7 +617,7 @@ const Experience = () => {
     return (
       <SpotlightCard
         key={index}
-        className="group relative p-0 bg-white/5 border border-white/10 rounded-xl hover:border-white/20 transition-all duration-300 hover:scale-[1.02]"
+        className="site-card group relative p-0"
       >
         {/* Featured Image - Larger than work experience cards */}
         {featuredImage && (
@@ -625,7 +628,7 @@ const Experience = () => {
             <img
               src={featuredImage.src}
               alt={featuredImage.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
               <span className="text-white font-medium">{featuredImage.title}</span>
@@ -683,7 +686,7 @@ const Experience = () => {
             {project.hasProject && (
               <button
                 onClick={() => openProjectModal(project.projectId, 'major')}
-                className="px-4 py-2 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition-all text-sm flex items-center gap-1"
+                className="site-button site-button-primary"
               >
                 <span>Explore</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -697,6 +700,8 @@ const Experience = () => {
     );
   })}
 </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </section>
 
@@ -741,10 +746,10 @@ const Experience = () => {
               </button>
             </div>
 
-            <div className="flex-1 flex flex-col lg:flex-row overflow-auto">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
               {/* Image Viewer */}
-              <div className="flex-1 relative bg-black flex items-center justify-center min-h-[300px]">
-                <div className="relative w-full h-[40vh] lg:h-[70vh] flex items-center justify-center p-2 lg:p-4">
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-black">
+                <div className="relative flex min-h-[40vh] flex-1 items-center justify-center p-0 lg:min-h-0">
                   {(() => {
                     const allImages = getAllImages();
                     const currentImage = allImages[selectedImageIndex];
@@ -761,14 +766,14 @@ const Experience = () => {
                           <>
                             <button
                               onClick={prevImage}
-                              className="absolute left-2 lg:left-4 top-1/2 transform -translate-y-1/2 p-2 bg-white/20 text-white rounded-full hover:bg-white/30 transition-colors"
+                              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-black/70 p-2 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:left-4"
                               aria-label="Previous image"
                             >
                               <ArrowLeft className="w-6 h-6" />
                             </button>
                             <button
                               onClick={nextImage}
-                              className="absolute right-2 lg:right-4 top-1/2 transform -translate-y-1/2 p-2 bg-white/20 text-white rounded-full hover:bg-white/30 transition-colors"
+                              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-black/70 p-2 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:right-4"
                               aria-label="Next image"
                             >
                               <ArrowRight className="w-6 h-6" />
@@ -779,10 +784,26 @@ const Experience = () => {
                     );
                   })()}
                 </div>
+
+                {(() => {
+                  const currentImage = getAllImages()[selectedImageIndex];
+                  if (!currentImage) return null;
+                  return (
+                    <div className="border-t border-white/10 bg-white/[0.03] px-4 py-4 lg:px-6">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-semibold text-white">{currentImage.title}</h4>
+                        <span className="text-xs text-gray-400">{currentImage.category}</span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-gray-300">
+                        {currentImage.description}
+                      </p>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Sidebar with categories and thumbnails */}
-              <div className="w-full lg:w-80 bg-white/10 p-4 lg:p-6 overflow-y-auto max-h-[40vh] lg:max-h-[70vh]">
+              <div className="max-h-[40vh] w-full overflow-y-auto bg-white/10 p-4 lg:max-h-none lg:w-80 lg:p-6">
                 <div className="space-y-6">
                   {(modalType === 'work'
                     ? projects[selectedProject].images
@@ -822,19 +843,6 @@ const Experience = () => {
                   ))}
                 </div>
 
-                {/* Current Image Info */}
-                {(() => {
-                  const allImages = getAllImages();
-                  const currentImage = allImages[selectedImageIndex];
-                  if (!currentImage) return null;
-                  return (
-                    <div className="mt-6 p-4 bg-white/10 rounded-lg">
-                      <h5 className="text-white font-semibold mb-2">{currentImage.title}</h5>
-                      <p className="text-gray-300 text-sm mb-2">{currentImage.description}</p>
-                      <p className="text-gray-400 text-xs">Category: {currentImage.category}</p>
-                    </div>
-                  );
-                })()}
               </div>
             </div>
           </div>

@@ -105,7 +105,39 @@ All colors MUST be HSL.
   }
 }
 
+@layer components {
+  .site-button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .site-button-primary {
+    @apply border-white bg-white text-black hover:bg-gray-200;
+  }
+
+  .site-button-secondary {
+    @apply border-white/30 bg-white/5 text-white hover:border-white/50 hover:bg-white/10;
+  }
+
+  .site-icon-button {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/20 bg-white/5 text-white/70 transition-colors duration-200 hover:border-white/50 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .site-card {
+    @apply rounded-xl border border-white/10 bg-white/5 transition-colors duration-200 hover:border-white/20;
+  }
+}
+
 /* Custom animations for enhanced user experience */
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
 @keyframes fade-in {
   0% {
     opacity: 0;
@@ -176,11 +208,6 @@ All colors MUST be HSL.
 
 .animate-slide-left-infinite {
   animation: slide-left-infinite 30s linear infinite;
-}
-
-/* Smooth scrolling for better UX */
-html {
-  scroll-behavior: smooth;
 }
 
 /* Custom scrollbar for webkit browsers */

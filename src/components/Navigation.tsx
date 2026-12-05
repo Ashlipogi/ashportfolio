@@ -15,7 +15,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
     { id: 'education', label: 'Education' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'contact', label: 'Contact Me' },
   ];
 
   const scrollToSection = (sectionId: string) => {
@@ -28,7 +28,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
 
   useEffect(() => {
     // Set whether current screen is desktop
-    const checkIsDesktop = () => setIsDesktop(window.innerWidth >= 768);
+    const checkIsDesktop = () => setIsDesktop(window.innerWidth >= 960);
     checkIsDesktop(); // Initial check
     window.addEventListener('resize', checkIsDesktop);
     
@@ -59,13 +59,13 @@ const Navigation = ({ activeSection }: NavigationProps) => {
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
       <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-[4.5rem]">
           {/* Logo */}
 
 <img
   src="imgs/AshDeev.png"
   alt="AshDev Logo"
-  className="h-[150px] w-auto cursor-pointer mt-8"
+  className="h-10 w-auto cursor-pointer"
   onClick={() => scrollToSection('hero')}
 />
 
@@ -73,7 +73,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
 
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8 ">
+          <div className="hidden min-[960px]:flex items-center space-x-8 ">
 {navItems.map((item) => {
   const isActive = activeSection === item.id;
   const isContact = item.id === 'contact';
@@ -82,10 +82,11 @@ const Navigation = ({ activeSection }: NavigationProps) => {
     <button
       key={item.id}
       onClick={() => scrollToSection(item.id)}
-      className={`relative px-3 py-2 text-sm font-medium transition-all duration-300 
-        ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'} 
-        ${isContact ? 'border border-white hover:bg-white/10' : ''}
-      `}
+      className={`relative text-sm font-medium transition-colors duration-200 ${
+        isContact
+          ? 'site-button site-button-primary h-10 px-4'
+          : `px-3 py-2 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'}`
+      }`}
     >
       {item.label}
       {isActive && !isContact && (
@@ -99,7 +100,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-gray-300 hover:text-white"
+            className="min-[960px]:hidden p-2 text-gray-300 hover:text-white"
             onClick={() => setIsOpen(!isOpen)}
           >
             <div className="space-y-1">
@@ -112,7 +113,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 space-y-2">
+          <div className="min-[960px]:hidden py-4 space-y-2">
             {navItems.map((item) => (
               <button
                 key={item.id}

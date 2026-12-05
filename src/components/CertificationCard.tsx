@@ -78,7 +78,7 @@ const CertificationCard = ({
   return (
     <div
       ref={cardRef}
-      className={`group bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-xl p-4 md:p-6 hover:border-white/30 hover:from-white/15 hover:to-white/10 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-white/5 ${
+      className={`site-card group p-4 md:p-6 hover:shadow-lg hover:shadow-white/5 ${
         link ? 'cursor-pointer' : ''
       } ${getAnimationClass()}`}
       style={{

@@ -1,7 +1,6 @@
-import { Mail, Phone, Facebook, Instagram, MapPin } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone, Facebook, Instagram, MapPin } from 'lucide-react';
 import { useState, useEffect,useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import SpotlightCard from './SpotlightCard';
 const ContactMe = () => {
 
   const contactRef = useRef(null);
@@ -9,7 +8,12 @@ const ContactMe = () => {
   
     useEffect(() => {
       const observer = new IntersectionObserver(
-        ([entry]) => setVisible(entry.isIntersecting),
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.unobserve(entry.target);
+          }
+        },
         { threshold: 0.3 }
       );
   
@@ -130,6 +134,73 @@ const handleSubmit = async (e: React.FormEvent) => {
     setIsSubmitting(false);
   }
 };
+
+const contactDetails = (
+  <div className="space-y-6">
+    <div className="flex items-start gap-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white">
+        <Phone className="h-4 w-4" />
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold text-white">Call Us</h3>
+        <a href="tel:09478294412" className="mt-1 block text-sm text-gray-400 transition-colors hover:text-white">
+          +63 947 829 4412
+        </a>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white">
+        <Mail className="h-4 w-4" />
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold text-white">Email Us</h3>
+        <a href="mailto:villanuevajohn519@gmail.com" className="mt-1 block break-all text-sm text-gray-400 transition-colors hover:text-white">
+          villanuevajohn519@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white">
+        <MapPin className="h-4 w-4" />
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold text-white">Location</h3>
+        <p className="mt-1 text-sm text-gray-400">
+          Cabadbaran City, Agusan del Norte, Philippines
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
+const socialLinks = (
+  <div>
+    <p className="mb-4 text-sm font-medium text-gray-400">Find me on</p>
+    <div className="flex gap-3">
+      <a
+        href="https://www.facebook.com/AZHLEEH"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="site-icon-button"
+        aria-label="Facebook"
+      >
+        <Facebook className="h-5 w-5" />
+      </a>
+      <a
+        href="https://www.instagram.com/ashzyed/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="site-icon-button"
+        aria-label="Instagram"
+      >
+        <Instagram className="h-5 w-5" />
+      </a>
+    </div>
+  </div>
+);
+
   return (
  <section
       id="contact" 
@@ -139,122 +210,49 @@ const handleSubmit = async (e: React.FormEvent) => {
       }`}
     >
       <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            Get In Touch
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto animate-scale-in" />
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto mt-4">
-            Have a project in mind or want to collaborate? I'd love to hear from you!
-          </p>
-        </div>
-
-        {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Left Column - Contact Information */}
-          <div className="space-y-8">
-            <SpotlightCard className="group relative p-8 bg-white/5 border border-white/10 rounded-xl transition-all duration-300">
-              <div className="absolute inset-0 bg-white/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-              
-              <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
-              
-              {/* Location */}
-              <div className="flex items-center gap-4 mb-6 p-4 bg-white/5 rounded-lg">
-                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-medium">Location</h4>
-                  <p className="text-gray-400 text-sm">
-                    Cabadbaran City, Agusan del Norte, Philippines
-                  </p>
-                </div>
-              </div>
-
-              {/* Gmail */}
-              <div className="flex items-center gap-4 mb-6 p-4 bg-white/5 rounded-lg">
-                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-medium">Email</h4>
-                  <a 
-                    href="mailto:villanuevajohn519@gmail.com"
-                    className="text-gray-400 text-sm hover:text-white transition-colors"
-                  >
-                    villanuevajohn519@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="flex items-center gap-4 mb-6 p-4 bg-white/5 rounded-lg">
-                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                  <Phone className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-medium">Phone</h4>
-                  <a 
-                    href="tel:09478294412"
-                    className="text-gray-400 text-sm hover:text-white transition-colors"
-                  >
-                    +63 947 829 4412
-                  </a>
-                </div>
-              </div>
-
-              {/* Social Media */}
-              <div className="p-4 bg-white/5 rounded-lg">
-                <h4 className="text-white font-medium mb-4">Social Media</h4>
-                <div className="flex gap-4">
-                  <a
-                    href="https://www.facebook.com/AZHLEEH"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
-                    title="Facebook"
-                  >
-                    <Facebook className="w-6 h-6 text-white" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/ashzyed/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
-                    title="Instagram"
-                  >
-                    <Instagram className="w-6 h-6 text-white" />
-                  </a>
-                </div>
-              </div>
-            </SpotlightCard>
+        <div className="grid items-start gap-12 min-[960px]:grid-cols-[0.9fr_1.1fr] min-[960px]:items-center min-[960px]:gap-20">
+          <div className="hidden min-[960px]:block space-y-10 pt-1">
+            {contactDetails}
+            {socialLinks}
           </div>
 
-          {/* Right Column - Contact Form */}
-          <div className="space-y-8">
-            <SpotlightCard className="group relative p-8 bg-white/5 border border-white/10 rounded-xl hover:border-white/20 transition-opacity duration-300">
-              <div className="absolute inset-0 bg-white/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-              
-              <h3 className="text-2xl font-bold text-white mb-6">Send Message</h3>
-              
-              {submitStatus && (
-                <div className={`mb-6 p-4 rounded-lg ${
-                  submitStatus.success 
-                    ? 'bg-green-900/50 border border-green-400' 
-                    : 'bg-red-900/50 border border-red-400'
-                }`}>
-                  <p className={submitStatus.success ? 'text-green-300' : 'text-red-300'}>
-                    {submitStatus.message}
-                  </p>
-                </div>
-              )}
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name Field */}
+          <div className="space-y-8 pt-1">
+            <div>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
+                <span className="text-gray-300">Get in touch</span>
+              </div>
+              <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+                Ready to start a conversation?
+              </h2>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-gray-400">
+                Have a project in mind or want to collaborate? I'd love to hear from you!
+              </p>
+            </div>
+
+            <div className="min-[960px]:hidden space-y-10">
+              {contactDetails}
+              {socialLinks}
+            </div>
+
+            {submitStatus && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mb-6 rounded-md border p-4 ${
+                  submitStatus.success
+                    ? 'border-green-400/40 bg-green-900/30 text-green-300'
+                    : 'border-red-400/40 bg-red-900/30 text-red-300'
+                }`}
+              >
+                {submitStatus.message}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="block text-white font-medium mb-2">
-                    Name
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
+                    Your Name
                   </label>
                   <input
                     type="text"
@@ -262,17 +260,17 @@ const handleSubmit = async (e: React.FormEvent) => {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-white/40 transition-colors"
-                    placeholder="Your Name"
+                    autoComplete="name"
+                    className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
+                    placeholder="Your name"
                     required
                     disabled={isSubmitting}
                   />
                 </div>
 
-                {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-white font-medium mb-2">
-                    Email
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-300">
+                    Email Address
                   </label>
                   <input
                     type="email"
@@ -280,47 +278,47 @@ const handleSubmit = async (e: React.FormEvent) => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-white/40 transition-colors"
-                    placeholder="Input Valid Email Address"
+                    autoComplete="email"
+                    className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
+                    placeholder="you@example.com"
                     required
                     disabled={isSubmitting}
                   />
                 </div>
+              </div>
 
-                {/* Message Field */}
-                <div>
-                  <label htmlFor="message" className="block text-white font-medium mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows={5}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-white/40 transition-colors resize-vertical"
-                    placeholder="Write Your Message Here..."
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  className="w-full px-6 py-3 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/50 disabled:opacity-50 disabled:cursor-not-allowed"
+              <div>
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-gray-300">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={6}
+                  className="w-full resize-y rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
+                  placeholder="Tell me a little about your project..."
+                  required
                   disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            </SpotlightCard>
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="site-button site-button-primary h-12 px-6"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </form>
           </div>
         </div>
 
         {/* Footer */}
 <footer className="py-6 mt-16 flex justify-center">
-  <div className="w-full mx-auto bg-white/10 border border-white/20 rounded-xl text-center text-gray-300 shadow-lg transition-all duration-300 hover:border-white/30 hover:scale-105">
+  <div className="w-full mx-auto bg-white/10 border border-white/20 rounded-xl text-center text-gray-300 shadow-lg transition-all duration-300 hover:border-white/30">
     <span className="block py-4 px-6 text-sm md:text-base font-medium">
       © {new Date().getFullYear()} John Ashley Villanueva. All Rights Reserved.
     </span>

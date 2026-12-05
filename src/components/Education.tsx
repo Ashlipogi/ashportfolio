@@ -6,7 +6,12 @@ const educationRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
       { threshold: 0.3 }
     );
 
@@ -65,11 +70,13 @@ const educationRef = useRef(null);
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
+          <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+            Academic Background
+          </p>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             Education
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto animate-scale-in" />
-          <p className="text-gray-400 max-w-2xl mt-4 mx-auto">
+          <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base leading-relaxed">
             My academic journey and the knowledge foundation that drives my passion for technology
           </p>
         </div>
@@ -78,7 +85,7 @@ const educationRef = useRef(null);
           {educationData.map((edu, index) => (
             <SpotlightCard
               key={index}
-              className="group relative p-8 bg-white/5 border border-white/10 rounded-xl hover:border-white/20 transition-all duration-300 hover:scale-105"
+              className="site-card group relative p-8"
             >
               <div className="absolute inset-0 bg-white/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               

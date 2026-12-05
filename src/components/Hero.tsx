@@ -1,39 +1,60 @@
 import { useState, useEffect, useRef } from 'react';
-import { Code, ArrowDown,Github,Linkedin } from 'lucide-react';
+import { Code, Github, Linkedin } from 'lucide-react';
 import { useIsMobile } from '../hooks/use-mobile';
 import Aurora from './Aura';
+
+const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
+
 const Hero = () => {
   const [nameText, setNameText] = useState('');
   const [text, setText] = useState('');
-  const [showCursor, setShowCursor] = useState(true);
   const isMobile = useIsMobile();
     const heroRef = useRef(null);
+  const heroInViewRef = useRef(false);
    const [visible, setVisible] = useState(false);
 useEffect(() => {
-  const names = ["John Ashley Villanueva"];
+  const names = ["John Ashley\nVillanueva"];
   let nameIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
+  let timer: ReturnType<typeof setTimeout>;
 
   const typeName = () => {
-    const currentName = names[nameIndex];
-    const updatedText = isDeleting
-      ? currentName.slice(0, charIndex--)
-      : currentName.slice(0, charIndex++);
-
-    setNameText(updatedText);
-
-    if (!isDeleting && charIndex === currentName.length + 1) {
-      setTimeout(() => isDeleting = true, 1000); // wait before deleting
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      nameIndex = (nameIndex + 1) % names.length;
+    if (!heroInViewRef.current) {
+      timer = setTimeout(typeName, 500);
+      return;
     }
 
-    setTimeout(typeName, isDeleting ? 50 : 100);
+    const currentName = names[nameIndex];
+    if (isDeleting) {
+      charIndex = Math.max(0, charIndex - 1);
+      setNameText(currentName.slice(0, charIndex));
+    } else {
+      charIndex = Math.min(currentName.length, charIndex + 1);
+      setNameText(currentName.slice(0, charIndex));
+    }
+
+    if (!isDeleting && charIndex === currentName.length) {
+      timer = setTimeout(() => {
+        isDeleting = true;
+        typeName();
+      }, 1000);
+      return;
+    }
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      nameIndex = (nameIndex + 1) % names.length;
+      timer = setTimeout(typeName, 500);
+      return;
+    }
+
+    timer = setTimeout(typeName, isDeleting ? 50 : 100);
   };
 
   typeName();
+
+  return () => clearTimeout(timer);
 }, []);
 
 useEffect(() => {
@@ -47,30 +68,51 @@ const titles = [
   let titleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
+  let timer: ReturnType<typeof setTimeout>;
 
   const type = () => {
-    const currentTitle = titles[titleIndex];
-    const updatedText = isDeleting
-      ? currentTitle.slice(0, charIndex--)
-      : currentTitle.slice(0, charIndex++);
-
-    setText(updatedText);
-
-    if (!isDeleting && charIndex === currentTitle.length + 1) {
-      setTimeout(() => isDeleting = true, 1000); // Wait before deleting
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      titleIndex = (titleIndex + 1) % titles.length;
+    if (!heroInViewRef.current) {
+      timer = setTimeout(type, 500);
+      return;
     }
 
-    setTimeout(type, isDeleting ? 50 : 100);
+    const currentTitle = titles[titleIndex];
+    if (isDeleting) {
+      charIndex = Math.max(0, charIndex - 1);
+      setText(currentTitle.slice(0, charIndex));
+    } else {
+      charIndex = Math.min(currentTitle.length, charIndex + 1);
+      setText(currentTitle.slice(0, charIndex));
+    }
+
+    if (!isDeleting && charIndex === currentTitle.length) {
+      timer = setTimeout(() => {
+        isDeleting = true;
+        type();
+      }, 1000);
+      return;
+    }
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      titleIndex = (titleIndex + 1) % titles.length;
+      timer = setTimeout(type, 500);
+      return;
+    }
+
+    timer = setTimeout(type, isDeleting ? 50 : 100);
   };
 
   type();
+
+  return () => clearTimeout(timer);
 }, []);
  useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        heroInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) setVisible(true);
+      },
       { threshold: 0.3 }
     );
 
@@ -82,16 +124,8 @@ const titles = [
       if (heroRef.current) observer.unobserve(heroRef.current);
     };
   }, []);
-  useEffect(() => {
-    const cursorTimer = setInterval(() => {
-      setShowCursor(prev => !prev);
-    }, 500);
-
-    return () => clearInterval(cursorTimer);
-  }, []);
-
-const scrollToExperience = () => {
-  const element = document.getElementById('experience');
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
   if (element) {
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     element.scrollIntoView({ behavior: isIOS ? 'auto' : 'smooth' });
@@ -111,23 +145,22 @@ const scrollToExperience = () => {
     backfaceVisibility: 'hidden' // Another performance optimization
   }}
 >
-<div className="absolute inset-0 w-full h-full z-0">
+<div className="hidden lg:block absolute inset-0 w-full h-full z-0">
   <Aurora
-    colorStops={["#000000", "#888888", "#333333"]}
+    colorStops={HERO_AURORA_COLOR_STOPS}
     blend={0.3}  // Reduced blend for more subtle transitions
     amplitude={0.8}  // Reduced amplitude for less intense effect
     speed={0.3}
   />
 </div>
 
-        <div className="absolute inset-0 w-full h-full bg-black/30 z-10"></div>
-      <div className="max-w-7xl mx-auto w-full relative z-20">
+      <div className="max-w-6xl mx-auto w-full relative z-20">
         
         {/* Desktop Layout */}
         <div className="hidden lg:block">
           {/* Left Side Content */}
-          <div className="absolute left-4 md:left-12 top-1/2 transform -translate-y-1/2 z-20 max-w-md">
-            <div className={`text-left space-y-4 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
+  <div className="absolute left-0 bottom-28 z-20 max-w-md">
+            <div className={`text-left space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
 
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
                 {/* CHANGED: blue dot + new badge text */}
@@ -136,17 +169,17 @@ const scrollToExperience = () => {
               </div>
               
               <div>
-                <h3 className="text-lg text-gray-400 mb-2">Hey there! I'm</h3>
-              <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight min-h-[3.5rem]">
+                <h3 className="text-lg text-gray-400 mb-1">Hey there! I'm</h3>
+              <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight min-h-[3.5rem] whitespace-pre-line">
                 <span>{nameText}</span>
-                <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
+                <span className="animate-cursor-blink">|</span>
               </h1>
 
               </div>
               
               {/* CHANGED: new tagline */}
               <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-                Building responsive, client-focused websites with WordPress, YOOtheme Pro, and clean code
+                Building responsive, client-focused websites with WordPress, YOOtheme Pro, and clean code.
               </p>
             </div>
           </div>
@@ -161,13 +194,14 @@ const scrollToExperience = () => {
   
   {/* Photo container - Now with a cropped bottom */}
   <div className="relative z-10">
-    <div className="overflow-hidden rounded-b-full mb-[100px]">
+    <div className="relative overflow-hidden rounded-b-full mb-[100px]">
       <img 
         src="/imgs/black2.png" 
         alt="John Ashley Villanueva - Software Engineer"
         className="w-[425px] h-[560px] object-cover object-[center_top] ml-2" 
 
       />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_10%)]" />
     </div>
     
     {/* Floating accent dots */}
@@ -176,60 +210,56 @@ const scrollToExperience = () => {
   </div>
 </div>
           {/* Right Side Content */}
-          <div className="absolute right-2 md:right-6 top-1/2 transform -translate-y-1/2 z-20 max-w-md">
-            <div className={`text-right space-y-4 transition-all duration-700 ${visible ? 'animate-fade-in-right' : 'animate-fade-out-right'}`}>
+          <div className="absolute right-0 bottom-28 z-20 w-full max-w-sm">
+            <div className={`text-right space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-right' : 'animate-fade-out-right'}`}>
 
-              <div className="space-y-2">
-                <div className="text-2xl md:text-4xl text-white font-bold min-h-[5rem] leading-tight whitespace-pre-line">
+              <div className="space-y-1">
+                <div className="text-2xl md:text-4xl text-white font-bold min-h-[3.5rem] leading-tight whitespace-pre-line">
                   <span>{text}</span>
-                  <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
+                  <span className="animate-cursor-blink">|</span>
                 </div>
                 {/* CHANGED: new description */}
-                <div className="gap-3">
-                <p className="text-gray-400 text-sm">
-                  Web Developer at Getmilk with a BS in Information Technology,
-                </p>
-                <p className="text-gray-400 text-sm">
-                  building responsive WordPress and YOOtheme Pro websites.
-                </p>
+                <div className="space-y-1 text-sm text-gray-400">
+                  <p>Web Developer at Getmilk</p>
+                  <p>BS in Information Technology</p>
                 </div>
               </div>
               
-              <div className="flex flex-col items-end gap-3">
+              <div className="flex flex-col items-stretch gap-3">
                 <button 
-                  onClick={scrollToExperience}
-                  className="px-6 py-2 bg-white md:w-[350px] rounded-lg border border-black text-black font-medium hover:bg-gray-200 transition-all duration-300 hover:scale-105 text-sm"
+                  onClick={() => scrollToSection('experience')}
+                  className="site-button site-button-primary h-12 w-full px-6 shadow-lg shadow-black/20"
                 >
                   View My Work
                 </button>
                 <a
                   href="/Villanueva, John Ashley D. CV2.pdf"
                   download
-                  className="px-6 py-2 border md:w-[350px] rounded-lg border-white text-white font-medium hover:bg-white hover:text-black transition-all duration-300 hover:scale-105 text-center text-sm"
+                  className="site-button site-button-secondary h-12 w-full px-6"
                 >
                   Download CV
                 </a>
               </div>
               
-<div className="flex items-center justify-end gap-4 mt-6">
+<div className="flex items-center justify-end gap-3 mt-4">
   <a
     href="https://github.com/Ashlipogi"
     target="_blank"
     rel="noopener noreferrer"
-    className="p-2 border border-white rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+    className="site-icon-button"
     aria-label="GitHub"
   >
-    <Github className="w-6 h-6" />
+    <Github className="h-5 w-5" />
   </a>
 
   <a
     href="https://www.linkedin.com/in/john-ashley-villanueva-29b607265"
     target="_blank"
     rel="noopener noreferrer"
-    className="p-2 border border-white rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+    className="site-icon-button"
     aria-label="LinkedIn"
   >
-    <Linkedin className="w-6 h-6" />
+    <Linkedin className="h-5 w-5" />
   </a>
 </div>
 
@@ -238,9 +268,9 @@ const scrollToExperience = () => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="lg:hidden flex flex-col items-center text-center space-y-6 animate-fade-in">
+        <div className="lg:hidden min-h-[calc(110svh-5rem)] flex flex-col items-center justify-end text-center space-y-3 pb-12 animate-fade-in md:justify-start md:pt-20">
           {/* Status Badge */}
-          <div className="inline-flex -mb-10 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
+          <div className="inline-flex -mb-10 md:mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
             {/* CHANGED: blue dot + new badge text */}
             <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
             <span className="text-gray-300">Currently working at Getmilk</span>
@@ -254,13 +284,14 @@ const scrollToExperience = () => {
             
             {/* Photo container */}
   <div className="relative z-10 -mb-20">
-    <div className="overflow-hidden rounded-b-full mb-[110px]">
+    <div className="relative overflow-hidden rounded-b-full mb-[110px]">
       <img 
         src="/imgs/black2.png" 
         alt="John Ashley Villanueva - Software Engineer"
         className="w-[245px] h-[330px] object-cover object-[center_top] ml-2" 
 
       />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_10%)]" />
     </div>
 
           
@@ -272,73 +303,69 @@ const scrollToExperience = () => {
           </div>
           
           {/* Name and Introduction */}
-          <div className="space-y-3">
+          <div className="space-y-1">
             <div>
               <h3 className="text-sm text-gray-400 mb-1">Hey there! I'm</h3>
-            <h1 className="text-2xl font-bold text-white leading-tight min-h-[2.5rem]">
+            <h1 className="text-2xl font-bold text-white leading-tight min-h-[2.5rem] whitespace-pre-line">
               <span>{nameText}</span>
-              <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
+              <span className="animate-cursor-blink">|</span>
             </h1>
 
             </div>
             
             {/* Animated Title */}
-            <div className="text-xl text-white font-bold min-h-[3rem] leading-tight whitespace-pre-line">
+            <div className="text-xl text-white font-bold min-h-[2.5rem] leading-tight whitespace-pre-line">
               <span>{text}</span>
-              <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>|</span>
+              <span className="animate-cursor-blink">|</span>
             </div>
             
             {/* CHANGED: new description */}
-            <p className="text-gray-400 text-sm px-4 leading-relaxed">
-              Web Developer at Getmilk with a BS in Information Technology, building responsive WordPress and YOOtheme Pro websites for clients.
-            </p>
+            <div className="space-y-1 px-4 text-sm text-gray-400">
+              <p>Web Developer at Getmilk</p>
+              <p>BS in Information Technology</p>
+            </div>
           </div>
           
           {/* Action Buttons */}
-          <div className="flex flex-col gap-3 w-full px-4 max-w-sm">
+          <div className="flex w-full max-w-sm flex-col gap-3 px-4">
             <button 
-              onClick={scrollToExperience}
-              className="w-full px-6 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-200 transition-all duration-300 text-sm"
+              onClick={() => scrollToSection('experience')}
+              className="site-button site-button-primary h-12 w-full px-6 shadow-lg shadow-black/20"
             >
               View My Work
             </button>
             <a
               href="/Villanueva, John Ashley D. CV2.pdf"
               download
-              className="w-full px-6 py-3 border border-white text-white rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 text-center text-sm"
+              className="site-button site-button-secondary h-12 w-full px-6"
             >
               Download CV
             </a>
           </div>
           
-<div className="flex items-center justify-end gap-4 mt-6">
+<div className="flex items-center justify-center gap-3 mt-5">
   <a
     href="https://github.com/Ashlipogi"
     target="_blank"
     rel="noopener noreferrer"
-    className="p-2 border border-white rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+    className="site-icon-button"
     aria-label="GitHub"
   >
-    <Github className="w-6 h-6" />
+    <Github className="h-5 w-5" />
   </a>
 
   <a
     href="https://www.linkedin.com/in/john-ashley-villanueva-29b607265"
     target="_blank"
     rel="noopener noreferrer"
-    className="p-2 border border-white rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+    className="site-icon-button"
     aria-label="LinkedIn"
   >
-    <Linkedin className="w-6 h-6" />
+    <Linkedin className="h-5 w-5" />
   </a>
 </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-<div className="absolute -bottom-5 md:bottom-6 animate-bounce z-30">
-  <ArrowDown className="w-6 h-6 text-white/60" />
-</div>
 
     </section>
   );

@@ -97,7 +97,12 @@ const Skills = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
       { threshold: 0.3 }
     );
 
@@ -120,20 +125,22 @@ const Skills = () => {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
+          <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+            My Toolkit
+          </p>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            Technical Skills
+            Skills, Tools &amp; Technologies
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto" />
-          <p className="text-gray-400 max-w-2xl mt-4 mx-auto">
+          <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base leading-relaxed">
             Here are the technologies and tools I work with to bring ideas to life.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 mb-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mb-16">
           {techStack.map((tech, idx) => (
 
              <SpotlightCard>
-            <div key={idx} className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg p-6 hover:bg-white/20 transition-all duration-300 group">
-              <tech.icon className="w-12 h-12 text-white mb-2 group-hover:scale-110 transition-transform duration-300" />
+            <div key={idx} className="site-card flex flex-col items-center justify-center p-6 hover:bg-white/10 group">
+              <tech.icon className="w-12 h-12 text-white mb-2" />
               <span className="text-xs text-gray-300 text-center font-medium">{tech.name}</span>
             </div>
               </SpotlightCard>
@@ -141,22 +148,18 @@ const Skills = () => {
         </div>
  
         {/* Tools I'm Familiar With Section */}
-        <div className="mt-16">
-          <h3 className="text-2xl font-semibold text-white text-center mb-4">
-            Tools I'm Familiar With
-          </h3>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full mx-auto" />
-          <div className="relative overflow-hidden mt-4">
-            <div className="flex animate-slide-left-infinite space-x-8 whitespace-nowrap min-w-max">
+        <div className="mt-12">
+          <div className="relative overflow-hidden">
+            <div className="flex animate-slide-left-infinite space-x-2 whitespace-nowrap min-w-max">
               {duplicatedToolsData.map((tool, index) => (
                 <SpotlightCard
                   key={index}
-                  className="flex-shrink-0 flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg p-6 w-32 h-32 hover:bg-white/20 transition-all duration-300 group"
+                  className="site-card flex-shrink-0 flex flex-col items-center justify-center p-6 w-32 h-32 hover:bg-white/10 group"
                 >
                   <img 
                     src={tool.image} 
                     alt={tool.name}
-                    className={`object-contain mb-2 group-hover:scale-110 transition-transform duration-300 ${
+                    className={`object-contain mb-2 ${
                       tool.name === 'XAMPP'
                         ? 'w-10 h-10'
                         : tool.name === 'Microsoft Office' || tool.name === 'Canva'

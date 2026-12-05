@@ -1,5 +1,17 @@
 import { Renderer, Program, Mesh, Color, Triangle } from "ogl";
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
+
+const DEFAULT_COLOR_STOPS = ["#5227FF", "#7cff67", "#5227FF"];
+const FRAME_INTERVAL = 1000 / 30;
+
+const colorStopsToRgb = (stops: string[]) =>
+  stops.map((hex) => {
+    const color = new Color(hex.length === 9 ? hex.substring(0, 7) : hex);
+    return [color.r, color.g, color.b];
+  });
+
+const colorStopsMatch = (left: string[], right: string[]) =>
+  left.length === right.length && left.every((stop, index) => stop === right[index]);
 
 const VERT = `#version 300 es
 in vec2 position;
@@ -107,9 +119,15 @@ void main() {
 }
 `;
 
-export default function Aurora(props) {
+function Aurora(props: {
+  colorStops?: string[];
+  amplitude?: number;
+  blend?: number;
+  speed?: number;
+  time?: number;
+}) {
   const {
-    colorStops = ["#5227FF", "#7cff67", "#5227FF"],
+    colorStops = DEFAULT_COLOR_STOPS,
     amplitude = 1.0,
     blend = 0.5
   } = props;
@@ -151,12 +169,7 @@ export default function Aurora(props) {
       delete geometry.attributes.uv;
     }
 
-const colorStopsArray = colorStops.map((hex) => {
-  // Remove alpha channel if present
-  const hexWithoutAlpha = hex.length === 9 ? hex.substring(0, 7) : hex;
-  const c = new Color(hexWithoutAlpha);
-  return [c.r, c.g, c.b];
-});
+    let activeColorStops = [...colorStops];
 
     program = new Program(gl, {
       vertex: VERT,
@@ -164,7 +177,7 @@ const colorStopsArray = colorStops.map((hex) => {
       uniforms: {
         uTime: { value: 0 },
         uAmplitude: { value: amplitude },
-        uColorStops: { value: colorStopsArray },
+        uColorStops: { value: colorStopsToRgb(colorStops) },
         uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
         uBlend: { value: blend }
       }
@@ -173,26 +186,70 @@ const colorStopsArray = colorStops.map((hex) => {
     const mesh = new Mesh(gl, { geometry, program });
     ctn.appendChild(gl.canvas);
 
-    let animateId = 0;
+    let animateId: number | null = null;
+    let isIntersecting = false;
+    let lastFrameTime = 0;
+
     const update = (t) => {
+      animateId = null;
+      if (!isIntersecting || document.hidden) return;
+
+      if (t - lastFrameTime >= FRAME_INTERVAL) {
+        lastFrameTime = t;
+        const { time = t * 0.01, speed = 1.0 } = propsRef.current;
+        program.uniforms.uTime.value = time * speed * 0.1;
+        program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0;
+        program.uniforms.uBlend.value = propsRef.current.blend ?? blend;
+
+        const stops = propsRef.current.colorStops ?? colorStops;
+        if (!colorStopsMatch(stops, activeColorStops)) {
+          activeColorStops = [...stops];
+          program.uniforms.uColorStops.value = colorStopsToRgb(stops);
+        }
+
+        renderer.render({ scene: mesh });
+      }
+
       animateId = requestAnimationFrame(update);
-      const { time = t * 0.01, speed = 1.0 } = propsRef.current;
-      program.uniforms.uTime.value = time * speed * 0.1;
-      program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0;
-      program.uniforms.uBlend.value = propsRef.current.blend ?? blend;
-      const stops = propsRef.current.colorStops ?? colorStops;
-      program.uniforms.uColorStops.value = stops.map((hex) => {
-        const c = new Color(hex);
-        return [c.r, c.g, c.b];
-      });
-      renderer.render({ scene: mesh });
     };
-    animateId = requestAnimationFrame(update);
+
+    const startAnimation = () => {
+      if (isIntersecting && !document.hidden && animateId === null) {
+        animateId = requestAnimationFrame(update);
+      }
+    };
+
+    const stopAnimation = () => {
+      if (animateId !== null) {
+        cancelAnimationFrame(animateId);
+        animateId = null;
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isIntersecting = entry.isIntersecting;
+      if (isIntersecting) {
+        startAnimation();
+      } else {
+        stopAnimation();
+      }
+    });
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    };
+    visibilityObserver.observe(ctn);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     resize();
 
     return () => {
-      cancelAnimationFrame(animateId);
+      stopAnimation();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resize);
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);
@@ -204,3 +261,5 @@ const colorStopsArray = colorStops.map((hex) => {
 
   return <div ref={ctnDom} className="w-full h-full" />;
 }
+
+export default memo(Aurora);
