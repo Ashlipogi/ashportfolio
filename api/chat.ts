@@ -84,6 +84,8 @@ CAREER GOALS:
 
 CONTACT INFORMATION:
 - Email: villanuevajohn519@gmail.com
+- Phone: +63 947 829 4412
+- Location: Cabadbaran City, Agusan del Norte, Philippines
 - GitHub: https://github.com/Ashlipogi
 - LinkedIn: https://www.linkedin.com/in/john-ashley-villanueva-29b607265
 - Facebook: https://www.facebook.com/AZHLEEH

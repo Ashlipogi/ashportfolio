@@ -4,6 +4,8 @@ const ContactMe = () => {
 
   const contactRef = useRef(null);
     const [visible, setVisible] = useState(false);
+  const submissionSent =
+    new URLSearchParams(window.location.search).get('contact') === 'sent';
   
     useEffect(() => {
       const observer = new IntersectionObserver(
@@ -24,6 +26,15 @@ const ContactMe = () => {
         if (contactRef.current) observer.unobserve(contactRef.current);
       };
     }, []);
+
+  useEffect(() => {
+    if (submissionSent) {
+      requestAnimationFrame(() => {
+        contactRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, [submissionSent]);
+
 const contactDetails = (
   <div className="space-y-6">
     <div className="flex items-start gap-4">
@@ -94,7 +105,7 @@ const socialLinks = (
  <section
       id="contact" 
       ref={contactRef}
-      className={`py-20 px-4 transition-opacity duration-700 ${
+      className={`scroll-mt-24 py-20 px-4 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >
@@ -131,10 +142,24 @@ const socialLinks = (
               <input type="hidden" name="_subject" value="New portfolio contact form submission" />
               <input
                 type="hidden"
+                name="_next"
+                value={`${window.location.origin}${window.location.pathname}?contact=sent#contact`}
+              />
+              <input
+                type="hidden"
                 name="_autoresponse"
                 value="Thanks for reaching out! I've received your message and will get back to you as soon as possible."
               />
               <input type="hidden" name="_template" value="table" />
+              {submissionSent && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-md border border-green-400/40 bg-green-900/30 p-4 text-green-300"
+                >
+                  Thanks for your message! I’ll get back to you as soon as possible.
+                </div>
+              )}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
