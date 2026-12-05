@@ -302,6 +302,12 @@ body {
   overflow-x: hidden;
   position: relative; /* Helps with fixed/absolute positioning */
 }
+
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
