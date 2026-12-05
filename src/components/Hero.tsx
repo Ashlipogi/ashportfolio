@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Code, Github, Linkedin } from 'lucide-react';
-import { useIsMobile } from '../hooks/use-mobile';
 import Aurora from './Aura';
 
 const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
@@ -8,7 +7,6 @@ const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
 const Hero = () => {
   const [nameText, setNameText] = useState('');
   const [text, setText] = useState('');
-  const isMobile = useIsMobile();
     const heroRef = useRef(null);
   const heroInViewRef = useRef(false);
    const [visible, setVisible] = useState(false);
@@ -138,14 +136,14 @@ const scrollToSection = (sectionId: string) => {
   id="hero"
   ref={heroRef}
   className={`min-h-screen flex items-center justify-center relative px-4 transition-opacity duration-700 ${
-    isMobile ? 'pt-20 pb-16' : ''
-  } ${visible ? 'opacity-100' : 'opacity-0'}`}
+    visible ? 'opacity-100' : 'opacity-0'
+  }`}
   style={{
     transform: 'translate3d(0,0,0)', // Force hardware acceleration
     backfaceVisibility: 'hidden' // Another performance optimization
   }}
 >
-<div className="hidden lg:block absolute inset-0 w-full h-full z-0">
+<div className="hidden min-[960px]:block absolute inset-0 w-full h-full z-0">
   <Aurora
     colorStops={HERO_AURORA_COLOR_STOPS}
     blend={0.3}  // Reduced blend for more subtle transitions
@@ -157,7 +155,7 @@ const scrollToSection = (sectionId: string) => {
       <div className="max-w-6xl mx-auto w-full relative z-20">
         
         {/* Desktop Layout */}
-        <div className="hidden lg:block">
+        <div className="hidden min-[960px]:block">
           {/* Left Side Content */}
   <div className="absolute left-0 bottom-28 z-20 max-w-md">
             <div className={`text-left space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
@@ -268,9 +266,9 @@ const scrollToSection = (sectionId: string) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="lg:hidden min-h-[calc(110svh-5rem)] flex flex-col items-center justify-end text-center space-y-3 pb-12 animate-fade-in md:justify-start md:pt-20">
+        <div className="min-[960px]:hidden min-h-[calc(110svh-5rem)] flex flex-col items-center justify-start text-center space-y-3 pb-12 pt-28 animate-fade-in">
           {/* Status Badge */}
-          <div className="inline-flex -mb-10 md:mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
+          <div className="inline-flex mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
             {/* CHANGED: blue dot + new badge text */}
             <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
             <span className="text-gray-300">Currently working at Getmilk</span>
