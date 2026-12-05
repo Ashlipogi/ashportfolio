@@ -20,6 +20,33 @@ const MemoizedContactMe = memo(ContactMe);
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState('hero');
+  const [systemPrefersDark, setSystemPrefersDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+  const [lightsOverride, setLightsOverride] = useState<boolean | null>(() => {
+    const savedPreference = window.localStorage.getItem('portfolio-lights-preference');
+    return savedPreference === 'on' ? true : savedPreference === 'off' ? false : null;
+  });
+  const lightsOn = lightsOverride ?? !systemPrefersDark;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+      setSystemPrefersDark(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
+  }, []);
+
+  useEffect(() => {
+    if (lightsOverride === null) {
+      window.localStorage.removeItem('portfolio-lights-preference');
+      return;
+    }
+
+    window.localStorage.setItem('portfolio-lights-preference', lightsOverride ? 'on' : 'off');
+  }, [lightsOverride]);
 
 useEffect(() => {
   const sections = document.querySelectorAll('section[id]');
@@ -48,11 +75,15 @@ useEffect(() => {
 }, []);
 
   return (
-    <div className="relative min-h-screen text-white">
-      <StaticAnimatedBackground />
+    <div className={`relative min-h-screen text-white ${lightsOn ? 'light-theme' : ''}`}>
+      <StaticAnimatedBackground lightsOn={lightsOn} />
       {/* <CustomCursor activeSection={activeSection} /> */}
       <div className="relative z-10">
-        <Navigation activeSection={activeSection} />
+        <Navigation
+          activeSection={activeSection}
+          lightsOn={lightsOn}
+          onToggleLights={() => setLightsOverride(!lightsOn)}
+        />
         <MemoizedHero />
         <MemoizedAbout />
         <MemoizedSkills />

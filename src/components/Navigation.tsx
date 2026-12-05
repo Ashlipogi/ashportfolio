@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 interface NavigationProps {
   activeSection: string;
+  lightsOn: boolean;
+  onToggleLights: () => void;
 }
 
-const Navigation = ({ activeSection }: NavigationProps) => {
+const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
@@ -54,6 +57,25 @@ const Navigation = ({ activeSection }: NavigationProps) => {
       : 'bg-transparent'
     : 'bg-black/80 backdrop-blur-lg border-b border-white/10';
 
+  const lightsToggle = (
+    <button
+      type="button"
+      role="switch"
+      aria-label="Lights"
+      aria-checked={lightsOn}
+      title={lightsOn ? 'Turn lights off' : 'Turn lights on'}
+      onClick={onToggleLights}
+      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-2 text-sm text-gray-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+    >
+      <Sun aria-hidden="true" size={16} />
+      <span className={`relative h-5 w-9 rounded-full transition-colors ${lightsOn ? 'bg-amber-400' : 'bg-gray-600'}`}>
+        <span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${lightsOn ? 'translate-x-4' : 'translate-x-0'}`} />
+      </span>
+      <Moon aria-hidden="true" size={16} />
+      <span className="lights-toggle-label">Lights {lightsOn ? 'on' : 'off'}</span>
+    </button>
+  );
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
@@ -90,25 +112,29 @@ const Navigation = ({ activeSection }: NavigationProps) => {
     >
       {item.label}
       {isActive && !isContact && (
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full" />
+        <div className="nav-active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full" />
       )}
     </button>
   );
 })}
-
+            {lightsToggle}
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="min-[960px]:hidden p-2 text-gray-300 hover:text-white"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <div className="space-y-1">
-              <div className={`w-5 h-0.5 bg-current transition-transform ${isOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-              <div className={`w-5 h-0.5 bg-current transition-opacity ${isOpen ? 'opacity-0' : ''}`} />
-              <div className={`w-5 h-0.5 bg-current transition-transform ${isOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
-            </div>
-          </button>
+          <div className="min-[960px]:hidden flex items-center gap-3">
+            {lightsToggle}
+            <button
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="p-2 text-gray-300 hover:text-white"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              <div className="space-y-1">
+                <div className={`w-5 h-0.5 bg-current transition-transform ${isOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
+                <div className={`w-5 h-0.5 bg-current transition-opacity ${isOpen ? 'opacity-0' : ''}`} />
+                <div className={`w-5 h-0.5 bg-current transition-transform ${isOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
+              </div>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}

@@ -719,12 +719,12 @@ const Experience = () => {
           }}
         >
           <div
-            className="relative w-full h-full max-w-[1200px] max-h-[95dvh] bg-black/90 border border-white/20 rounded-2xl overflow-hidden flex flex-col"
+            className="project-modal relative w-full h-full max-w-[1200px] max-h-[95dvh] bg-black/90 border border-white/20 rounded-2xl overflow-hidden flex flex-col"
             style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-3 border-b border-white/20 bg-black/90 sticky top-0 z-20">
+            <div className="modal-dark-surface flex items-center justify-between p-3 border-b border-white/20 bg-black/90 sticky top-0 z-20">
               <div>
                 <h3 className="text-2xl font-bold text-white">
                   {modalType === 'work'
@@ -748,7 +748,7 @@ const Experience = () => {
 
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
               {/* Image Viewer */}
-              <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-black">
+              <div className="modal-dark-surface flex min-h-0 min-w-0 flex-1 flex-col bg-black">
                 <div className="relative flex min-h-[40vh] flex-1 items-center justify-center p-0 lg:min-h-0">
                   {(() => {
                     const allImages = getAllImages();
@@ -789,7 +789,7 @@ const Experience = () => {
                   const currentImage = getAllImages()[selectedImageIndex];
                   if (!currentImage) return null;
                   return (
-                    <div className="border-t border-white/10 bg-white/[0.03] px-4 py-4 lg:px-6">
+                    <div className="modal-dark-surface border-t border-white/10 bg-white/[0.03] px-4 py-4 lg:px-6">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-semibold text-white">{currentImage.title}</h4>
                         <span className="text-xs text-gray-400">{currentImage.category}</span>
@@ -832,7 +832,7 @@ const Experience = () => {
                                 alt={image.title}
                                 className="w-full h-16 object-cover"
                               />
-                              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                              <div className="modal-dark-surface absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
                                 <span className="text-xs text-white text-center px-1">{image.title}</span>
                               </div>
                             </button>

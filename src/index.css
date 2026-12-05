@@ -329,6 +329,135 @@ img {
   }
 }
 
+.light-theme {
+  color-scheme: light;
+  color: #0f172a;
+}
+
+.light-theme .text-white {
+  color: #0f172a;
+}
+
+.light-theme .text-gray-100,
+.light-theme .text-gray-200 {
+  color: #334155;
+}
+
+.light-theme .text-gray-300,
+.light-theme .text-gray-400 {
+  color: #475569;
+}
+
+.light-theme .achievement-bullet {
+  background-color: #475569;
+}
+
+.light-theme [class~="hover:text-white"]:hover {
+  color: #0f172a;
+}
+
+.light-theme [class~="text-white/40"],
+.light-theme [class~="text-white/70"] {
+  color: #64748b;
+}
+
+.light-theme [class~="bg-white/5"],
+.light-theme [class~="bg-white/10"],
+.light-theme [class~="bg-white/15"],
+.light-theme [class~="bg-white/20"] {
+  background-color: #e2e8f0;
+}
+
+.light-theme [class~="border-white/10"],
+.light-theme [class~="border-white/15"],
+.light-theme [class~="border-white/20"],
+.light-theme [class~="border-white/30"] {
+  border-color: #cbd5e1;
+}
+
+.light-theme nav {
+  background-color: rgb(248 250 252 / 90%);
+  border-color: #e2e8f0;
+}
+
+.light-theme nav .nav-active-indicator {
+  background-color: #0f172a;
+}
+
+.light-theme .site-card {
+  border-color: #cbd5e1;
+  background-color: rgb(255 255 255 / 90%);
+  box-shadow: 0 12px 30px rgb(15 23 42 / 10%);
+}
+
+.light-theme .site-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 16px 36px rgb(15 23 42 / 14%);
+}
+
+.light-theme .site-button-primary {
+  border-color: #0f172a;
+  background-color: #0f172a;
+  color: #fff;
+}
+
+.light-theme .site-button-secondary,
+.light-theme .site-icon-button {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.light-theme input,
+.light-theme textarea {
+  border-color: #cbd5e1;
+  background-color: #fff;
+  color: #0f172a;
+}
+
+.light-theme .project-modal {
+  border-color: #cbd5e1;
+  background-color: #fff;
+}
+
+.light-theme .project-modal .modal-dark-surface,
+.light-theme .project-modal [class~="bg-white/10"] {
+  background-color: #f8fafc;
+}
+
+.light-theme .project-modal .text-white {
+  color: #0f172a;
+}
+
+.light-theme .project-modal .text-gray-300,
+.light-theme .project-modal .text-gray-400 {
+  color: #475569;
+}
+
+.light-theme .project-modal [class~="bg-black/70"] {
+  border-color: #cbd5e1;
+  background-color: rgb(255 255 255 / 90%);
+}
+
+.light-theme .project-modal [class~="hover:bg-black/90"]:hover,
+.light-theme .project-modal [class~="bg-black/40"] {
+  background-color: #e2e8f0;
+}
+
+.light-theme .project-modal [class~="border-white"] {
+  border-color: #0f172a;
+}
+
+.light-theme [role="tab"][data-state="inactive"]:hover {
+  color: #0f172a;
+}
+
+@media (max-width: 380px) {
+  .lights-toggle-label {
+    display: none;
+  }
+}
+
 /* Prevent text selection during dragging */
 .circular-gallery-container {
   user-select: none;

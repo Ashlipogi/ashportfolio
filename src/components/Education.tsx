@@ -113,7 +113,7 @@ const educationRef = useRef(null);
                   <ul className="space-y-2">
                     {edu.achievements.map((achievement, achievementIndex) => (
                       <li key={achievementIndex} className="flex items-start gap-3 text-gray-400">
-                        <div className="w-1.5 h-1.5 bg-white rounded-full mt-2 flex-shrink-0" />
+                        <div className="achievement-bullet w-1.5 h-1.5 bg-white rounded-full mt-2 flex-shrink-0" />
                         <span>{achievement}</span>
                       </li>
                     ))}
