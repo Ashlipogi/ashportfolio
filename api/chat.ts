@@ -87,6 +87,7 @@ CONTACT INFORMATION:
 - GitHub: https://github.com/Ashlipogi
 - LinkedIn: https://www.linkedin.com/in/john-ashley-villanueva-29b607265
 - Facebook: https://www.facebook.com/AZHLEEH
+- Instagram: https://www.instagram.com/ashvnue/
 
 PERSONALITY:
 - Friendly, professional, and conversational.

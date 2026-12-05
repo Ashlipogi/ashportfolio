@@ -136,14 +136,13 @@ const Skills = () => {
           </p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mb-16">
-          {techStack.map((tech, idx) => (
-
-             <SpotlightCard>
-            <div key={idx} className="site-card flex flex-col items-center justify-center p-6 hover:bg-white/10 group">
-              <tech.icon className="w-12 h-12 text-white mb-2" />
-              <span className="text-xs text-gray-300 text-center font-medium">{tech.name}</span>
-            </div>
-              </SpotlightCard>
+          {techStack.map((tech) => (
+            <SpotlightCard key={tech.name}>
+              <div className="site-card flex flex-col items-center justify-center p-6 hover:bg-white/10 group">
+                <tech.icon className="w-12 h-12 text-white mb-2" />
+                <span className="text-xs text-gray-300 text-center font-medium">{tech.name}</span>
+              </div>
+            </SpotlightCard>
           ))}
         </div>
  

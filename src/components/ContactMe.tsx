@@ -1,6 +1,5 @@
 import { ArrowUpRight, Mail, Phone, Facebook, Instagram, MapPin } from 'lucide-react';
-import { useState, useEffect,useRef } from 'react';
-import emailjs from '@emailjs/browser';
+import { useState, useEffect, useRef } from 'react';
 const ContactMe = () => {
 
   const contactRef = useRef(null);
@@ -25,116 +24,6 @@ const ContactMe = () => {
         if (contactRef.current) observer.unobserve(contactRef.current);
       };
     }, []);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{
-    success: boolean;
-    message: string;
-  } | null>(null);
-
-  // Hardcoded EmailJS credentials
-  const emailjsConfig = {
-    serviceId: 'service_3ibazqz', 
-    templateId: 'template_fslgagk',
-    publicKey: '4u5cGEMWBlybR2bQr' 
-  };
-
-  // Initialize EmailJS
-  useEffect(() => {
-    emailjs.init(emailjsConfig.publicKey);
-  }, []);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  
-  // Basic validation
-  if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-    setSubmitStatus({
-      success: false,
-      message: 'Please fill out all fields.'
-    });
-    return;
-  }
-
-  setIsSubmitting(true);
-  setSubmitStatus(null);
-
-  try {
-    // Debug log
-    console.log('Attempting to send with:', {
-      serviceId: emailjsConfig.serviceId,
-      templateId: emailjsConfig.templateId,
-      publicKey: emailjsConfig.publicKey
-    });
-
-    // Send main message to yourself
-    const mainResponse = await emailjs.send(
-      emailjsConfig.serviceId,
-      emailjsConfig.templateId,
-      {
-        from_name: formData.name,
-        from_email: formData.email,
-        message: formData.message,
-        reply_to: formData.email
-      }
-    );
-    console.log('Main message response:', mainResponse);
-
-    // Send auto-reply
-    const autoReplyResponse = await emailjs.send(
-      emailjsConfig.serviceId,
-      'template_cl2yp3i', 
-      {
-        to_name: formData.name,
-        to_email: formData.email
-      }
-    );
-    console.log('Auto-reply response:', autoReplyResponse);
-
-    setSubmitStatus({
-      success: true,
-      message: 'Message sent successfully! Check your email for confirmation.'
-    });
-    setFormData({ name: '', email: '', message: '' });
-
-  } catch (error: any) {
-    console.error('Full error details:', {
-      error: error,
-      message: error?.message,
-      text: error?.text,
-      status: error?.status
-    });
-
-    let errorMessage = 'Failed to send message. ';
-    if (error?.status === 400) {
-      errorMessage += 'Invalid template or service ID.';
-    } else if (error?.status === 429) {
-      errorMessage += 'Too many requests. Please try again later.';
-    } else {
-      errorMessage += 'Please try again later.';
-    }
-
-    setSubmitStatus({
-      success: false,
-      message: errorMessage + ' Or contact me directly at villanuevajohn519@gmail.com'
-    });
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-
 const contactDetails = (
   <div className="space-y-6">
     <div className="flex items-start gap-4">
@@ -189,7 +78,7 @@ const socialLinks = (
         <Facebook className="h-5 w-5" />
       </a>
       <a
-        href="https://www.instagram.com/ashzyed/"
+        href="https://www.instagram.com/ashvnue/"
         target="_blank"
         rel="noopener noreferrer"
         className="site-icon-button"
@@ -234,21 +123,18 @@ const socialLinks = (
               {socialLinks}
             </div>
 
-            {submitStatus && (
-              <div
-                role="status"
-                aria-live="polite"
-                className={`mb-6 rounded-md border p-4 ${
-                  submitStatus.success
-                    ? 'border-green-400/40 bg-green-900/30 text-green-300'
-                    : 'border-red-400/40 bg-red-900/30 text-red-300'
-                }`}
-              >
-                {submitStatus.message}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form
+              action="https://formsubmit.co/villanuevajohn519@gmail.com"
+              method="POST"
+              className="space-y-5"
+            >
+              <input type="hidden" name="_subject" value="New portfolio contact form submission" />
+              <input
+                type="hidden"
+                name="_autoresponse"
+                value="Thanks for reaching out! I've received your message and will get back to you as soon as possible."
+              />
+              <input type="hidden" name="_template" value="table" />
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
@@ -258,13 +144,10 @@ const socialLinks = (
                     type="text"
                     id="name"
                     name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
                     autoComplete="name"
                     className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                     placeholder="Your name"
                     required
-                    disabled={isSubmitting}
                   />
                 </div>
 
@@ -276,15 +159,26 @@ const socialLinks = (
                     type="email"
                     id="email"
                     name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
                     autoComplete="email"
                     className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                     placeholder="you@example.com"
                     required
-                    disabled={isSubmitting}
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="subject" className="mb-2 block text-sm font-medium text-gray-300">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
+                  placeholder="What would you like to discuss?"
+                  required
+                />
               </div>
 
               <div>
@@ -294,22 +188,18 @@ const socialLinks = (
                 <textarea
                   id="message"
                   name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
                   rows={6}
                   className="w-full resize-y rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                   placeholder="Tell me a little about your project..."
                   required
-                  disabled={isSubmitting}
                 />
               </div>
 
               <button
                 type="submit"
                 className="site-button site-button-primary h-12 px-6"
-                disabled={isSubmitting}
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                Send Message
                 <ArrowUpRight className="h-4 w-4" />
               </button>
             </form>
