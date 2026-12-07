@@ -84,7 +84,7 @@ useEffect(() => {
           lightsOn={lightsOn}
           onToggleLights={() => setLightsOverride(!lightsOn)}
         />
-        <MemoizedHero />
+        <MemoizedHero lightsOn={lightsOn} />
         <MemoizedAbout />
         <MemoizedSkills lightsOn={lightsOn} />
         <MemoizedExperience />

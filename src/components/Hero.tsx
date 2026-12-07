@@ -4,7 +4,11 @@ import Aurora from './Aura';
 
 const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
 
-const Hero = () => {
+interface HeroProps {
+  lightsOn: boolean;
+}
+
+const Hero = ({ lightsOn }: HeroProps) => {
   const [nameText, setNameText] = useState('');
   const [text, setText] = useState('');
     const heroRef = useRef(null);
@@ -151,9 +155,9 @@ const scrollToSection = (sectionId: string) => {
     speed={0.3}
   />
 </div>
-<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,560px)] max-w-full -translate-x-1/2 max-[959px]:block max-[640px]:w-[min(130vw,650px)] max-[640px]:max-w-none">
+<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
   <img
-    src="/imgs/black2.png"
+    src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
     alt=""
     aria-hidden="true"
     className="block h-auto w-full"
@@ -203,12 +207,18 @@ const scrollToSection = (sectionId: string) => {
   <div className="relative z-10">
     <div className="relative overflow-hidden rounded-b-full mb-[100px]">
       <img 
-        src="/imgs/black2.png" 
+        src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
         alt="John Ashley Villanueva - Software Engineer"
         className="w-[425px] h-[560px] object-cover object-[center_top] ml-2" 
 
       />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_10%)]" />
+      <div
+        className={`pointer-events-none absolute inset-0 ${
+          lightsOn
+            ? 'bg-[linear-gradient(to_top,#fff_0%,transparent_10%)]'
+            : 'bg-[linear-gradient(to_top,#000_0%,transparent_10%)]'
+        }`}
+      />
     </div>
     
     {/* Floating accent dots */}
