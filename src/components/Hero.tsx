@@ -155,7 +155,7 @@ const scrollToSection = (sectionId: string) => {
     speed={0.3}
   />
 </div>
-<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
+<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[500px]:w-[min(200vw,800px)] max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
   <img
     src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
     alt=""

@@ -72,7 +72,6 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
         <span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${lightsOn ? 'translate-x-4' : 'translate-x-0'}`} />
       </span>
       <Moon aria-hidden="true" size={16} />
-      <span className="lights-toggle-label">Lights {lightsOn ? 'on' : 'off'}</span>
     </button>
   );
 
@@ -81,13 +80,13 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
       <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center justify-between h-[4.5rem]">
+        <div className="flex items-center justify-between h-[87px]">
           {/* Logo */}
 
 <img
-  src="imgs/AshDeev.png"
+  src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
   alt="AshDev Logo"
-  className="h-10 w-auto cursor-pointer"
+  className="h-20 w-auto cursor-pointer"
   onClick={() => scrollToSection('hero')}
 />
 

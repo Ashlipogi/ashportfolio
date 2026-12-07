@@ -478,12 +478,6 @@ img {
   color: #0f172a;
 }
 
-@media (max-width: 380px) {
-  .lights-toggle-label {
-    display: none;
-  }
-}
-
 /* Prevent text selection during dragging */
 .circular-gallery-container {
   user-select: none;
