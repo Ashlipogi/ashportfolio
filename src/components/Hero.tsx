@@ -135,7 +135,7 @@ const scrollToSection = (sectionId: string) => {
 
   id="hero"
   ref={heroRef}
-  className={`min-h-screen flex items-center justify-center relative px-4 transition-opacity duration-700 ${
+  className={`hero-section min-h-screen flex items-center justify-center relative px-4 max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
     visible ? 'opacity-100' : 'opacity-0'
   }`}
   style={{
@@ -143,7 +143,7 @@ const scrollToSection = (sectionId: string) => {
     backfaceVisibility: 'hidden' // Another performance optimization
   }}
 >
-<div className="hidden min-[960px]:block absolute inset-0 w-full h-full z-0">
+<div className="absolute inset-0 w-full h-full z-0">
   <Aurora
     colorStops={HERO_AURORA_COLOR_STOPS}
     blend={0.3}  // Reduced blend for more subtle transitions
@@ -151,6 +151,15 @@ const scrollToSection = (sectionId: string) => {
     speed={0.3}
   />
 </div>
+<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,560px)] max-w-full -translate-x-1/2 max-[959px]:block max-[640px]:w-[min(130vw,650px)] max-[640px]:max-w-none">
+  <img
+    src="/imgs/black2.png"
+    alt=""
+    aria-hidden="true"
+    className="block h-auto w-full"
+  />
+</div>
+<div aria-hidden="true" className="hero-section-gradient pointer-events-none absolute inset-0 z-10 hidden max-[959px]:block" />
 
       <div className="max-w-6xl mx-auto w-full relative z-20">
         
@@ -223,17 +232,17 @@ const scrollToSection = (sectionId: string) => {
                 </div>
               </div>
               
-              <div className="flex flex-col items-stretch gap-3">
+              <div className="flex justify-end gap-3">
                 <button 
                   onClick={() => scrollToSection('experience')}
-                  className="site-button site-button-primary h-12 w-full px-6 shadow-lg shadow-black/20"
+                  className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20"
                 >
                   View My Work
                 </button>
                 <a
                   href="/Villanueva, John Ashley D. CV2.pdf"
                   download
-                  className="site-button site-button-secondary h-12 w-full px-6"
+                  className="site-button site-button-secondary h-12 px-6"
                 >
                   Download CV
                 </a>
@@ -266,42 +275,16 @@ const scrollToSection = (sectionId: string) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="min-[960px]:hidden min-h-[calc(110svh-5rem)] flex flex-col items-center justify-start text-center space-y-3 pb-12 pt-28 animate-fade-in">
+        <div className="relative isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28 animate-fade-in">
           {/* Status Badge */}
-          <div className="inline-flex mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
+          <div className="relative z-10 inline-flex mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
             {/* CHANGED: blue dot + new badge text */}
             <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
             <span className="text-gray-300">Currently working at Getmilk</span>
           </div>
           
-          {/* Photo with Background Effects */}
-          <div className="relative flex justify-center items-center">
-            {/* Background circles */}
-            <div className="absolute w-64 h-64 rounded-full bg-gradient-to-br from-white/5 to-transparent border border-white/10 animate-pulse mt-10"></div>
-            <div className="absolute w-56 h-56 rounded-full border-2 border-white/20 animate-glow-pulse mt-10"></div>
-            
-            {/* Photo container */}
-  <div className="relative z-10 -mb-20">
-    <div className="relative overflow-hidden rounded-b-full mb-[110px]">
-      <img 
-        src="/imgs/black2.png" 
-        alt="John Ashley Villanueva - Software Engineer"
-        className="w-[245px] h-[330px] object-cover object-[center_top] ml-2" 
-
-      />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_10%)]" />
-    </div>
-
-          
-              
-              {/* Floating accent dots */}
-              <div className="absolute -top-2 -right-2 w-2 h-2 bg-white rounded-full animate-pulse shadow-lg shadow-white/50"></div>
-              <div className="absolute -bottom-4 -left-4 w-1.5 h-1.5 bg-white/70 rounded-full animate-pulse delay-700"></div>
-            </div>
-          </div>
-          
           {/* Name and Introduction */}
-          <div className="space-y-1">
+          <div className="relative z-10 space-y-1">
             <div>
               <h3 className="text-sm text-gray-400 mb-1">Hey there! I'm</h3>
             <h1 className="text-2xl font-bold text-white leading-tight min-h-[2.5rem] whitespace-pre-line">
@@ -325,23 +308,23 @@ const scrollToSection = (sectionId: string) => {
           </div>
           
           {/* Action Buttons */}
-          <div className="flex w-full max-w-sm flex-col gap-3 px-4">
+          <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full max-[640px]:flex-col">
             <button 
               onClick={() => scrollToSection('experience')}
-              className="site-button site-button-primary h-12 w-full px-6 shadow-lg shadow-black/20"
+              className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20 max-[640px]:w-full"
             >
               View My Work
             </button>
             <a
               href="/Villanueva, John Ashley D. CV2.pdf"
               download
-              className="site-button site-button-secondary h-12 w-full px-6"
+              className="site-button site-button-secondary h-12 px-6 max-[640px]:w-full"
             >
               Download CV
             </a>
           </div>
           
-<div className="flex items-center justify-center gap-3 mt-5">
+<div className="relative z-10 flex items-center justify-center gap-3 mt-5">
   <a
     href="https://github.com/Ashlipogi"
     target="_blank"

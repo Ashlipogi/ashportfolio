@@ -1,99 +1,64 @@
-import { useState, useEffect, useRef } from 'react';
-import { FaHtml5, FaPhp, FaPython, FaLaravel, FaReact, FaBootstrap, FaGitAlt, FaNodeJs } from "react-icons/fa";
-import { IoLogoCss3 } from "react-icons/io";
-import { DiJavascript } from "react-icons/di";
-import { SiMysql, SiTailwindcss } from "react-icons/si";
-import SpotlightCard from './SpotlightCard';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { IconCloud } from '@/components/ui/interactive-icon-cloud';
 
-const techStack = [
-  { name: 'HTML', icon: FaHtml5 },
-  { name: 'CSS', icon: IoLogoCss3 },
-  { name: 'JavaScript', icon: DiJavascript },
-  { name: 'PHP', icon: FaPhp },
-  { name: 'Python', icon: FaPython },
-  { name: 'Laravel', icon: FaLaravel },
-  { name: 'React.js', icon: FaReact },
-  { name: 'Bootstrap', icon: FaBootstrap },
-  { name: 'MySQL', icon: SiMysql },
-  { name: 'Git', icon: FaGitAlt },
-  { name: 'Node.js', icon: FaNodeJs },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
+const slugs = [
+  'javascript',
+  'php',
+  'python',
+  'laravel',
+  'react',
+  'bootstrap',
+  'mysql',
+  'git',
+  'nodedotjs',
+  'tailwindcss',
+  'html5',
+  'css3',
+  'uikit',
+  'astro',
+  'wordpress',
+  'xampp',
+  'canva',
+  'openai',
+  'gmail',
+  'googledrive',
+  'github',
+  'supabase',
+  'anydesk',
+  'vercel',
+  'cpanel',
+  'filezilla',
 ];
 
-const toolsData = [
-{ 
-  name: 'Visual Studio Code', 
-  image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg'
-},
-{ 
-  name: 'WordPress', 
-  image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg'
-},
-{ 
-  name: 'YOOtheme Pro', 
-  image: 'https://www.google.com/s2/favicons?domain=yootheme.com&sz=128'
-},
-    { 
-      name: 'XAMPP', 
-      image: 'imgs/XAMPP_logo.svg.png'
-    },
-{ 
-      name: 'Microsoft Office', 
-      image: 'imgs/microsoft-office3327-removebg-preview.png'
-    },
-    { 
-      name: 'Canva', 
-      image: 'imgs/image2.webp'
-    },
-    { 
-      name: 'ChatGPT', 
-      image: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg'
-    },
-    { 
-      name: 'Gmail', 
-      image: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png'
-    },
-    { 
-      name: 'Google Drive', 
-      image: 'imgs/google-drive-logo-removebg-preview.png' 
-    },
-    { 
-      name: 'GitHub', 
-      image: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'
-    },
-{
-  name: 'Supabase',
-  image: 'imgs/0_QzPzYLTNRX7p5Rsl.jpg'
-},
+interface SkillsProps {
+  lightsOn: boolean;
+}
 
-    { 
-      name: 'AnyDesk', 
-      image: 'imgs/images__1_-removebg-preview.png'
-    },
-{ 
-  name: 'Vercel', 
-  image: 'https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png'
-},
-{ 
-  name: 'Cpanel', 
-  image: '/imgs/cpanel-removebg-preview (1).png'
-},
-{ 
-  name: 'FileZilla', 
-  image: '/imgs/filezilla-removebg-preview (2).png'
-},
-{ 
-  name: 'Laravel Cloud', 
-  image: '/imgs/image-removebg-preview (2).png'
-},
-  ];
-
-  // Duplicate the array to create seamless infinite scroll
-  const duplicatedToolsData = [...toolsData, ...toolsData];
-
-const Skills = () => {
+const Skills = ({ lightsOn }: SkillsProps) => {
   const skillsRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const customCloudIcons = useMemo(
+    () => [
+      {
+        name: 'Visual Studio Code',
+        image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg',
+      },
+      {
+        name: 'YOOtheme Pro',
+        image: lightsOn ? '/imgs/yootheme-logo-dark.svg' : '/imgs/yootheme-logo-white.svg',
+        width: 42,
+        height: 9,
+      },
+      { name: 'Microsoft Office', image: '/imgs/microsoft-office3327-removebg-preview.png' },
+      {
+        name: 'Laravel Cloud',
+        image: lightsOn
+          ? '/imgs/laravel-cloud-dark.png'
+          : '/imgs/image-removebg-preview (2).png',
+      },
+    ],
+    [lightsOn],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -124,54 +89,24 @@ const Skills = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-            My Toolkit
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            Skills, Tools &amp; Technologies
-          </h2>
-          <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base leading-relaxed">
-            Here are the technologies and tools I work with to bring ideas to life.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mb-16">
-          {techStack.map((tech) => (
-            <SpotlightCard key={tech.name}>
-              <div className="site-card flex flex-col items-center justify-center p-6 hover:bg-white/10 group">
-                <tech.icon className="w-12 h-12 text-white mb-2" />
-                <span className="text-xs text-gray-300 text-center font-medium">{tech.name}</span>
-              </div>
-            </SpotlightCard>
-          ))}
-        </div>
- 
-        {/* Tools I'm Familiar With Section */}
-        <div className="mt-12">
-          <div className="relative overflow-hidden">
-            <div className="flex animate-slide-left-infinite space-x-2 whitespace-nowrap min-w-max">
-              {duplicatedToolsData.map((tool, index) => (
-                <SpotlightCard
-                  key={index}
-                  className="site-card flex-shrink-0 flex flex-col items-center justify-center p-6 w-32 h-32 hover:bg-white/10 group"
-                >
-                  <img 
-                    src={tool.image} 
-                    alt={tool.name}
-                    className={`object-contain mb-2 ${
-                      tool.name === 'XAMPP'
-                        ? 'w-10 h-10'
-                        : tool.name === 'Microsoft Office' || tool.name === 'Canva'
-                        ? 'w-20 h-20'
-                        : 'w-12 h-12'
-                    }`}
-                  />
-                  <span className="text-xs text-gray-300 text-center font-medium">
-                    {tool.name}
-                  </span>
-                </SpotlightCard>
-              ))}
-            </div>
+        <div className="grid grid-cols-1 items-center gap-8 min-[960px]:grid-cols-2 min-[960px]:gap-12">
+          <div className="text-center min-[960px]:text-left">
+            <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+              My Toolkit
+            </p>
+            <h2 className="text-4xl font-bold text-white md:text-5xl">
+              Skills, Tools &amp; Technologies
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-base min-[960px]:mx-0">
+              Here are the technologies and tools I work with to bring ideas to life.
+            </p>
+          </div>
+          <div className="relative h-[26rem] w-full md:h-[32rem]">
+            <IconCloud
+              iconSlugs={slugs}
+              customIcons={customCloudIcons}
+              lightsOn={lightsOn}
+            />
           </div>
         </div>
       </div>

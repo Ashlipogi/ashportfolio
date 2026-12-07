@@ -86,7 +86,7 @@ useEffect(() => {
         />
         <MemoizedHero />
         <MemoizedAbout />
-        <MemoizedSkills />
+        <MemoizedSkills lightsOn={lightsOn} />
         <MemoizedExperience />
         <MemoizedEducation />
         <MemoizedContactMe />

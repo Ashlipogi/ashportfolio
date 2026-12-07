@@ -329,6 +329,21 @@ img {
   }
 }
 
+.hero-section-gradient {
+  background-image: linear-gradient(to top, #000 0%, transparent 35%);
+}
+
+.light-theme .hero-section-gradient {
+  background-image: linear-gradient(
+    to top,
+    #ffffff 0%,
+    rgb(255 255 255 / 0.9) 12%,
+    rgb(255 255 255 / 0.6) 28%,
+    rgb(255 255 255 / 0.25) 45%,
+    transparent 60%
+  );
+}
+
 .light-theme {
   color-scheme: light;
   color: #0f172a;
@@ -346,6 +361,17 @@ img {
 .light-theme .text-gray-300,
 .light-theme .text-gray-400 {
   color: #475569;
+}
+
+@media (max-width: 959px) {
+  .light-theme .hero-section h1,
+  .light-theme .hero-section .text-xl {
+    color: #0f172a;
+  }
+
+  .light-theme .hero-section .text-gray-400 {
+    color: #0f172a;
+  }
 }
 
 .light-theme .achievement-bullet {
