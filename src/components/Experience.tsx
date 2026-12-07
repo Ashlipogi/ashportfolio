@@ -106,19 +106,17 @@ const Experience = () => {
     },
     {
       title: 'Inventory Management System',
-      subtitle: 'Comprehensive Stock Control & Warehouse Management Platform',
+      subtitle: 'Inventory, Sales & Stock Control Platform',
       period: '2024 - 2025',
       description:
-        'A comprehensive inventory management system designed to streamline stock control and inventory operations. The system provides real-time inventory tracking, detailed analytics, comprehensive item management, and automated stock monitoring with pull-in/pull-out tracking for efficient business operations.',
+        'An inventory and sales platform for managing item costs, selling prices, stock levels, and day-to-day transactions. Its dashboard highlights inventory value, profit, low-stock items, sales, and pull-in/pull-out activity, with dedicated workflows for each operation.',
       achievements: [
-        'Built comprehensive dashboard with real-time inventory statistics and value tracking',
-        'Implemented detailed item management with category organization and stock monitoring',
-        'Created advanced analytics showing top items by value and low stock alerts',
-        'Developed pull-in/pull-out tracking system with recent transaction history',
-        'Designed intuitive item addition interface with multiple unit types support',
-        'Built comprehensive search and filtering capabilities for inventory management',
-        'Implemented real-time stock level monitoring with automated alerts',
-        'Created detailed item tracking with pricing, categories, and total value calculations'
+        'Built a dashboard for inventory value, selling value, profit, low-stock alerts, and recent activity',
+        'Created item management with categories, flexible units, cost and selling prices, and stock totals',
+        'Added sales workflows with quantity, price, revenue, and profit summaries',
+        'Implemented pull-in and pull-out workflows with stock validation and transaction history',
+        'Added search, pagination, monthly trends, and top-item analytics',
+        'Included profile management and system branding settings'
       ],
       technologies: [
         'React.js',
@@ -409,44 +407,65 @@ const Experience = () => {
       projectId: 2,
       categories: [
         {
-          category: 'Authentication',
+          category: 'Dashboard & Analytics',
           images: [
-            { src: '/imgs/ivent/Screenshot 2025-07-17 141823.png', title: 'Login Portal', description: 'Secure authentication system with AshDev branding, email/password login, remember me functionality, and password recovery options' }
+            { src: '/inventory/Screenshot 2026-12-08 070520.png', title: 'Inventory Dashboard', description: 'Dashboard with date-range filters, item and value summaries, pull-in and pull-out statistics, monthly trends, and low-stock alerts' },
+            { src: '/inventory/Screenshot 2026-12-08 070532.png', title: 'Inventory Trends & Activity', description: 'Dashboard analytics for monthly stock trends, top items by value and profit, and recent pull-in and pull-out activity' }
           ]
         },
         {
-          category: 'Dashboard Overview',
+          category: 'Inventory & Item Management',
           images: [
-            { src: '/imgs/ivent/Screenshot 2025-07-14 124052.png', title: 'Main Dashboard', description: 'Comprehensive dashboard showing total items (5), total value (₱20786.00), low stock alerts (2), and out of stock items (0) with pull in/out statistics' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 142946.png', title: 'Updated Dashboard', description: 'Real-time dashboard updates showing inventory changes with pull in/out statistics and monthly tracking' }
+            { src: '/inventory/Screenshot 2026-12-08 070556.png', title: 'Item Inventory', description: 'Item listing with stock, category, unit, cost and selling prices, profit margin, inventory value, and recent additions' },
+            { src: '/inventory/Screenshot 2026-12-08 070635.png', title: 'Add New Item', description: 'Item form for name, category, quantity, unit, cost price, and selling price, with profit calculations' }
           ]
         },
         {
-          category: 'Inventory Analytics',
+          category: 'Sales',
           images: [
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144532.png', title: 'Monthly Trends Analysis', description: 'Detailed monthly trends from Feb-Jul 2025 showing in/out statistics and category breakdown with item values and quantities' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144544.png', title: 'Top Items & Low Stock', description: 'Dashboard showing top items by value including BOND PAPER (₱19000.00), KOPIKO ORIGINAL (₱1250.00), and low stock alerts for examasd and askda items' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144555.png', title: 'Recent Transactions', description: 'Real-time tracking of recent pull-ins and pull-outs with detailed transaction history, quantities, and timestamps' }
+            { src: '/inventory/Screenshot 2026-12-08 070702.png', title: 'Sales & Available Items', description: 'Sales overview with available stock, revenue summaries, item search, and recent sales activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070721.png', title: 'Record a Sale', description: 'Sale form with available stock, quantity, selling price, optional notes, and calculated revenue and profit' }
           ]
         },
         {
-          category: 'Item Management',
+          category: 'Stock Movement',
           images: [
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144615.png', title: 'Items List Management', description: 'Comprehensive item listing with search functionality, showing detailed information including name, description, category, unit, current stock, price, and total value' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144627.png', title: 'Recent Item Additions', description: 'Timeline view of recently added items with detailed information including quantities, prices, categories, and total values for each item' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144646.png', title: 'Add New Item Form', description: 'Comprehensive item creation interface with fields for name, description, category, stock, price, and multiple unit type options (Pieces, Kilograms, Grams, Liters, etc.)' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144701.png', title: 'Item Details View', description: 'Detailed item information display showing comprehensive data including stock levels, pricing, categories, and item specifications' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144717.png', title: 'Item Search & Filter', description: 'Advanced search and filtering capabilities for inventory items with multiple filter options and real-time search results' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144726.png', title: 'Item Categories Overview', description: 'Category-based item organization showing items grouped by categories with quick access and management options' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144738.png', title: 'Item Stock Management', description: 'Stock level management interface showing current inventory levels, stock adjustments, and inventory tracking features' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144752.png', title: 'Item Reports & Analytics', description: 'Comprehensive reporting and analytics for inventory items including stock reports, value analysis, and inventory insights' },
-             { src: '/imgs/ivent/Screenshot 2025-07-14 144805.png', title: 'Advanced Item Analytics', description: 'Enhanced analytics dashboard showing detailed item performance metrics, trends, and comprehensive inventory analysis' },
-            { src: '/imgs/ivent/Screenshot 2025-07-14 144816.png', title: 'Item Performance Dashboard', description: 'Performance tracking dashboard displaying item usage statistics, turnover rates, and optimization recommendations' }
+            { src: '/inventory/Screenshot 2026-12-08 070745.png', title: 'Pull In Stock', description: 'Stock receiving screen with item quantities, inventory values, and recent pull-in activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070758.png', title: 'Record a Pull In', description: 'Stock intake form with quantity, optional notes, updated stock total, cost investment, and potential value' },
+            { src: '/inventory/Screenshot 2026-12-08 070829.png', title: 'Pull Out Stock', description: 'Stock dispatch screen with available quantities, low-stock warnings, and recent pull-out activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070844.png', title: 'Record a Pull Out', description: 'Stock dispatch form with quantity validation, remaining stock, dispatched value, and realized profit' }
+          ]
+        },
+        {
+          category: 'Account & System Settings',
+          images: [
+            { src: '/inventory/Screenshot 2026-12-08 070400.png', title: 'Sign In', description: 'Inventory system sign-in screen with branded panel, email and password fields, and password recovery' },
+            { src: '/inventory/Screenshot 2026-12-08 070910.png', title: 'Profile Settings', description: 'Profile form for updating account details, profile picture, and password' },
+            { src: '/inventory/Screenshot 2026-12-08 070920.png', title: 'Customize System', description: 'System settings for updating the application name and logo' }
           ]
         }
       ]
     }
   ];
+
+  const majorProjectCards = majorProjects.filter(project => project.projectId !== 2);
+  const selfLearningProjects = majorProjects.filter(project => project.projectId === 2);
+  const selfLearningWebsites = [
+    {
+      title: 'Maryland Tavern Website',
+      subtitle: 'Figma-to-Code • Responsive Astro Site',
+      description: 'Translated a Figma design into a responsive, multi-page Astro website for Maryland Tavern, carrying the visual layouts into reusable site components.',
+      highlights: [
+        'Built pages for Home, Menu, What’s On, Kids Corner, and Contact',
+        'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
+        'Structured the site with reusable Astro layouts and page components'
+      ],
+      image: '/imgs/Maryland Thumbnail.png',
+      url: 'https://maryland-astro-practice-build.vercel.app/',
+      technologies: ['Astro', 'Figma-to-Code', 'Responsive Design']
+    }
+  ];
+  const selfLearningItemCount = selfLearningProjects.length + selfLearningWebsites.length;
 
   // --- Modal Image Logic ---
   // ... keep existing code (getAllImages, nextImage, prevImage, openProjectModal, closeProjectModal functions)
@@ -488,6 +507,80 @@ const Experience = () => {
     setModalType(null);
   };
 
+  const renderMajorProjectCard = (project: typeof majorProjects[number], index: number) => {
+    const projectImages = allMajorProjectImages.find(imageSet => imageSet.projectId === project.projectId);
+    const featuredImage = project.hasProject && projectImages?.categories[0]?.images[0];
+
+    return (
+      <SpotlightCard key={index} className="site-card group relative p-0">
+        {featuredImage && (
+          <div
+            className="relative h-56 w-full cursor-pointer overflow-hidden rounded-t-xl"
+            onClick={() => openProjectModal(project.projectId, 'major')}
+          >
+            <img
+              src={featuredImage.src}
+              alt={featuredImage.title}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="font-medium text-white">{featuredImage.title}</span>
+            </div>
+          </div>
+        )}
+
+        <div className="p-6">
+          <div className="mb-4">
+            <h3 className="mb-1 text-xl font-bold text-white">{project.title}</h3>
+            <p className="text-sm font-medium text-gray-300">{project.subtitle}</p>
+          </div>
+
+          <p className="mb-4 line-clamp-3 text-sm text-gray-300">{project.description}</p>
+
+          <div className="mb-4">
+            <h4 className="mb-2 text-sm font-medium text-white">Highlights:</h4>
+            <ul className="space-y-1">
+              {project.achievements.slice(0, 3).map((achievement, i) => (
+                <li key={i} className="flex items-start gap-2 text-xs text-gray-400">
+                  <div className="achievement-bullet mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white" />
+                  <span>{achievement.length > 80 ? `${achievement.substring(0, 80)}...` : achievement}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mb-6 flex flex-wrap gap-2">
+            {project.technologies.slice(0, 5).map((tech, i) => (
+              <span key={i} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300">
+                {tech}
+              </span>
+            ))}
+            {project.technologies.length > 5 && (
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300">
+                +{project.technologies.length - 5}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between border-t border-white/10 pt-2">
+            <span className="text-xs text-gray-400">{project.period}</span>
+            {project.hasProject && (
+              <button
+                onClick={() => openProjectModal(project.projectId, 'major')}
+                className="site-button site-button-primary"
+              >
+                <span>Explore</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
+      </SpotlightCard>
+    );
+  };
+
   // --- Render ---
   return (
     <>
@@ -515,7 +608,7 @@ const Experience = () => {
           <Tabs defaultValue="work" className="w-full">
             <TabsList
               aria-label="Experience and projects"
-              className="mx-auto grid h-12 w-full max-w-md grid-cols-2 rounded-md border border-white/10 bg-white/5 p-1"
+              className="mx-auto grid h-12 w-full max-w-xl grid-cols-3 rounded-md border border-white/10 bg-white/5 p-1"
             >
               <TabsTrigger
                 value="work"
@@ -529,10 +622,18 @@ const Experience = () => {
               >
                 Major Projects
               </TabsTrigger>
+              <TabsTrigger
+                value="self-learning"
+                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
+              >
+                Self Learning
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="work" className="mt-8">
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+<div className={`grid grid-cols-1 gap-6 md:gap-8 ${
+  experiences.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
+}`}>
   {experiences.map((exp, index) => {
     // Get the first image of the project for the card
     const featuredImage = exp.hasProject 
@@ -608,98 +709,74 @@ const Experience = () => {
 </TabsContent>
 
             <TabsContent value="major" className="mt-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-  {majorProjects.map((project, index) => {
-    // Get the first image of the project for the card
-    const projectImages = allMajorProjectImages.find(p => p.projectId === project.projectId);
-    const featuredImage = project.hasProject && projectImages?.categories[0]?.images[0];
+              <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
+                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
+              }`}>
+                {majorProjectCards.map(renderMajorProjectCard)}
+              </div>
+            </TabsContent>
 
-    return (
-      <SpotlightCard
-        key={index}
-        className="site-card group relative p-0"
-      >
-        {/* Featured Image - Larger than work experience cards */}
-        {featuredImage && (
-          <div 
-            className="h-56 w-full overflow-hidden rounded-t-xl cursor-pointer relative"
-            onClick={() => openProjectModal(project.projectId, 'major')}
-          >
-            <img
-              src={featuredImage.src}
-              alt={featuredImage.title}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <span className="text-white font-medium">{featuredImage.title}</span>
-            </div>
-          </div>
-        )}
-
-        <div className="p-6">
-          {/* Title and Subtitle */}
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-white mb-1">{project.title}</h3>
-            <p className="text-gray-300 font-medium text-sm">{project.subtitle}</p>
-          </div>
-
-          {/* Summary (shortened description) */}
-          <p className="text-gray-300 mb-4 line-clamp-3 text-sm">
-            {project.description}
-          </p>
-
-          {/* Key Features (limited to 3) */}
-          <div className="mb-4">
-            <h4 className="text-white font-medium mb-2 text-sm">Highlights:</h4>
-            <ul className="space-y-1">
-              {project.achievements.slice(0, 3).map((achievement, i) => (
-                <li key={i} className="flex items-start gap-2 text-gray-400 text-xs">
-                  <div className="w-1.5 h-1.5 bg-white rounded-full mt-1.5 flex-shrink-0" />
-                  <span>{achievement.length > 80 ? `${achievement.substring(0, 80)}...` : achievement}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.technologies.slice(0, 5).map((tech, i) => (
-              <span 
-                key={i} 
-                className="px-2.5 py-1 bg-white/10 rounded-full text-xs text-gray-300"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 5 && (
-              <span className="px-2.5 py-1 bg-white/10 rounded-full text-xs text-gray-300">
-                +{project.technologies.length - 5}
-              </span>
-            )}
-          </div>
-
-          {/* Bottom section with period and button */}
-          <div className="flex items-center justify-between pt-2 border-t border-white/10">
-            <span className="text-xs text-gray-400">
-              {project.period}
-            </span>
-            {project.hasProject && (
-              <button
-                onClick={() => openProjectModal(project.projectId, 'major')}
-                className="site-button site-button-primary"
-              >
-                <span>Explore</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </button>
-            )}
-          </div>
-        </div>
-      </SpotlightCard>
-    );
-  })}
-</div>
+            <TabsContent value="self-learning" className="mt-8">
+              <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
+                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
+              }`}>
+                {selfLearningProjects.map(renderMajorProjectCard)}
+                {selfLearningWebsites.map(website => (
+                  <SpotlightCard key={website.title} className="site-card group relative p-0">
+                    <a
+                      href={website.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${website.title} (opens in a new tab)`}
+                      className="relative block h-56 w-full overflow-hidden rounded-t-xl"
+                    >
+                      <img
+                        src={website.image}
+                        alt={`${website.title} homepage`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <span className="font-medium text-white">Visit Maryland Tavern</span>
+                      </div>
+                    </a>
+                    <div className="p-6">
+                      <div className="mb-4">
+                        <h3 className="mb-1 text-xl font-bold text-white">{website.title}</h3>
+                        <p className="text-sm font-medium text-gray-300">{website.subtitle}</p>
+                      </div>
+                      <p className="mb-4 text-sm text-gray-300">{website.description}</p>
+                      <ul className="mb-6 space-y-1">
+                        {website.highlights.map(highlight => (
+                          <li key={highlight} className="flex items-start gap-2 text-xs text-gray-400">
+                            <div className="achievement-bullet mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-2">
+                          {website.technologies.map(technology => (
+                            <span
+                              key={technology}
+                              className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300"
+                            >
+                              {technology}
+                            </span>
+                          ))}
+                        </div>
+                        <a
+                          href={website.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="site-button site-button-primary"
+                        >
+                          Visit Live Site
+                        </a>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                ))}
+              </div>
             </TabsContent>
           </Tabs>
         </div>
