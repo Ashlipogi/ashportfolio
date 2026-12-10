@@ -2,38 +2,79 @@ import { ArrowUpRight, Mail, Phone, Facebook, Instagram, MapPin } from 'lucide-r
 import { useState, useEffect, useRef } from 'react';
 const ContactMe = () => {
 
-  const contactRef = useRef(null);
-    const [visible, setVisible] = useState(false);
-  const submissionSent =
-    new URLSearchParams(window.location.search).get('contact') === 'sent';
+  const contactRef = useRef<HTMLElement | null>(null);
+  const submissionInFlightRef = useRef(false);
+  const [visible, setVisible] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionState, setSubmissionState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submissionError, setSubmissionError] = useState('');
   
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        },
-        { threshold: 0.3 }
-      );
-  
-      if (contactRef.current) {
-        observer.observe(contactRef.current);
-      }
-  
-      return () => {
-        if (contactRef.current) observer.unobserve(contactRef.current);
-      };
-    }, []);
-
   useEffect(() => {
-    if (submissionSent) {
-      requestAnimationFrame(() => {
-        contactRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const element = contactRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3 }
+    );
+  
+    observer.observe(element);
+  
+    return () => {
+      observer.unobserve(element);
+    };
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submissionInFlightRef.current) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(
+      ['name', 'email', 'subject', 'message', 'website'].map((key) => [key, String(formData.get(key) ?? '')])
+    );
+
+    submissionInFlightRef.current = true;
+    setIsSubmitting(true);
+    setSubmissionState('idle');
+    setSubmissionError('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       });
+      const result: { accepted?: unknown; error?: unknown } = await response.json().catch(() => ({}));
+      if (!response.ok || result.accepted !== true) {
+        setSubmissionState('error');
+        if (result.error === 'delivery_in_progress') {
+          setSubmissionError('This message is still processing. Wait a moment before trying again.');
+        } else if (result.error === 'notification_uncertain') {
+          setSubmissionError('I could not confirm whether the message reached my inbox. To avoid duplicate messages, please email me directly instead of resubmitting this form.');
+        } else if (result.error === 'acknowledgement_uncertain') {
+          setSubmissionError('Your message was accepted for delivery, but I could not confirm the acknowledgment email. Please do not resubmit it.');
+        } else {
+          setSubmissionError('Your message could not be sent. Please try again in a moment or email me directly.');
+        }
+        return;
+      }
+
+      form.reset();
+      setSubmissionState('success');
+    } catch {
+      setSubmissionState('error');
+      setSubmissionError('I could not confirm the result. Please do not resubmit yet; email me directly so I can avoid receiving a duplicate.');
+    } finally {
+      submissionInFlightRef.current = false;
+      setIsSubmitting(false);
     }
-  }, [submissionSent]);
+  };
 
 const contactDetails = (
   <div className="space-y-6">
@@ -134,30 +175,23 @@ const socialLinks = (
               {socialLinks}
             </div>
 
-            <form
-              action="https://formsubmit.co/villanuevajohn519@gmail.com"
-              method="POST"
-              className="space-y-5"
-            >
-              <input type="hidden" name="_subject" value="New portfolio contact form submission" />
-              <input
-                type="hidden"
-                name="_next"
-                value={`${window.location.origin}${window.location.pathname}?contact=sent#contact`}
-              />
-              <input
-                type="hidden"
-                name="_autoresponse"
-                value="Thanks for reaching out! I've received your message and will get back to you as soon as possible."
-              />
-              <input type="hidden" name="_template" value="table" />
-              {submissionSent && (
+            <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-5">
+              <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              {submissionState === 'success' && (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-md border border-green-400/40 bg-green-900/30 p-4 text-green-300"
+                  className="contact-form-success rounded-md border border-green-400/40 bg-green-900/30 p-4 text-green-300"
                 >
-                  Thanks for your message! I’ll get back to you as soon as possible.
+                  Thanks for your message! I will get back to you as soon as possible.
+                </div>
+              )}
+              {submissionState === 'error' && (
+                <div role="alert" className="contact-form-error rounded-md border border-red-400/40 bg-red-900/20 p-4 text-red-300">
+                  {submissionError}
                 </div>
               )}
               <div className="grid gap-5 sm:grid-cols-2">
@@ -169,6 +203,7 @@ const socialLinks = (
                     type="text"
                     id="name"
                     name="name"
+                    maxLength={100}
                     autoComplete="name"
                     className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                     placeholder="Your name"
@@ -184,6 +219,7 @@ const socialLinks = (
                     type="email"
                     id="email"
                     name="email"
+                    maxLength={254}
                     autoComplete="email"
                     className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                     placeholder="you@example.com"
@@ -200,6 +236,7 @@ const socialLinks = (
                   type="text"
                   id="subject"
                   name="subject"
+                  maxLength={160}
                   className="w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                   placeholder="What would you like to discuss?"
                   required
@@ -214,6 +251,8 @@ const socialLinks = (
                   id="message"
                   name="message"
                   rows={6}
+                  minLength={10}
+                  maxLength={5000}
                   className="w-full resize-y rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
                   placeholder="Tell me a little about your project..."
                   required
@@ -222,10 +261,11 @@ const socialLinks = (
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="site-button site-button-primary h-12 px-6"
               >
-                Send Message
-                <ArrowUpRight className="h-4 w-4" />
+                {isSubmitting ? 'Sending…' : 'Send Message'}
+                {!isSubmitting && <ArrowUpRight className="h-4 w-4" />}
               </button>
             </form>
           </div>

@@ -81,6 +81,7 @@ const ChatBot = () => {
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const requestInFlightRef = useRef(false);
 
   // Automatically scroll to the latest message.
   useEffect(() => {
@@ -96,8 +97,9 @@ const ChatBot = () => {
   const sendMessage = async (text: string) => {
     const trimmedText = text.trim();
 
-    if (!trimmedText || isLoading) return;
+    if (!trimmedText || requestInFlightRef.current) return;
     if (trimmedText.length > 1000) return;
+    requestInFlightRef.current = true;
 
     const userMessage: Message = {
       id: crypto.randomUUID(),
@@ -162,17 +164,18 @@ const ChatBot = () => {
       }
 
       if (!response.ok) {
-        throw new Error(
-          typeof data.error === 'string'
-            ? data.error
-            : `Unable to generate a response (HTTP ${response.status}).`
-        );
+        const errorCode = typeof data.error === 'string' ? data.error : '';
+        if (response.status === 429 || errorCode === 'rate_limited') {
+          throw new Error('You have sent several messages recently. Please wait a few minutes and try again.');
+        }
+        if (errorCode === 'invalid_request' || response.status === 400) {
+          throw new Error('That message could not be sent. Please shorten it and try again.');
+        }
+        throw new Error('The assistant is temporarily unavailable. Please try again shortly.');
       }
 
       if (typeof data.answer !== 'string' || !data.answer.trim()) {
-        throw new Error(
-          `Chat service returned an empty or invalid response (HTTP ${response.status}). Verify that /api/chat is deployed.`
-        );
+        throw new Error('The assistant is temporarily unavailable. Please try again shortly.');
       }
 
       const assistantMessage: Message = {
@@ -188,14 +191,15 @@ const ChatBot = () => {
       ]);
 
     } catch (error) {
-      console.error('Ash AI Error:', error);
+      const userFacingError = error instanceof TypeError
+        ? 'Unable to connect right now. Check your connection and try again.'
+        : error instanceof Error
+          ? error.message
+          : 'The assistant is temporarily unavailable. Please try again shortly.';
 
       const errorMessage: Message = {
         id: crypto.randomUUID(),
-        text:
-          error instanceof Error
-            ? error.message
-            : 'Sorry, something went wrong. Please try again.',
+        text: userFacingError,
         isUser: false,
         timestamp: new Date(),
       };
@@ -206,6 +210,7 @@ const ChatBot = () => {
       ]);
 
     } finally {
+      requestInFlightRef.current = false;
       setIsLoading(false);
     }
   };

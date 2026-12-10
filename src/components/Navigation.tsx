@@ -77,18 +77,20 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex items-center justify-between h-[87px]">
           {/* Logo */}
 
-<img
-  src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
-  alt="AshDev Logo"
-  className="h-20 w-auto cursor-pointer"
-  onClick={() => scrollToSection('hero')}
-/>
+<button type="button" onClick={() => scrollToSection('hero')} aria-label="AshDev home">
+  <img
+    src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
+    alt="AshDev logo"
+    className="h-20 w-auto"
+  />
+</button>
 
 
 
@@ -124,6 +126,8 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
             {lightsToggle}
             <button
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
               className="p-2 text-gray-300 hover:text-white"
               onClick={() => setIsOpen(!isOpen)}
             >
@@ -138,7 +142,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="min-[960px]:hidden py-4 space-y-2">
+          <div id="mobile-navigation" className="min-[960px]:hidden py-4 space-y-2">
             {navItems.map((item) => (
               <button
                 key={item.id}

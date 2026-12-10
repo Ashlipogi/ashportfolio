@@ -180,7 +180,7 @@ const scrollToSection = (sectionId: string) => {
               </div>
               
               <div>
-                <h3 className="text-lg text-gray-400 mb-1">Hey there! I'm</h3>
+                <p className="text-lg text-gray-400 mb-1">Hey there! I'm</p>
               <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight min-h-[3.5rem] whitespace-pre-line">
                 <span>{nameText}</span>
                 <span className="animate-cursor-blink">|</span>
@@ -296,7 +296,7 @@ const scrollToSection = (sectionId: string) => {
           {/* Name and Introduction */}
           <div className="relative z-10 space-y-1">
             <div>
-              <h3 className="text-sm text-gray-400 mb-1">Hey there! I'm</h3>
+              <p className="text-sm text-gray-400 mb-1">Hey there! I'm</p>
             <h1 className="text-2xl font-bold text-white leading-tight min-h-[2.5rem] whitespace-pre-line">
               <span>{nameText}</span>
               <span className="animate-cursor-blink">|</span>

@@ -434,6 +434,18 @@ img {
   color: #0f172a;
 }
 
+.light-theme .contact-form-success {
+  border-color: #86efac;
+  background-color: #f0fdf4;
+  color: #166534;
+}
+
+.light-theme .contact-form-error {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
 .light-theme input,
 .light-theme textarea {
   border-color: #cbd5e1;

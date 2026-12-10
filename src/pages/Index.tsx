@@ -78,19 +78,19 @@ useEffect(() => {
     <div className={`relative min-h-screen text-white ${lightsOn ? 'light-theme' : ''}`}>
       <StaticAnimatedBackground lightsOn={lightsOn} />
       {/* <CustomCursor activeSection={activeSection} /> */}
-      <div className="relative z-10">
-        <Navigation
-          activeSection={activeSection}
-          lightsOn={lightsOn}
-          onToggleLights={() => setLightsOverride(!lightsOn)}
-        />
+      <Navigation
+        activeSection={activeSection}
+        lightsOn={lightsOn}
+        onToggleLights={() => setLightsOverride(!lightsOn)}
+      />
+      <main className="relative z-10">
         <MemoizedHero lightsOn={lightsOn} />
         <MemoizedAbout />
         <MemoizedSkills lightsOn={lightsOn} />
         <MemoizedExperience />
         <MemoizedEducation />
         <MemoizedContactMe />
-      </div>
+      </main>
     </div>
   );
 };

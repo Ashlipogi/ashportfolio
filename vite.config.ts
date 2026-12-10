@@ -3,39 +3,48 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 
-// Dev-only: runs api/chat.ts locally so /api/chat works with `npm run dev`.
+// Dev-only: runs the Vercel API handlers locally with `npm run dev`.
 // On Vercel this is ignored and the real serverless function runs.
 function vercelApiDev(): Plugin {
   return {
     name: "vercel-api-dev",
     configureServer(server) {
-      server.middlewares.use("/api/chat", async (req, res) => {
-        try {
-          const chunks: Buffer[] = [];
-          for await (const chunk of req) chunks.push(chunk as Buffer);
-          const raw = Buffer.concat(chunks).toString();
-          (req as any).body = raw ? JSON.parse(raw) : {};
+      const mountApi = (path: "/api/chat" | "/api/contact", modulePath: string) => {
+        server.middlewares.use(path, async (req, res) => {
+          try {
+            const chunks: Buffer[] = [];
+            for await (const chunk of req) chunks.push(chunk as Buffer);
+            const raw = Buffer.concat(chunks).toString();
+            const apiReq = req as typeof req & { body?: unknown };
+            apiReq.body = raw ? JSON.parse(raw) : {};
 
-          const vres: any = res;
-          vres.status = (code: number) => {
-            res.statusCode = code;
-            return vres;
-          };
-          vres.json = (obj: unknown) => {
+            const vres = res as typeof res & {
+              status: (code: number) => typeof res;
+              json: (obj: unknown) => typeof res;
+            };
+            vres.status = (code: number) => {
+              res.statusCode = code;
+              return vres;
+            };
+            vres.json = (obj: unknown) => {
+              res.setHeader("Content-Type", "application/json");
+              res.end(JSON.stringify(obj));
+              return vres;
+            };
+
+            const mod = await server.ssrLoadModule(modulePath);
+            await mod.default(apiReq, vres);
+          } catch (error) {
+            console.error(`Local ${path} error:`, error);
+            res.statusCode = 500;
             res.setHeader("Content-Type", "application/json");
-            res.end(JSON.stringify(obj));
-            return vres;
-          };
+            res.end(JSON.stringify({ error: "Local API error. Check the terminal." }));
+          }
+        });
+      };
 
-          const mod = await server.ssrLoadModule("/api/chat.ts");
-          await mod.default(req, vres);
-        } catch (error) {
-          console.error("Local /api/chat error:", error);
-          res.statusCode = 500;
-          res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({ error: "Local API error. Check the terminal." }));
-        }
-      });
+      mountApi("/api/chat", "/api/chat.ts");
+      mountApi("/api/contact", "/api/contact.ts");
     },
   };
 }
