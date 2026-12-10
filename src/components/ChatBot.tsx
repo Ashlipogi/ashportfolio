@@ -72,8 +72,8 @@ const ThinkingDots = () => (
   </span>
 );
 
-const ChatBot = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const ChatBot = ({ initiallyOpen = false }: { initiallyOpen?: boolean }) => {
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [isLoading, setIsLoading] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
@@ -275,6 +275,8 @@ const ChatBot = () => {
               <img
                 src="imgs/Layer.png"
                 alt="Ash AI"
+                width="32"
+                height="32"
                 className="h-8 w-8 shrink-0 object-contain"
               />
 
@@ -334,6 +336,8 @@ const ChatBot = () => {
                           <img
                             src="imgs/Layer.png"
                             alt=""
+                            width="24"
+                            height="24"
                             className="h-6 w-6 shrink-0 object-contain"
                           />
                         )}
@@ -435,6 +439,8 @@ const ChatBot = () => {
                       <img
                         src="imgs/Layer.png"
                         alt=""
+                        width="24"
+                        height="24"
                         className="h-6 w-6 shrink-0 object-contain"
                       />
 

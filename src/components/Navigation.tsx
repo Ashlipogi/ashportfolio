@@ -35,12 +35,13 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
     checkIsDesktop(); // Initial check
     window.addEventListener('resize', checkIsDesktop);
     
+    let scrollFrame = 0;
     const handleScroll = () => {
-      if (window.scrollY > 50 && isDesktop) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        setScrolled(window.scrollY > 50 && isDesktop);
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -48,6 +49,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
     return () => {
       window.removeEventListener('resize', checkIsDesktop);
       window.removeEventListener('scroll', handleScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
     };
   }, [isDesktop]);
 

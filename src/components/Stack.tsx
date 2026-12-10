@@ -131,6 +131,8 @@ export default function Stack({
               <img
                 src={card.img}
                 alt={`card-${card.id}`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover pointer-events-none"
               />
             </motion.div>

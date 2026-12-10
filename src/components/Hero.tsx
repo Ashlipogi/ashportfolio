@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Code, Github, Linkedin } from 'lucide-react';
-import Aurora from './Aura';
+
+const Aurora = lazy(() => import('./Aura'));
 
 const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
 
@@ -118,12 +119,12 @@ const titles = [
       { threshold: 0.3 }
     );
 
-    if (heroRef.current) {
-      observer.observe(heroRef.current);
-    }
+    const element = heroRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (heroRef.current) observer.unobserve(heroRef.current);
+      observer.unobserve(element);
     };
   }, []);
 const scrollToSection = (sectionId: string) => {
@@ -148,18 +149,25 @@ const scrollToSection = (sectionId: string) => {
   }}
 >
 <div className="absolute inset-0 w-full h-full z-0">
-  <Aurora
-    colorStops={HERO_AURORA_COLOR_STOPS}
-    blend={0.3}  // Reduced blend for more subtle transitions
-    amplitude={0.8}  // Reduced amplitude for less intense effect
-    speed={0.3}
-  />
+  {visible && (
+    <Suspense fallback={null}>
+      <Aurora
+        colorStops={HERO_AURORA_COLOR_STOPS}
+        blend={0.3}
+        amplitude={0.8}
+        speed={0.3}
+      />
+    </Suspense>
+  )}
 </div>
 <div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[500px]:w-[min(200vw,800px)] max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
   <img
     src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
     alt=""
     aria-hidden="true"
+    width="660"
+    height="870"
+    ref={image => image?.setAttribute('fetchpriority', 'high')}
     className="block h-auto w-full"
   />
 </div>
@@ -209,6 +217,9 @@ const scrollToSection = (sectionId: string) => {
       <img 
         src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
         alt="John Ashley Villanueva - Software Engineer"
+        width="425"
+        height="560"
+        ref={image => image?.setAttribute('fetchpriority', 'high')}
         className="w-[425px] h-[560px] object-cover object-[center_top] ml-2" 
 
       />

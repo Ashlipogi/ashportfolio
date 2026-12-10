@@ -15,6 +15,8 @@ const ContactMe = ({ lightsOn }: { lightsOn: boolean }) => {
   const [turnstileToken, setTurnstileToken] = useState('');
   const [verificationError, setVerificationError] = useState('');
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const verificationRef = useRef<HTMLDivElement | null>(null);
+  const [verificationVisible, setVerificationVisible] = useState(false);
   
   useEffect(() => {
     const element = contactRef.current;
@@ -35,6 +37,21 @@ const ContactMe = ({ lightsOn }: { lightsOn: boolean }) => {
     return () => {
       observer.unobserve(element);
     };
+  }, []);
+
+  useEffect(() => {
+    const element = verificationRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVerificationVisible(true);
+        observer.unobserve(element);
+      }
+    }, { rootMargin: '300px 0px' });
+
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -218,9 +235,9 @@ const socialLinks = (
                   {submissionError}
                 </div>
               )}
-              <div className="space-y-2">
+              <div ref={verificationRef} className="min-h-[65px] space-y-2">
                 {turnstileSiteKey ? (
-                  <TurnstileWidget
+                  verificationVisible ? <TurnstileWidget
                     ref={turnstileRef}
                     siteKey={turnstileSiteKey}
                     theme={lightsOn ? 'light' : 'dark'}
@@ -234,7 +251,7 @@ const socialLinks = (
                         ? 'The security check expired. Please verify again.'
                         : 'The security check could not load. Please retry shortly.');
                     }}
-                  />
+                  /> : <div aria-hidden="true" className="min-h-[65px]" />
                 ) : (
                   <p className="text-sm text-gray-400">Security verification is temporarily unavailable.</p>
                 )}

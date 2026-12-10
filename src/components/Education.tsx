@@ -15,12 +15,12 @@ const educationRef = useRef(null);
       { threshold: 0.3 }
     );
 
-    if (educationRef.current) {
-      observer.observe(educationRef.current);
-    }
+    const element = educationRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (educationRef.current) observer.unobserve(educationRef.current);
+      observer.unobserve(element);
     };
   }, []);
   const educationData = [

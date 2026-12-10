@@ -1,5 +1,6 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { IconCloud } from '@/components/ui/interactive-icon-cloud';
+import { lazy, Suspense, useState, useEffect, useMemo, useRef } from 'react';
+
+const IconCloud = lazy(() => import('@/components/ui/interactive-icon-cloud').then((module) => ({ default: module.IconCloud })));
 
 const slugs = [
   'javascript',
@@ -71,12 +72,12 @@ const Skills = ({ lightsOn }: SkillsProps) => {
       { threshold: 0.3 }
     );
 
-    if (skillsRef.current) {
-      observer.observe(skillsRef.current);
-    }
+    const element = skillsRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (skillsRef.current) observer.unobserve(skillsRef.current);
+      observer.unobserve(element);
     };
   }, []);
 
@@ -102,11 +103,15 @@ const Skills = ({ lightsOn }: SkillsProps) => {
             </p>
           </div>
           <div className="relative h-[26rem] w-full md:h-[32rem]">
-            <IconCloud
-              iconSlugs={slugs}
-              customIcons={customCloudIcons}
-              lightsOn={lightsOn}
-            />
+            {visible && (
+              <Suspense fallback={null}>
+                <IconCloud
+                  iconSlugs={slugs}
+                  customIcons={customCloudIcons}
+                  lightsOn={lightsOn}
+                />
+              </Suspense>
+            )}
           </div>
         </div>
       </div>

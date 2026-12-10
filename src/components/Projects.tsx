@@ -90,7 +90,7 @@
 //         {
 //           category: 'Authentication & Login',
 //           images: [
-//             { src: '/imgs/inv/Screenshot 2025-06-24 211513.png', title: 'Login Page', description: 'Secure login interface with remember me functionality and password recovery' }
+//             { src: '/imgs/inv/Screenshot 2025-06-24 211513.webp', title: 'Login Page', description: 'Secure login interface with remember me functionality and password recovery' }
 //           ]
 //         },
 //         {
@@ -160,27 +160,27 @@
 //           images: [
 //             { src: '/imgs/reds/Screenshot 2025-06-26 122945.png', title: 'Add New Product', description: 'Comprehensive product creation form with category, name, affiliate links, TikTok embed code, price, and photo upload fields' },
 //             { src: '/imgs/reds/Screenshot 2025-06-26 123000.png', title: 'Products List', description: 'Product management interface showing all products with images, names, prices, affiliate/embed links, and action buttons' },
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123131.png', title: 'Edit Product', description: 'Product editing interface with pre-filled data including TikTok embed code and all product details for easy updates' }
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123131.webp', title: 'Edit Product', description: 'Product editing interface with pre-filled data including TikTok embed code and all product details for easy updates' }
 //           ]
 //         },
 //         {
 //           category: 'Frontend Store',
 //           images: [
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123159.png', title: 'Store Homepage', description: 'Beautiful gradient homepage with welcome message, navigation menu, and featured products carousel section' },
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123210.png', title: 'Product Showcase', description: 'Product carousel display with navigation arrows showing featured items and promotional content' }
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123159.webp', title: 'Store Homepage', description: 'Beautiful gradient homepage with welcome message, navigation menu, and featured products carousel section' },
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123210.webp', title: 'Product Showcase', description: 'Product carousel display with navigation arrows showing featured items and promotional content' }
 //           ]
 //         },
 //         {
 //           category: 'Product Catalog & Search',
 //           images: [
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123224.png', title: 'Products Page', description: 'Product catalog with category filtering (All, Tops, Bags, Lights), search functionality, and product grid with prices and visit buttons' },
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123326.png', title: 'Platform Selection', description: 'Modal popup allowing customers to choose between TikTok and Shopee platforms for product purchase' }
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123224.webp', title: 'Products Page', description: 'Product catalog with category filtering (All, Tops, Bags, Lights), search functionality, and product grid with prices and visit buttons' },
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123326.webp', title: 'Platform Selection', description: 'Modal popup allowing customers to choose between TikTok and Shopee platforms for product purchase' }
 //           ]
 //         },
 //         {
 //           category: 'TikTok Integration',
 //           images: [
-//             { src: '/imgs/reds/Screenshot 2025-06-26 123502.png', title: 'TikTok Product Demo', description: 'Embedded TikTok video player showing product demonstration with Filipino language content and social engagement features' }
+//             { src: '/imgs/reds/Screenshot 2025-06-26 123502.webp', title: 'TikTok Product Demo', description: 'Embedded TikTok video player showing product demonstration with Filipino language content and social engagement features' }
 //           ]
 //         }
 //       ]

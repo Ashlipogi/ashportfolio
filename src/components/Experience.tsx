@@ -1,6 +1,6 @@
 import { useState,useRef,useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useIsMobile } from '../hooks/use-mobile';
 import SpotlightCard from './SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 const Experience = () => {
@@ -10,7 +10,6 @@ const Experience = () => {
   const [modalType, setModalType] = useState<'work' | 'major' | null>(null);
   const experienceRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,14 +22,14 @@ const Experience = () => {
       { threshold: 0.1, rootMargin: '50px 0px -50px 0px' }
     );
 
-    if (experienceRef.current) {
-      observer.observe(experienceRef.current);
-    }
+    const element = experienceRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (experienceRef.current) observer.unobserve(experienceRef.current);
+      observer.unobserve(element);
     };
-  }, [isMobile]);
+  }, []);
 
   // --- Work Experience Data ---
   // ... keep existing code (experiences array, majorProjects array, projects object, allMajorProjectImages array)
@@ -143,12 +142,12 @@ const Experience = () => {
           category: 'Authentication & Homepage',
           images: [
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142054.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 142054.webp',
               title: 'Login Portal', 
               description: 'Secure authentication system with SDA branding and user credentials' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142005.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 142005.webp',
               title: 'Homepage Welcome', 
               description: 'Main landing page showcasing the online community and agency performance' 
             }
@@ -158,12 +157,12 @@ const Experience = () => {
           category: 'News & Media Management',
           images: [
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142937.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 142937.webp',
               title: 'News & Media Section', 
               description: 'Content management for news, events, and triumphs with filtering options' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 143239.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 143239.webp',
               title: 'Timeline View', 
               description: 'Historical timeline showing company milestones and achievements from 2005-2018' 
             },
@@ -173,12 +172,12 @@ const Experience = () => {
               description: 'Interface for adding new news items with embed code functionality' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142912.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 142912.webp',
               title: 'News Management', 
               description: 'News, events, and triumphs management with success notifications' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142920.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 142920.webp',
               title: 'Edit News Modal', 
               description: 'News editing interface with Facebook embed integration' 
             }
@@ -248,7 +247,7 @@ const Experience = () => {
           category: 'Contact & Location Services',
           images: [
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 143301.png', 
+              src: '/imgs/aia/Screenshot 2025-06-26 143301.webp',
               title: 'Contact & Branch Locations', 
               description: 'Contact form and branch location finder with integrated mapping for SDA offices' 
             }   
@@ -307,7 +306,7 @@ const Experience = () => {
         {
           category: 'Authentication & Login',
           images: [
-            { src: '/imgs/inv/Screenshot 2025-06-24 211513.png', title: 'Login Page', description: 'Secure login interface with remember me functionality and password recovery' }
+            { src: '/imgs/inv/Screenshot 2025-06-24 211513.webp', title: 'Login Page', description: 'Secure login interface with remember me functionality and password recovery' }
           ]
         },
         {
@@ -377,27 +376,27 @@ const Experience = () => {
           images: [
             { src: '/imgs/reds/Screenshot 2025-06-26 122945.png', title: 'Add New Product', description: 'Comprehensive product creation form with category, name, affiliate links, TikTok embed code, price, and photo upload fields' },
             { src: '/imgs/reds/Screenshot 2025-06-26 123000.png', title: 'Products List', description: 'Product management interface showing all products with images, names, prices, affiliate/embed links, and action buttons' },
-            { src: '/imgs/reds/Screenshot 2025-06-26 123131.png', title: 'Edit Product', description: 'Product editing interface with pre-filled data including TikTok embed code and all product details for easy updates' }
+            { src: '/imgs/reds/Screenshot 2025-06-26 123131.webp', title: 'Edit Product', description: 'Product editing interface with pre-filled data including TikTok embed code and all product details for easy updates' }
           ]
         },
         {
           category: 'Frontend Store',
           images: [
-            { src: '/imgs/reds/Screenshot 2025-06-26 123159.png', title: 'Store Homepage', description: 'Beautiful gradient homepage with welcome message, navigation menu, and featured products carousel section' },
-            { src: '/imgs/reds/Screenshot 2025-06-26 123210.png', title: 'Product Showcase', description: 'Product carousel display with navigation arrows showing featured items and promotional content' }
+            { src: '/imgs/reds/Screenshot 2025-06-26 123159.webp', title: 'Store Homepage', description: 'Beautiful gradient homepage with welcome message, navigation menu, and featured products carousel section' },
+            { src: '/imgs/reds/Screenshot 2025-06-26 123210.webp', title: 'Product Showcase', description: 'Product carousel display with navigation arrows showing featured items and promotional content' }
           ]
         },
         {
           category: 'Product Catalog & Search',
           images: [
-            { src: '/imgs/reds/Screenshot 2025-06-26 123224.png', title: 'Products Page', description: 'Product catalog with category filtering (All, Tops, Bags, Lights), search functionality, and product grid with prices and visit buttons' },
-            { src: '/imgs/reds/Screenshot 2025-06-26 123326.png', title: 'Platform Selection', description: 'Modal popup allowing customers to choose between TikTok and Shopee platforms for product purchase' }
+            { src: '/imgs/reds/Screenshot 2025-06-26 123224.webp', title: 'Products Page', description: 'Product catalog with category filtering (All, Tops, Bags, Lights), search functionality, and product grid with prices and visit buttons' },
+            { src: '/imgs/reds/Screenshot 2025-06-26 123326.webp', title: 'Platform Selection', description: 'Modal popup allowing customers to choose between TikTok and Shopee platforms for product purchase' }
           ]
         },
         {
           category: 'TikTok Integration',
           images: [
-            { src: '/imgs/reds/Screenshot 2025-06-26 123502.png', title: 'TikTok Product Demo', description: 'Embedded TikTok video player showing product demonstration with Filipino language content and social engagement features' }
+            { src: '/imgs/reds/Screenshot 2025-06-26 123502.webp', title: 'TikTok Product Demo', description: 'Embedded TikTok video player showing product demonstration with Filipino language content and social engagement features' }
           ]
         }
       ]
@@ -409,31 +408,31 @@ const Experience = () => {
         {
           category: 'Dashboard & Analytics',
           images: [
-            { src: '/inventory/Screenshot 2026-12-08 070520.png', title: 'Inventory Dashboard', description: 'Dashboard with date-range filters, item and value summaries, pull-in and pull-out statistics, monthly trends, and low-stock alerts' },
-            { src: '/inventory/Screenshot 2026-12-08 070532.png', title: 'Inventory Trends & Activity', description: 'Dashboard analytics for monthly stock trends, top items by value and profit, and recent pull-in and pull-out activity' }
+            { src: '/inventory/Screenshot 2026-12-08 070520.webp', title: 'Inventory Dashboard', description: 'Dashboard with date-range filters, item and value summaries, pull-in and pull-out statistics, monthly trends, and low-stock alerts' },
+            { src: '/inventory/Screenshot 2026-12-08 070532.webp', title: 'Inventory Trends & Activity', description: 'Dashboard analytics for monthly stock trends, top items by value and profit, and recent pull-in and pull-out activity' }
           ]
         },
         {
           category: 'Inventory & Item Management',
           images: [
-            { src: '/inventory/Screenshot 2026-12-08 070556.png', title: 'Item Inventory', description: 'Item listing with stock, category, unit, cost and selling prices, profit margin, inventory value, and recent additions' },
-            { src: '/inventory/Screenshot 2026-12-08 070635.png', title: 'Add New Item', description: 'Item form for name, category, quantity, unit, cost price, and selling price, with profit calculations' }
+            { src: '/inventory/Screenshot 2026-12-08 070556.webp', title: 'Item Inventory', description: 'Item listing with stock, category, unit, cost and selling prices, profit margin, inventory value, and recent additions' },
+            { src: '/inventory/Screenshot 2026-12-08 070635.webp', title: 'Add New Item', description: 'Item form for name, category, quantity, unit, cost price, and selling price, with profit calculations' }
           ]
         },
         {
           category: 'Sales',
           images: [
-            { src: '/inventory/Screenshot 2026-12-08 070702.png', title: 'Sales & Available Items', description: 'Sales overview with available stock, revenue summaries, item search, and recent sales activity' },
-            { src: '/inventory/Screenshot 2026-12-08 070721.png', title: 'Record a Sale', description: 'Sale form with available stock, quantity, selling price, optional notes, and calculated revenue and profit' }
+            { src: '/inventory/Screenshot 2026-12-08 070702.webp', title: 'Sales & Available Items', description: 'Sales overview with available stock, revenue summaries, item search, and recent sales activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070721.webp', title: 'Record a Sale', description: 'Sale form with available stock, quantity, selling price, optional notes, and calculated revenue and profit' }
           ]
         },
         {
           category: 'Stock Movement',
           images: [
-            { src: '/inventory/Screenshot 2026-12-08 070745.png', title: 'Pull In Stock', description: 'Stock receiving screen with item quantities, inventory values, and recent pull-in activity' },
-            { src: '/inventory/Screenshot 2026-12-08 070758.png', title: 'Record a Pull In', description: 'Stock intake form with quantity, optional notes, updated stock total, cost investment, and potential value' },
-            { src: '/inventory/Screenshot 2026-12-08 070829.png', title: 'Pull Out Stock', description: 'Stock dispatch screen with available quantities, low-stock warnings, and recent pull-out activity' },
-            { src: '/inventory/Screenshot 2026-12-08 070844.png', title: 'Record a Pull Out', description: 'Stock dispatch form with quantity validation, remaining stock, dispatched value, and realized profit' }
+            { src: '/inventory/Screenshot 2026-12-08 070745.webp', title: 'Pull In Stock', description: 'Stock receiving screen with item quantities, inventory values, and recent pull-in activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070758.webp', title: 'Record a Pull In', description: 'Stock intake form with quantity, optional notes, updated stock total, cost investment, and potential value' },
+            { src: '/inventory/Screenshot 2026-12-08 070829.webp', title: 'Pull Out Stock', description: 'Stock dispatch screen with available quantities, low-stock warnings, and recent pull-out activity' },
+            { src: '/inventory/Screenshot 2026-12-08 070844.webp', title: 'Record a Pull Out', description: 'Stock dispatch form with quantity validation, remaining stock, dispatched value, and realized profit' }
           ]
         },
         {
@@ -460,7 +459,7 @@ const Experience = () => {
         'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
         'Structured the site with reusable Astro layouts and page components'
       ],
-      image: '/imgs/Maryland Thumbnail.png',
+      image: '/imgs/Maryland Thumbnail.webp',
       url: 'https://maryland-astro-practice-build.vercel.app/',
       technologies: ['Astro', 'Figma-to-Code', 'Responsive Design']
     }
@@ -521,6 +520,8 @@ const Experience = () => {
             <img
               src={featuredImage.src}
               alt={featuredImage.title}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -585,8 +586,7 @@ const Experience = () => {
   return (
     <>
       {/* Experience and projects */}
-    <section 
-      id="experience" 
+    <section
       ref={experienceRef}
       className={`py-12 md:py-20 px-4 transition-all duration-700 ease-in-out ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -654,6 +654,8 @@ const Experience = () => {
             <img
               src={featuredImage.src}
               alt={featuredImage.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -733,6 +735,8 @@ const Experience = () => {
                       <img
                         src={website.image}
                         alt={`${website.title} homepage`}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top"
                       />
                       <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -784,11 +788,12 @@ const Experience = () => {
 
       {/* Unified Project Modal */}
       {/* ... keep existing code (project modal JSX) */}
-      {showProjectModal && selectedProject !== null && (
+      {showProjectModal && selectedProject !== null && createPortal(
         <div
-          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-2"
+          className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex items-center justify-center p-2"
           style={{ height: '100dvh', width: '100vw' }}
           tabIndex={-1}
+          onClick={closeProjectModal}
           onKeyDown={e => {
             if (e.key === 'Escape') closeProjectModal();
             if (e.key === 'ArrowLeft') prevImage();
@@ -836,6 +841,7 @@ const Experience = () => {
                         <img
                           src={currentImage.src}
                           alt={currentImage.title}
+                          decoding="async"
                           className="max-w-full max-h-full object-contain rounded-lg shadow-2xl mx-auto my-auto"
                         />
                         {/* Image Navigation */}
@@ -907,6 +913,8 @@ const Experience = () => {
                               <img
                                 src={image.src}
                                 alt={image.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-16 object-cover"
                               />
                               <div className="modal-dark-surface absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
@@ -923,7 +931,8 @@ const Experience = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

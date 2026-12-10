@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 
 const CustomCursor = ({ activeSection }: { activeSection: string }) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -19,7 +19,7 @@ const CustomCursor = ({ activeSection }: { activeSection: string }) => {
   const frameCount = useRef(0);
 
   // Create flame particles with flickering effect
-  const updateFlames = (newX: number, newY: number) => {
+  const updateFlames = useCallback((newX: number, newY: number) => {
     const time = Date.now();
     
     // Add new flame particles
@@ -46,7 +46,7 @@ const CustomCursor = ({ activeSection }: { activeSection: string }) => {
         .filter(flame => flame.age < 15 && flame.opacity > 0.1)
         .slice(0, 12) // Limit number of particles
     ];
-  };
+  }, [isClicking]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -98,7 +98,7 @@ const CustomCursor = ({ activeSection }: { activeSection: string }) => {
         cancelAnimationFrame(requestRef.current);
       }
     };
-  }, [isClicking]);
+  }, [isClicking, updateFlames]);
 
   const visibilityClass = isVisible ? 'opacity-100' : 'opacity-0';
 

@@ -3,7 +3,9 @@ import { Award, BookOpen } from 'lucide-react';
 import CertificationCard from './CertificationCard';
 import { useIsMobile } from '../hooks/use-mobile';
 import SpotlightCard from './SpotlightCard';
-import Stack from './Stack';
+import { lazy, Suspense } from 'react';
+
+const Stack = lazy(() => import('./Stack'));
 
 const About = () => {
   const aboutRef = useRef(null);
@@ -18,28 +20,28 @@ const About = () => {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: isMobile ? 0.1 : 0.1 }
+      { threshold: 0.1 }
     );
 
-    if (aboutRef.current) {
-      observer.observe(aboutRef.current);
-    }
+    const element = aboutRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (aboutRef.current) observer.unobserve(aboutRef.current);
+      observer.unobserve(element);
     };
-  }, [isMobile]);
+  }, []);
 
   const stackImages = [
-    { id: 1, img: "/imgs/stack/1.jpg" },
-    { id: 2, img: "/imgs/stack/2.jpg" },
-    { id: 3, img: "/imgs/stack/3.jpg" },
-    { id: 4, img: "/imgs/stack/4.jpg" },
-    { id: 5, img: "/imgs/stack/5.jpg" },
-    { id: 6, img: "/imgs/stack/6.jpg" },
-    { id: 7, img: "/imgs/stack/7.jpg" },
-    { id: 8, img: "/imgs/stack/8.jpg" },
-    { id: 9, img: "/imgs/stack/9.jpg" }
+    { id: 1, img: "/imgs/stack/1.webp" },
+    { id: 2, img: "/imgs/stack/2.webp" },
+    { id: 3, img: "/imgs/stack/3.webp" },
+    { id: 4, img: "/imgs/stack/4.webp" },
+    { id: 5, img: "/imgs/stack/5.webp" },
+    { id: 6, img: "/imgs/stack/6.webp" },
+    { id: 7, img: "/imgs/stack/7.webp" },
+    { id: 8, img: "/imgs/stack/8.webp" },
+    { id: 9, img: "/imgs/stack/9.webp" }
     
   ];
 
@@ -50,7 +52,7 @@ const About = () => {
       period: 'Jul 2025',
       type: 'Web Development Certification',
       icon: BookOpen,
-      image: '/imgs/cert/HTML Essential Cert.jpg',
+      image: '/imgs/cert/HTML Essential Cert.webp',
       link: 'https://www.credly.com/badges/69f8b5cb-05a2-42df-964b-90ea81e51e05',
     },
     {
@@ -59,7 +61,7 @@ const About = () => {
       period: 'Jul 2025',
       type: 'Web Development Certification',
       icon: BookOpen,
-      image: '/imgs/cert/CSS Essentials.jpg',
+      image: '/imgs/cert/CSS Essentials.webp',
       link: 'https://www.credly.com/badges/79672d10-24af-4588-a0a9-e533095071d1',
     },
     {
@@ -68,7 +70,7 @@ const About = () => {
       period: 'Jul 2025',
       type: 'Programming Certification',
       icon: Award,
-      image: '/imgs/cert/JavaScript Essential 1 Cert.jpg',
+      image: '/imgs/cert/JavaScript Essential 1 Cert.webp',
       link: 'https://www.credly.com/badges/aa1dfaea-5b2f-4f19-803a-d3369bbe5660',
     },
     {
@@ -77,7 +79,7 @@ const About = () => {
       period: 'Jul 2025',
       type: 'Programming Certification',
       icon: Award,
-      image: '/imgs/cert/JavaScript Essential 2 Cert.jpg',
+      image: '/imgs/cert/JavaScript Essential 2 Cert.webp',
       link: 'https://www.credly.com/badges/c6689405-2f10-4bb3-aeed-1a2cbf016d66',
     },
     {
@@ -87,7 +89,7 @@ const About = () => {
       period: 'Aug - Nov 2025',
       type: 'On-the-Job Training',
       icon: BookOpen,
-      image: '/imgs/cert/AIA Cert.png',
+      image: '/imgs/cert/AIA Cert.webp',
     },
   ];
 
@@ -130,13 +132,19 @@ const About = () => {
           </div>
 
           <div className="flex justify-center items-center">
-            <Stack
-              randomRotation={true}
-              sensitivity={180}
-              sendToBackOnClick={false}
-              cardDimensions={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }}
-              cardsData={stackImages}
-            />
+            {visible ? (
+              <Suspense fallback={<div aria-hidden="true" style={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }} />}>
+                <Stack
+                  randomRotation={true}
+                  sensitivity={180}
+                  sendToBackOnClick={false}
+                  cardDimensions={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }}
+                  cardsData={stackImages}
+                />
+              </Suspense>
+            ) : (
+              <div aria-hidden="true" style={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }} />
+            )}
           </div>
         </div>
 
@@ -168,6 +176,8 @@ const About = () => {
             <img
               src={cert.image}
               alt={cert.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

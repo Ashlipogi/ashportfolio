@@ -55,6 +55,9 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
 
   return {
+    optimizeDeps: {
+      include: ['react-dom'],
+    },
     server: {
       host: "::",
       port: 8080,

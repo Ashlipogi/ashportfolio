@@ -36,19 +36,18 @@ const CertificationCard = ({
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.1 }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
+    const element = cardRef.current;
+    if (!element) return;
+    observer.observe(element);
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
-      }
+      observer.unobserve(element);
     };
   }, []);
 
@@ -90,7 +89,7 @@ const CertificationCard = ({
       {/* Responsive layout - unchanged from original */}
       <div className="flex flex-col gap-4">
         {image && (
-          <div className="w-full h-50 sm:h-90 md:h-50 lg:h-90 rounded-lg overflow-hidden bg-white/5 flex-shrink-0 relative">
+          <div className="w-full h-[12.5rem] sm:h-[22.5rem] md:h-[12.5rem] lg:h-[22.5rem] rounded-lg overflow-hidden bg-white/5 flex-shrink-0 relative">
             {!imageLoaded && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-white/20 border-t-white/60 rounded-full animate-spin"></div>
@@ -100,6 +99,8 @@ const CertificationCard = ({
               <img
                 src={image}
                 alt={title}
+                loading="lazy"
+                decoding="async"
                 className={`w-full h-full object-contain object-center transition-opacity duration-300 ${
                   imageLoaded ? 'opacity-100' : 'opacity-0'
                 }`}
