@@ -8,6 +8,8 @@ const Experience = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [modalType, setModalType] = useState<'work' | 'major' | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const modalOpenerRef = useRef<HTMLElement | null>(null);
   const experienceRef = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -493,6 +495,9 @@ const Experience = () => {
   };
 
   const openProjectModal = (projectKeyOrId, type: 'work' | 'major') => {
+    modalOpenerRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
     setSelectedProject(projectKeyOrId);
     setModalType(type);
     setShowProjectModal(true);
@@ -506,6 +511,22 @@ const Experience = () => {
     setModalType(null);
   };
 
+  useEffect(() => {
+    if (!showProjectModal) return;
+    const appRoot = document.getElementById('root');
+    const previousOverflow = document.body.style.overflow;
+    const wasInert = appRoot?.inert ?? false;
+    document.body.style.overflow = 'hidden';
+    if (appRoot) appRoot.inert = true;
+    requestAnimationFrame(() => modalRef.current?.focus());
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (appRoot) appRoot.inert = wasInert;
+      modalOpenerRef.current?.focus();
+    };
+  }, [showProjectModal]);
+
   const renderMajorProjectCard = (project: typeof majorProjects[number], index: number) => {
     const projectImages = allMajorProjectImages.find(imageSet => imageSet.projectId === project.projectId);
     const featuredImage = project.hasProject && projectImages?.categories[0]?.images[0];
@@ -513,8 +534,10 @@ const Experience = () => {
     return (
       <SpotlightCard key={index} className="site-card group relative p-0">
         {featuredImage && (
-          <div
-            className="relative h-56 w-full cursor-pointer overflow-hidden rounded-t-xl"
+          <button
+            type="button"
+            aria-label={`View ${project.title} project gallery, starting with ${featuredImage.title}`}
+            className="group relative block h-56 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
             onClick={() => openProjectModal(project.projectId, 'major')}
           >
             <img
@@ -527,7 +550,7 @@ const Experience = () => {
             <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <span className="font-medium text-white">{featuredImage.title}</span>
             </div>
-          </div>
+          </button>
         )}
 
         <div className="p-6">
@@ -647,8 +670,10 @@ const Experience = () => {
       >
         {/* Featured Image */}
         {featuredImage && (
-          <div 
-            className="h-48 w-full overflow-hidden rounded-t-xl cursor-pointer"
+          <button
+            type="button"
+            aria-label={`View ${exp.title} project gallery, starting with ${featuredImage.title}`}
+            className="block h-48 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
             onClick={() => openProjectModal(exp.projectKey, 'work')}
           >
             <img
@@ -658,7 +683,7 @@ const Experience = () => {
               decoding="async"
               className="w-full h-full object-cover"
             />
-          </div>
+          </button>
         )}
 
         <div className="p-6">
@@ -798,9 +823,24 @@ const Experience = () => {
             if (e.key === 'Escape') closeProjectModal();
             if (e.key === 'ArrowLeft') prevImage();
             if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'Tab') {
+              const focusable = modalRef.current?.querySelectorAll<HTMLElement>(
+                'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+              );
+              if (!focusable?.length) { e.preventDefault(); return; }
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
           }}
         >
           <div
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            tabIndex={-1}
             className="project-modal relative w-full h-full max-w-[1200px] max-h-[95dvh] bg-black/90 border border-white/20 rounded-2xl overflow-hidden flex flex-col"
             style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}
             onClick={e => e.stopPropagation()}
@@ -808,7 +848,7 @@ const Experience = () => {
             {/* Modal Header */}
             <div className="modal-dark-surface flex items-center justify-between p-3 border-b border-white/20 bg-black/90 sticky top-0 z-20">
               <div>
-                <h3 className="text-2xl font-bold text-white">
+                <h3 id="project-modal-title" className="text-2xl font-bold text-white">
                   {modalType === 'work'
                     ? projects[selectedProject].title
                     : majorProjects.find(p => p.projectId === selectedProject)?.title}

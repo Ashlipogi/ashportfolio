@@ -109,12 +109,18 @@ const Index = () => {
     <div className={`relative min-h-screen text-white ${lightsOn ? 'light-theme' : ''}`}>
       <StaticAnimatedBackground lightsOn={lightsOn} />
       {/* <CustomCursor activeSection={activeSection} /> */}
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[2000] -translate-y-[200%] rounded-md bg-white px-4 py-2 font-medium text-black shadow-lg focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-blue-600"
+      >
+        Skip to main content
+      </a>
       <Navigation
         activeSection={activeSection}
         lightsOn={lightsOn}
         onToggleLights={() => setLightsOverride(!lightsOn)}
       />
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
         <MemoizedHero lightsOn={lightsOn} />
         <MemoizedAbout />
         <MemoizedSkills lightsOn={lightsOn} />
