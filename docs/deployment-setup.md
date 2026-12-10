@@ -8,10 +8,24 @@ Copy `.env.example` to `.env.local` for local development. Add the following val
 - `SMTP_USER`: The full Gmail address that will send the portfolio email.
 - `SMTP_APP_PASSWORD`: A Gmail App Password for `SMTP_USER`, not the account's normal password.
 - `CONTACT_TO_EMAIL`: The Gmail inbox that receives contact form messages. The current portfolio address is `villanuevajohn519@gmail.com`; this can be the same address as `SMTP_USER`.
+- `CONTACT_DAILY_LIMIT`: Maximum new contact notifications accepted per UTC day, enforced with Upstash. Defaults to `30`; valid values are 1–10,000.
+- `VITE_TURNSTILE_SITE_KEY`: Public Cloudflare Turnstile site key used by the contact form browser widget. It is embedded in the frontend at build time and is not a secret.
+- `TURNSTILE_SECRET_KEY`: Private Turnstile secret used only by `api/contact.ts` to validate tokens. Never prefix it with `VITE_`.
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: The Upstash Redis REST credentials used for shared request limits and contact-delivery idempotency. Both are required on Vercel; without them, the API fails closed. Local Vite development can use an in-memory fallback.
 - `VITE_SITE_URL`: Set to `https://ash-portfolio-five.vercel.app`. The build uses this value for the canonical URL, Open Graph URL, absolute sharing image, sitemap, and robots sitemap entry.
 
 Secrets are read only by server-side API handlers. Do not prefix them with `VITE_`, add them to client code, or commit `.env.local`.
+
+## Cloudflare Turnstile setup
+
+1. Sign in or create a free account at [Cloudflare](https://dash.cloudflare.com/), then open **Turnstile** and choose **Add widget**.
+2. Give the widget a recognizable name such as `Ash Portfolio Contact` and select **Managed** mode.
+3. Add the hostname `ash-portfolio-five.vercel.app` (hostnames are entered without `https://` or a path). For local development, add `localhost` and `127.0.0.1` to this same widget, or create a separate development widget and use its keys locally.
+4. Create the widget and copy its site key and secret key. Put the site key in `VITE_TURNSTILE_SITE_KEY` and the secret in `TURNSTILE_SECRET_KEY`. The secret must only exist in server-side environment variables.
+5. In Vercel, open **Project > Settings > Environment Variables**. Add `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to Production. Add them to Preview/Development only if those environments use a hostname allowed by both the Cloudflare widget and API. Add `CONTACT_DAILY_LIMIT=30` and the Upstash variables there as well.
+6. Redeploy so the Vite build receives the site key and the serverless function receives the secret. The API expects the Turnstile action `contact_form` and, in Vercel, accepts only the production hostname above. Preview deployment hostnames are rejected unless explicitly added to the hostname allowlist in `api/_lib/turnstile.ts`.
+
+The browser clears and resets the widget after each submission attempt and when a token expires. The API validates each token with Cloudflare Siteverify, checks the hostname and action, and atomically prevents token replay with Upstash. Turnstile tokens are single use and expire after five minutes ([Cloudflare server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)). The daily counter reserves capacity before sending, releases it after definite SMTP rejection, and conservatively holds a slot if SMTP acceptance is ambiguous. It resets at UTC midnight.
 
 ## Gmail App Password setup
 

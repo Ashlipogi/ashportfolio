@@ -3,12 +3,16 @@ import type { SentMessageInfo } from "nodemailer";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
   claimContactDelivery,
+  claimTurnstileToken,
   contactSubmissionKey,
   getContactDeliveryState,
+  releaseDailySubmission,
+  reserveDailySubmission,
   transitionContactDelivery,
   type ContactDeliveryState,
 } from "./_lib/contact-delivery.js";
 import { enforceRateLimit, parseJsonBody, respondMethodNotAllowed } from "./_lib/security.js";
+import { PRODUCTION_HOSTNAME, verifyTurnstileToken } from "./_lib/turnstile.js";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -74,11 +78,38 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const submission = body && readSubmission(body);
   if (!submission) return res.status(400).json({ error: "invalid_request" });
   if (submission.website) return res.status(400).json({ error: "invalid_request" });
+  const turnstileToken = body.turnstileToken;
+  if (typeof turnstileToken !== "string" || turnstileToken.length < 1 || turnstileToken.length > 2_048) {
+    return res.status(400).json({ error: "verification_failed" });
+  }
+
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim();
+  if (!turnstileSecret) return res.status(503).json({ error: "verification_unavailable" });
+  const allowedHostnames = process.env.VERCEL === "1"
+    ? [PRODUCTION_HOSTNAME]
+    : [PRODUCTION_HOSTNAME, "localhost", "127.0.0.1", "::1"];
+  const verification = await verifyTurnstileToken(turnstileToken, turnstileSecret, allowedHostnames);
+  if (verification === "unavailable") return res.status(503).json({ error: "verification_unavailable" });
+  if (verification !== "valid") return res.status(400).json({ error: "verification_failed" });
+  try {
+    if (!(await claimTurnstileToken(turnstileToken))) {
+      return res.status(400).json({ error: "verification_failed" });
+    }
+  } catch (error) {
+    console.error("Turnstile replay store unavailable", error instanceof Error ? error.name : "unknown_error");
+    return res.status(503).json({ error: "verification_unavailable" });
+  }
 
   const smtpUser = process.env.SMTP_USER?.trim();
   const appPassword = process.env.SMTP_APP_PASSWORD?.replace(/\s/g, "");
   const recipient = process.env.CONTACT_TO_EMAIL?.trim();
   if (!smtpUser || !appPassword || !recipient) {
+    return res.status(503).json({ error: "service_unavailable" });
+  }
+
+  const configuredDailyLimit = process.env.CONTACT_DAILY_LIMIT ?? "30";
+  const dailyLimit = Number(configuredDailyLimit);
+  if (!Number.isInteger(dailyLimit) || dailyLimit < 1 || dailyLimit > 10_000) {
     return res.status(503).json({ error: "service_unavailable" });
   }
 
@@ -91,17 +122,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
 
   let state: ContactDeliveryState | null;
+  let reservation: Awaited<ReturnType<typeof reserveDailySubmission>> = null;
   try {
     state = await getContactDeliveryState(deliveryKey);
     if (state) {
       const response = respondForExistingState(state, res);
       if (response) return response;
-    } else if (!(await claimContactDelivery(deliveryKey))) {
-      state = await getContactDeliveryState(deliveryKey);
-      if (state) return respondForExistingState(state, res);
-      return res.status(503).json({ error: "service_unavailable" });
+    } else {
+      reservation = await reserveDailySubmission(dailyLimit);
+      if (!reservation) return res.status(429).json({ error: "daily_limit_reached" });
+      if (!(await claimContactDelivery(deliveryKey))) {
+        await releaseDailySubmission(reservation);
+        reservation = null;
+        state = await getContactDeliveryState(deliveryKey);
+        if (state) return respondForExistingState(state, res);
+        return res.status(503).json({ error: "service_unavailable" });
+      }
     }
   } catch (error) {
+    if (reservation) {
+      try { await releaseDailySubmission(reservation); } catch { /* Keep error response generic. */ }
+    }
     console.error("Contact delivery state unavailable", error instanceof Error ? error.name : "unknown_error");
     return res.status(503).json({ error: "service_unavailable" });
   }
@@ -134,6 +175,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       if (!sendWasAccepted(info)) {
         await moveDeliveryState(deliveryKey, "notification_attempted", "notification_failed");
+        if (reservation) await releaseDailySubmission(reservation);
         return res.status(502).json({ error: "notification_uncertain" });
       }
       if (!(await moveDeliveryState(deliveryKey, "notification_attempted", "notification_sent"))) {
@@ -141,6 +183,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       state = "notification_sent";
     } catch (error) {
+      const responseCode = typeof error === "object" && error !== null && "responseCode" in error
+        ? Number((error as { responseCode: unknown }).responseCode)
+        : NaN;
+      if (reservation && Number.isInteger(responseCode) && responseCode >= 400 && responseCode < 600) {
+        try { await releaseDailySubmission(reservation); } catch { /* Preserve the reserved slot if release fails. */ }
+      }
       try {
         await moveDeliveryState(deliveryKey, "notification_attempted", "notification_failed");
       } catch {

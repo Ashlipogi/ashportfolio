@@ -12,6 +12,8 @@ type MemoryRecord = { state: ContactDeliveryState; expiresAt: number };
 const memoryStore = new Map<string, MemoryRecord>();
 const STATE_TTL_SECONDS = 86_400;
 const MAX_MEMORY_KEYS = 5_000;
+const memoryTurnstileTokens = new Map<string, number>();
+const memoryDailyCounts = new Map<string, number>();
 
 export function contactSubmissionKey(submission: {
   name: string;
@@ -46,6 +48,70 @@ async function redisCommand(command: unknown[]): Promise<unknown> {
 
 function shouldUseMemoryStore(): boolean {
   return !process.env.UPSTASH_REDIS_REST_URL && !process.env.UPSTASH_REDIS_REST_TOKEN && !process.env.VERCEL;
+}
+
+export async function claimTurnstileToken(token: string): Promise<boolean> {
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  if (shouldUseMemoryStore()) {
+    const now = Date.now();
+    const expiry = memoryTurnstileTokens.get(tokenHash);
+    if (expiry && expiry > now) return false;
+    if (memoryTurnstileTokens.size >= MAX_MEMORY_KEYS) {
+      for (const [storedHash, storedExpiry] of memoryTurnstileTokens) {
+        if (storedExpiry <= now) memoryTurnstileTokens.delete(storedHash);
+      }
+      if (memoryTurnstileTokens.size >= MAX_MEMORY_KEYS) {
+        const oldestHash = memoryTurnstileTokens.keys().next().value;
+        if (oldestHash) memoryTurnstileTokens.delete(oldestHash);
+      }
+    }
+    memoryTurnstileTokens.set(tokenHash, now + 300_000);
+    return true;
+  }
+
+  const result = await redisCommand([
+    "SET",
+    `portfolio:turnstile:${tokenHash}`,
+    "used",
+    "EX",
+    "300",
+    "NX",
+  ]);
+  return result === "OK";
+}
+
+export type DailySubmissionReservation = { key: string };
+
+export async function reserveDailySubmission(limit: number): Promise<DailySubmissionReservation | null> {
+  const now = new Date();
+  const dateKey = `portfolio:contact-daily:${now.toISOString().slice(0, 10)}`;
+  const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  const ttlSeconds = Math.max(1, Math.ceil((nextUtcDay - now.getTime()) / 1_000));
+
+  if (shouldUseMemoryStore()) {
+    const count = memoryDailyCounts.get(dateKey) ?? 0;
+    if (count >= limit) return null;
+    memoryDailyCounts.set(dateKey, count + 1);
+    return { key: dateKey };
+  }
+
+  const script = "local current=tonumber(redis.call('GET',KEYS[1]) or '0'); local limit=tonumber(ARGV[1]); if current>=limit then return 0 end; local count=redis.call('INCR',KEYS[1]); if count==1 then redis.call('EXPIRE',KEYS[1],ARGV[2]) end; return count";
+  const result = await redisCommand(["EVAL", script, "1", dateKey, String(limit), String(ttlSeconds)]);
+  if (result === 0) return null;
+  if (typeof result !== "number" || result < 1) throw new Error("Invalid daily submission counter response");
+  return { key: dateKey };
+}
+
+export async function releaseDailySubmission(reservation: DailySubmissionReservation): Promise<void> {
+  if (shouldUseMemoryStore()) {
+    const count = memoryDailyCounts.get(reservation.key) ?? 0;
+    if (count <= 1) memoryDailyCounts.delete(reservation.key);
+    else memoryDailyCounts.set(reservation.key, count - 1);
+    return;
+  }
+
+  const script = "local current=tonumber(redis.call('GET',KEYS[1]) or '0'); if current>0 then return redis.call('DECR',KEYS[1]) end; return 0";
+  await redisCommand(["EVAL", script, "1", reservation.key]);
 }
 
 function readMemoryState(key: string): ContactDeliveryState | null {

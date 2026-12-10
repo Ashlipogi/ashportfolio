@@ -1,6 +1,10 @@
 import { ArrowUpRight, Mail, Phone, Facebook, Instagram, MapPin } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
-const ContactMe = () => {
+import TurnstileWidget, { type TurnstileWidgetHandle } from './TurnstileWidget';
+
+const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '';
+
+const ContactMe = ({ lightsOn }: { lightsOn: boolean }) => {
 
   const contactRef = useRef<HTMLElement | null>(null);
   const submissionInFlightRef = useRef(false);
@@ -8,6 +12,9 @@ const ContactMe = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionState, setSubmissionState] = useState<'idle' | 'success' | 'error'>('idle');
   const [submissionError, setSubmissionError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [verificationError, setVerificationError] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   
   useEffect(() => {
     const element = contactRef.current;
@@ -38,7 +45,15 @@ const ContactMe = () => {
     const formData = new FormData(form);
     const payload = Object.fromEntries(
       ['name', 'email', 'subject', 'message', 'website'].map((key) => [key, String(formData.get(key) ?? '')])
-    );
+    ) as Record<string, string>;
+    if (!turnstileSiteKey || !turnstileToken) {
+      setSubmissionState('error');
+      setSubmissionError(!turnstileSiteKey
+        ? 'Security verification is temporarily unavailable. Please try again later.'
+        : 'Please complete the security check before sending your message.');
+      return;
+    }
+    payload.turnstileToken = turnstileToken;
 
     submissionInFlightRef.current = true;
     setIsSubmitting(true);
@@ -59,6 +74,13 @@ const ContactMe = () => {
           setSubmissionError('I could not confirm whether the message reached my inbox. To avoid duplicate messages, please email me directly instead of resubmitting this form.');
         } else if (result.error === 'acknowledgement_uncertain') {
           setSubmissionError('Your message was accepted for delivery, but I could not confirm the acknowledgment email. Please do not resubmit it.');
+        } else if (result.error === 'verification_failed' || result.error === 'invalid_request') {
+          setSubmissionError('The security check expired or could not be verified. Please complete it again and retry.');
+          setVerificationError('Please complete the security check again.');
+        } else if (result.error === 'verification_unavailable') {
+          setSubmissionError('Security verification is temporarily unavailable. Please try again in a moment.');
+        } else if (result.error === 'daily_limit_reached') {
+          setSubmissionError('The contact form has reached today’s submission limit. Please email me directly instead.');
         } else {
           setSubmissionError('Your message could not be sent. Please try again in a moment or email me directly.');
         }
@@ -71,6 +93,8 @@ const ContactMe = () => {
       setSubmissionState('error');
       setSubmissionError('I could not confirm the result. Please do not resubmit yet; email me directly so I can avoid receiving a duplicate.');
     } finally {
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       submissionInFlightRef.current = false;
       setIsSubmitting(false);
     }
@@ -194,6 +218,28 @@ const socialLinks = (
                   {submissionError}
                 </div>
               )}
+              <div className="space-y-2">
+                {turnstileSiteKey ? (
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    siteKey={turnstileSiteKey}
+                    theme={lightsOn ? 'light' : 'dark'}
+                    onToken={(token) => {
+                      setTurnstileToken(token);
+                      if (token) setVerificationError('');
+                    }}
+                    onError={(reason) => {
+                      setTurnstileToken('');
+                      setVerificationError(reason === 'expired'
+                        ? 'The security check expired. Please verify again.'
+                        : 'The security check could not load. Please retry shortly.');
+                    }}
+                  />
+                ) : (
+                  <p className="text-sm text-gray-400">Security verification is temporarily unavailable.</p>
+                )}
+                {verificationError && <p role="status" className="text-sm text-amber-300">{verificationError}</p>}
+              </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
@@ -261,7 +307,7 @@ const socialLinks = (
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !turnstileSiteKey || !turnstileToken}
                 className="site-button site-button-primary h-12 px-6"
               >
                 {isSubmitting ? 'Sending…' : 'Send Message'}

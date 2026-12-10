@@ -89,7 +89,7 @@ useEffect(() => {
         <MemoizedSkills lightsOn={lightsOn} />
         <MemoizedExperience />
         <MemoizedEducation />
-        <MemoizedContactMe />
+        <MemoizedContactMe lightsOn={lightsOn} />
       </main>
     </div>
   );
