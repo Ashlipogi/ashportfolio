@@ -27,6 +27,17 @@ Secrets are read only by server-side API handlers. Do not prefix them with `VITE
 
 The browser clears and resets the widget after each submission attempt and when a token expires. The API validates each token with Cloudflare Siteverify, checks the hostname and action, and atomically prevents token replay with Upstash. Turnstile tokens are single use and expire after five minutes ([Cloudflare server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)). The daily counter reserves capacity before sending, releases it after definite SMTP rejection, and conservatively holds a slot if SMTP acceptance is ambiguous. It resets at UTC midnight.
 
+### Local Turnstile testing
+
+For local development only, Cloudflare documents the always-pass test pair:
+
+- `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA`
+- `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA`
+
+Set these in `.env.local` and restart `npm run dev`. With the official always-pass test site key, the local app shows a development-only verified indicator and supplies Cloudflare's documented dummy token. This avoids loading the third-party challenge iframe in local testing; the API still calls Cloudflare Siteverify using the test secret. Cloudflare's test Siteverify response uses hostname `example.com` and omits the `action`; the local API accepts only that documented response when both the exact test secret and dummy token are present. The fixed test token is excluded from token-replay storage so repeated local testing works, while form idempotency and the three-per-hour accepted-submission limit still apply. Development Upstash keys use a separate namespace from production. Never put these test credentials in Vercel: the API explicitly rejects Cloudflare testing secrets on Vercel and production runtime environments.
+
+Production continues to require successful Siteverify validation with the exact production hostname and `contact_form` action, plus one-time token replay protection. See [Cloudflare's testing keys and responses](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) for the documented behavior.
+
 ## Gmail App Password setup
 
 1. Sign in to the Google Account that will send the mail and open [Google Account Security](https://myaccount.google.com/security).

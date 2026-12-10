@@ -16,7 +16,8 @@ function clientAddress(req: VercelRequest): string {
 
 function keyFor(req: VercelRequest, namespace: string): string {
   const addressHash = createHash("sha256").update(clientAddress(req)).digest("hex");
-  return `portfolio:${namespace}:${addressHash}`;
+  const environment = process.env.VERCEL_ENV === "production" ? "production" : "development";
+  return `portfolio:${environment}:${namespace}:${addressHash}`;
 }
 
 async function consumeDistributedLimit(key: string, rule: RateLimitRule): Promise<number | null> {

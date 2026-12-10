@@ -15,6 +15,10 @@ const MAX_MEMORY_KEYS = 5_000;
 const memoryTurnstileTokens = new Map<string, number>();
 const memoryDailyCounts = new Map<string, number>();
 
+function storagePrefix(): string {
+  return process.env.VERCEL_ENV === "production" ? "portfolio:production" : "portfolio:development";
+}
+
 export function contactSubmissionKey(submission: {
   name: string;
   email: string;
@@ -22,7 +26,7 @@ export function contactSubmissionKey(submission: {
   message: string;
 }): string {
   const fingerprint = createHash("sha256").update(JSON.stringify(submission)).digest("hex");
-  return `portfolio:contact-delivery:${fingerprint}`;
+  return `${storagePrefix()}:contact-delivery:${fingerprint}`;
 }
 
 async function redisCommand(command: unknown[]): Promise<unknown> {
@@ -71,7 +75,7 @@ export async function claimTurnstileToken(token: string): Promise<boolean> {
 
   const result = await redisCommand([
     "SET",
-    `portfolio:turnstile:${tokenHash}`,
+    `${storagePrefix()}:turnstile:${tokenHash}`,
     "used",
     "EX",
     "300",
@@ -84,7 +88,7 @@ export type DailySubmissionReservation = { key: string };
 
 export async function reserveDailySubmission(limit: number): Promise<DailySubmissionReservation | null> {
   const now = new Date();
-  const dateKey = `portfolio:contact-daily:${now.toISOString().slice(0, 10)}`;
+  const dateKey = `${storagePrefix()}:contact-daily:${now.toISOString().slice(0, 10)}`;
   const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
   const ttlSeconds = Math.max(1, Math.ceil((nextUtcDay - now.getTime()) / 1_000));
 

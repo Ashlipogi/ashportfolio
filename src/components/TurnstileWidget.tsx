@@ -22,6 +22,8 @@ declare global {
 }
 
 export type TurnstileWidgetHandle = { reset: () => void };
+const LOCAL_TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
+const LOCAL_TURNSTILE_TEST_TOKEN = 'XXXX.DUMMY.TOKEN.XXXX';
 type Props = {
   siteKey: string;
   theme: 'light' | 'dark';
@@ -62,18 +64,30 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, Props>(function Turnst
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const isLocalTestWidget = import.meta.env.DEV && siteKey === LOCAL_TURNSTILE_TEST_SITE_KEY;
   const callbacksRef = useRef({ onToken, onError });
   callbacksRef.current = { onToken, onError };
 
   useImperativeHandle(ref, () => ({
     reset: () => {
+      if (isLocalTestWidget) {
+        callbacksRef.current.onToken(LOCAL_TURNSTILE_TEST_TOKEN);
+        return;
+      }
       if (widgetIdRef.current && window.turnstile) window.turnstile.reset(widgetIdRef.current);
     },
-  }), []);
+  }), [isLocalTestWidget]);
 
   useEffect(() => {
     let cancelled = false;
     callbacksRef.current.onToken('');
+    if (isLocalTestWidget) {
+      callbacksRef.current.onToken(LOCAL_TURNSTILE_TEST_TOKEN);
+      return () => {
+        cancelled = true;
+        callbacksRef.current.onToken('');
+      };
+    }
     void loadTurnstile().then(() => {
       if (cancelled || !containerRef.current || !window.turnstile) return;
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
@@ -103,9 +117,18 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, Props>(function Turnst
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey, theme]);
+  }, [siteKey, theme, isLocalTestWidget]);
 
-  return <div ref={containerRef} className="min-h-[65px] w-full overflow-x-auto" aria-label="Security verification" />;
+  return (
+    <div ref={containerRef} className="min-h-[65px] w-full overflow-x-auto" aria-label="Security verification">
+      {isLocalTestWidget && (
+        <div role="status" aria-live="polite" className="flex min-h-[65px] items-center gap-3 rounded border border-green-500/40 bg-green-500/10 px-4 text-sm text-green-300">
+          <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 font-bold text-white">✓</span>
+          <span>Local Turnstile test verification passed.</span>
+        </div>
+      )}
+    </div>
+  );
 });
 
 export default TurnstileWidget;

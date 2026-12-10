@@ -85,13 +85,17 @@ const ContactMe = ({ lightsOn }: { lightsOn: boolean }) => {
       const result: { accepted?: unknown; error?: unknown } = await response.json().catch(() => ({}));
       if (!response.ok || result.accepted !== true) {
         setSubmissionState('error');
-        if (result.error === 'delivery_in_progress') {
+        if (result.error === 'rate_limited' || (response.status === 429 && result.error !== 'daily_limit_reached')) {
+          setSubmissionError('Too many attempts were made recently. Please wait before trying again.');
+        } else if (result.error === 'delivery_in_progress') {
           setSubmissionError('This message is still processing. Wait a moment before trying again.');
         } else if (result.error === 'notification_uncertain') {
           setSubmissionError('I could not confirm whether the message reached my inbox. To avoid duplicate messages, please email me directly instead of resubmitting this form.');
         } else if (result.error === 'acknowledgement_uncertain') {
           setSubmissionError('Your message was accepted for delivery, but I could not confirm the acknowledgment email. Please do not resubmit it.');
-        } else if (result.error === 'verification_failed' || result.error === 'invalid_request') {
+        } else if (result.error === 'invalid_request') {
+          setSubmissionError('Please check that all fields are valid and try again.');
+        } else if (result.error === 'verification_failed') {
           setSubmissionError('The security check expired or could not be verified. Please complete it again and retry.');
           setVerificationError('Please complete the security check again.');
         } else if (result.error === 'verification_unavailable') {

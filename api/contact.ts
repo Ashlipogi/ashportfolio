@@ -12,7 +12,13 @@ import {
   type ContactDeliveryState,
 } from "./_lib/contact-delivery.js";
 import { enforceRateLimit, parseJsonBody, respondMethodNotAllowed } from "./_lib/security.js";
-import { PRODUCTION_HOSTNAME, verifyTurnstileToken } from "./_lib/turnstile.js";
+import {
+  isTurnstileTestSecret,
+  PRODUCTION_HOSTNAME,
+  TURNSTILE_TEST_SECRET,
+  TURNSTILE_TEST_TOKEN,
+  verifyTurnstileToken,
+} from "./_lib/turnstile.js";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,6 +30,12 @@ type ContactSubmission = {
   message: string;
   website: string;
 };
+
+function logDevelopmentRejection(reason: string): void {
+  if (!process.env.VERCEL && process.env.NODE_ENV !== "production") {
+    console.info(`[contact:dev] rejected: ${reason}`);
+  }
+}
 
 function readSubmission(body: Record<string, unknown>): ContactSubmission | null {
   const fields = ["name", "email", "subject", "message", "website"] as const;
@@ -72,32 +84,70 @@ async function moveDeliveryState(
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return respondMethodNotAllowed(res);
-  if (!(await enforceRateLimit(req, res, "contact", { limit: 3, windowSeconds: 3_600 }))) return;
 
   const body = parseJsonBody(req, MAX_BODY_BYTES);
   const submission = body && readSubmission(body);
-  if (!submission) return res.status(400).json({ error: "invalid_request" });
-  if (submission.website) return res.status(400).json({ error: "invalid_request" });
+  if (!submission) {
+    logDevelopmentRejection("invalid_request_body");
+    return res.status(400).json({ error: "invalid_request" });
+  }
+  if (submission.website) {
+    logDevelopmentRejection("honeypot_triggered");
+    return res.status(400).json({ error: "invalid_request" });
+  }
   const turnstileToken = body.turnstileToken;
   if (typeof turnstileToken !== "string" || turnstileToken.length < 1 || turnstileToken.length > 2_048) {
+    logDevelopmentRejection("missing_or_malformed_turnstile_token");
     return res.status(400).json({ error: "verification_failed" });
   }
 
+  if (!(await enforceRateLimit(req, res, "contact-verification", { limit: 20, windowSeconds: 3_600 }))) {
+    logDevelopmentRejection(res.statusCode === 429 ? "verification_attempts_rate_limited" : "rate_limit_store_unavailable");
+    return;
+  }
+
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  if (!turnstileSecret) return res.status(503).json({ error: "verification_unavailable" });
+  if (!turnstileSecret) {
+    logDevelopmentRejection("turnstile_secret_missing");
+    return res.status(503).json({ error: "verification_unavailable" });
+  }
+  const production = process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+  if (production && isTurnstileTestSecret(turnstileSecret)) {
+    console.error("Contact verification is misconfigured: a Turnstile testing key is set in production.");
+    return res.status(503).json({ error: "verification_unavailable" });
+  }
   const allowedHostnames = process.env.VERCEL === "1"
     ? [PRODUCTION_HOSTNAME]
     : [PRODUCTION_HOSTNAME, "localhost", "127.0.0.1", "::1"];
-  const verification = await verifyTurnstileToken(turnstileToken, turnstileSecret, allowedHostnames);
-  if (verification === "unavailable") return res.status(503).json({ error: "verification_unavailable" });
-  if (verification !== "valid") return res.status(400).json({ error: "verification_failed" });
-  try {
-    if (!(await claimTurnstileToken(turnstileToken))) {
-      return res.status(400).json({ error: "verification_failed" });
-    }
-  } catch (error) {
-    console.error("Turnstile replay store unavailable", error instanceof Error ? error.name : "unknown_error");
+  const localTestVerification = !production && turnstileSecret === TURNSTILE_TEST_SECRET && turnstileToken === TURNSTILE_TEST_TOKEN;
+  const verification = await verifyTurnstileToken(
+    turnstileToken,
+    turnstileSecret,
+    allowedHostnames,
+    localTestVerification,
+  );
+  if (verification === "unavailable") {
+    logDevelopmentRejection("cloudflare_siteverify_unavailable");
     return res.status(503).json({ error: "verification_unavailable" });
+  }
+  if (verification !== "valid") {
+    logDevelopmentRejection(`turnstile_${verification}`);
+    return res.status(400).json({ error: "verification_failed" });
+  }
+  if (!localTestVerification) {
+    try {
+      if (!(await claimTurnstileToken(turnstileToken))) {
+        logDevelopmentRejection("turnstile_token_replayed");
+        return res.status(400).json({ error: "verification_failed" });
+      }
+    } catch (error) {
+      console.error("Turnstile replay store unavailable", error instanceof Error ? error.name : "unknown_error");
+      return res.status(503).json({ error: "verification_unavailable" });
+    }
+  }
+  if (!(await enforceRateLimit(req, res, "contact", { limit: 3, windowSeconds: 3_600 }))) {
+    logDevelopmentRejection(res.statusCode === 429 ? "accepted_submissions_rate_limited" : "rate_limit_store_unavailable");
+    return;
   }
 
   const smtpUser = process.env.SMTP_USER?.trim();
