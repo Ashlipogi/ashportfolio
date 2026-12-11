@@ -91,6 +91,10 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
   <img
     src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
     alt="AshDev logo"
+    width="980"
+    height="626"
+    loading="eager"
+    fetchPriority="high"
     className="h-20 w-auto"
   />
 </button>

@@ -1,13 +1,14 @@
-import { memo, useState, useEffect, useRef } from 'react';
+import { lazy, memo, useState, useEffect, useRef } from 'react';
 import AnimatedBackground from '../components/AnimatedBackground';
+import DeferredRegion from '../components/DeferredRegion';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
-import About from '../components/About';
-import Skills from '../components/Skills';
-import WorkExperience from '../components/WorkExperience';
-import SelectedProjects from '../components/SelectedProjects';
-// import Projects from '../components/Projects';
-import ContactMe from '../components/ContactMe';
+
+const About = lazy(() => import('../components/About'));
+const Skills = lazy(() => import('../components/Skills'));
+const WorkExperience = lazy(() => import('../components/WorkExperience'));
+const SelectedProjects = lazy(() => import('../components/SelectedProjects'));
+const ContactMe = lazy(() => import('../components/ContactMe'));
 
 const StaticAnimatedBackground = memo(AnimatedBackground);
 const MemoizedHero = memo(Hero);
@@ -18,6 +19,7 @@ const MemoizedWorkExperience = memo(WorkExperience);
 const MemoizedSelectedProjects = memo(SelectedProjects);
 
 const NAV_SECTION_ACTIVATION_OFFSET = 120;
+const NAV_SECTION_IDS = ['hero', 'about', 'skills', 'experience', 'projects', 'contact'];
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState('hero');
@@ -51,30 +53,33 @@ const Index = () => {
   }, [lightsOverride]);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
-    let animationFrame = 0;
+    const sections = NAV_SECTION_IDS
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section instanceof HTMLElement);
 
-    const updateActiveSection = () => {
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        let nextSection = sections[0];
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= NAV_SECTION_ACTIVATION_OFFSET) nextSection = section;
-        }
-        if (nextSection && activeSectionRef.current !== nextSection.id) {
-          activeSectionRef.current = nextSection.id;
-          setActiveSection(nextSection.id);
-        }
-      });
-    };
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries.filter((entry) => entry.isIntersecting);
+      if (visibleSections.length === 0) return;
 
-    updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    };
+      const nextSection = visibleSections.reduce((closest, entry) =>
+        Math.abs(entry.boundingClientRect.top - NAV_SECTION_ACTIVATION_OFFSET) <
+        Math.abs(closest.boundingClientRect.top - NAV_SECTION_ACTIVATION_OFFSET)
+          ? entry
+          : closest,
+      );
+      const nextId = (nextSection.target as HTMLElement).id;
+
+      if (activeSectionRef.current !== nextId) {
+        activeSectionRef.current = nextId;
+        setActiveSection(nextId);
+      }
+    }, {
+      rootMargin: `-${NAV_SECTION_ACTIVATION_OFFSET}px 0px -70% 0px`,
+      threshold: 0,
+    });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -94,15 +99,25 @@ const Index = () => {
       />
       <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
         <MemoizedHero lightsOn={lightsOn} />
-        <MemoizedAbout />
-        <MemoizedSkills lightsOn={lightsOn} />
+        <DeferredRegion id="about" minHeight="100vh">
+          <MemoizedAbout />
+        </DeferredRegion>
+        <DeferredRegion id="skills" minHeight="44rem">
+          <MemoizedSkills lightsOn={lightsOn} />
+        </DeferredRegion>
         <section id="experience" className="scroll-mt-24">
-          <MemoizedWorkExperience />
+          <DeferredRegion minHeight="52rem">
+            <MemoizedWorkExperience />
+          </DeferredRegion>
         </section>
         <section id="projects" className="scroll-mt-24">
-          <MemoizedSelectedProjects />
+          <DeferredRegion minHeight="72rem">
+            <MemoizedSelectedProjects />
+          </DeferredRegion>
         </section>
-        <MemoizedContactMe lightsOn={lightsOn} />
+        <DeferredRegion id="contact" minHeight="100vh">
+          <MemoizedContactMe lightsOn={lightsOn} />
+        </DeferredRegion>
       </main>
     </div>
   );

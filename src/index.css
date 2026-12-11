@@ -364,6 +364,14 @@ img {
   color: #0f172a;
 }
 
+body {
+  background-color: #000;
+}
+
+body:has(.light-theme) {
+  background-color: #f8fafc;
+}
+
 .light-theme .text-white {
   color: #0f172a;
 }

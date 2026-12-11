@@ -189,7 +189,6 @@ const socialLinks = (
 
   return (
  <section
-      id="contact" 
       ref={contactRef}
       className={`content-section scroll-mt-24 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'

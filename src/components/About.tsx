@@ -34,15 +34,15 @@ const About = () => {
   }, []);
 
   const stackImages = [
-    { id: 1, img: "/imgs/stack/1.webp" },
-    { id: 2, img: "/imgs/stack/2.webp" },
-    { id: 3, img: "/imgs/stack/3.webp" },
-    { id: 4, img: "/imgs/stack/4.webp" },
-    { id: 5, img: "/imgs/stack/5.webp" },
-    { id: 6, img: "/imgs/stack/6.webp" },
-    { id: 7, img: "/imgs/stack/7.webp" },
-    { id: 8, img: "/imgs/stack/8.webp" },
-    { id: 9, img: "/imgs/stack/9.webp" }
+    { id: 1, img: "/imgs/stack/1.webp", width: 480, height: 640 },
+    { id: 2, img: "/imgs/stack/2.webp", width: 760, height: 570 },
+    { id: 3, img: "/imgs/stack/3.webp", width: 480, height: 640 },
+    { id: 4, img: "/imgs/stack/4.webp", width: 480, height: 640 },
+    { id: 5, img: "/imgs/stack/5.webp", width: 427, height: 640 },
+    { id: 6, img: "/imgs/stack/6.webp", width: 760, height: 570 },
+    { id: 7, img: "/imgs/stack/7.webp", width: 760, height: 570 },
+    { id: 8, img: "/imgs/stack/8.webp", width: 760, height: 362 },
+    { id: 9, img: "/imgs/stack/9.webp", width: 760, height: 570 }
     
   ];
 
@@ -54,6 +54,8 @@ const About = () => {
       type: 'Web Development Certification',
       icon: BookOpen,
       image: '/imgs/cert/HTML Essential Cert.webp',
+      imageWidth: 900,
+      imageHeight: 610,
       link: 'https://www.credly.com/badges/69f8b5cb-05a2-42df-964b-90ea81e51e05',
     },
     {
@@ -63,6 +65,8 @@ const About = () => {
       type: 'Web Development Certification',
       icon: BookOpen,
       image: '/imgs/cert/CSS Essentials.webp',
+      imageWidth: 900,
+      imageHeight: 610,
       link: 'https://www.credly.com/badges/79672d10-24af-4588-a0a9-e533095071d1',
     },
     {
@@ -72,6 +76,8 @@ const About = () => {
       type: 'Programming Certification',
       icon: Award,
       image: '/imgs/cert/JavaScript Essential 1 Cert.webp',
+      imageWidth: 900,
+      imageHeight: 610,
       link: 'https://www.credly.com/badges/aa1dfaea-5b2f-4f19-803a-d3369bbe5660',
     },
     {
@@ -81,6 +87,8 @@ const About = () => {
       type: 'Programming Certification',
       icon: Award,
       image: '/imgs/cert/JavaScript Essential 2 Cert.webp',
+      imageWidth: 900,
+      imageHeight: 610,
       link: 'https://www.credly.com/badges/c6689405-2f10-4bb3-aeed-1a2cbf016d66',
     },
     {
@@ -91,12 +99,13 @@ const About = () => {
       type: 'On-the-Job Training',
       icon: BookOpen,
       image: '/imgs/cert/AIA Cert.webp',
+      imageWidth: 900,
+      imageHeight: 636,
     },
   ];
 
   return (
     <section 
-      id="about" 
       ref={aboutRef}
       className={`content-section min-h-screen scroll-mt-24 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
@@ -179,6 +188,8 @@ const About = () => {
             <img
               src={cert.image}
               alt={cert.title}
+              width={cert.imageWidth}
+              height={cert.imageHeight}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"

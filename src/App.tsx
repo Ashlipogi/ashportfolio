@@ -1,11 +1,31 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ChatBotLoader from "./components/ChatBotLoader";
-import SpotifyWidget from "./components/SpotifyWidget";
 import Index from "./pages/Index";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
+const SpotifyWidget = lazy(() => import("./components/SpotifyWidget"));
+
+function DeferredSpotifyWidget() {
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const idleCallback = window.requestIdleCallback(() => setShouldLoad(true), { timeout: 1_500 });
+      return () => window.cancelIdleCallback(idleCallback);
+    }
+
+    const timer = window.setTimeout(() => setShouldLoad(true), 500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return shouldLoad ? (
+    <Suspense fallback={null}>
+      <SpotifyWidget />
+    </Suspense>
+  ) : null;
+}
 
 const App = () => (
   <>
@@ -22,7 +42,7 @@ const App = () => (
       </Routes>
     </BrowserRouter>
     <ChatBotLoader />
-    <SpotifyWidget />
+    <DeferredSpotifyWidget />
     <Analytics />
   </>
 );

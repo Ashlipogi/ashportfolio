@@ -41,12 +41,12 @@ const SelectedProjects = () => {
           category: 'Authentication & Homepage',
           images: [
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142054.webp',
+              src: '/imgs/aia/Screenshot 2025-06-26 142054.optimized.webp',
               title: 'Login Portal', 
               description: 'Secure authentication system with SDA branding and user credentials' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 142005.webp',
+              src: '/imgs/aia/Screenshot 2025-06-26 142005.optimized.webp',
               title: 'Homepage Welcome', 
               description: 'Main landing page showcasing the online community and agency performance' 
             }
@@ -61,7 +61,7 @@ const SelectedProjects = () => {
               description: 'Content management for news, events, and triumphs with filtering options' 
             },
             { 
-              src: '/imgs/aia/Screenshot 2025-06-26 143239.webp',
+              src: '/imgs/aia/Screenshot 2025-06-26 143239.optimized.webp',
               title: 'Timeline View', 
               description: 'Historical timeline showing company milestones and achievements from 2005-2018' 
             },

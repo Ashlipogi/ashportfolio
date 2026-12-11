@@ -112,6 +112,7 @@ export function useSpotify(isPanelOpen: boolean) {
   const [hasError, setHasError] = useState(false);
   const availabilityRef = useRef(false);
   const activityInFlightRef = useRef(false);
+  const activityRequestIdRef = useRef(0);
   const activityRetryAtRef = useRef(0);
 
   useEffect(() => {
@@ -120,6 +121,7 @@ export function useSpotify(isPanelOpen: boolean) {
     let retryAttempt = 0;
     let nextDelay = ACTIVE_CHECK_INTERVAL_MS;
     let terminal = false;
+    let availabilityRequest: AbortController | null = null;
 
     const schedule = (delay: number) => {
       nextDelay = delay;
@@ -130,18 +132,23 @@ export function useSpotify(isPanelOpen: boolean) {
     };
 
     const checkAvailability = async () => {
-      if (cancelled || document.visibilityState === "hidden" || terminal) return;
+      if (cancelled || document.visibilityState === "hidden" || terminal || availabilityRequest) return;
       if (Date.now() < activityRetryAtRef.current) {
         schedule(activityRetryAtRef.current - Date.now());
         return;
       }
+
+      const controller = new AbortController();
+      availabilityRequest = controller;
 
       try {
         const response = await fetch("/api/spotify?mode=availability", {
           method: "GET",
           headers: { Accept: "application/json" },
           cache: "no-store",
+          signal: controller.signal,
         });
+        if (cancelled || controller.signal.aborted) return;
 
         if (response.status === 429) {
           const retryAfterHeader = Number(response.headers.get("Retry-After"));
@@ -163,6 +170,7 @@ export function useSpotify(isPanelOpen: boolean) {
         if (!response.ok) throw new Error("availability_check_failed");
         const result: unknown = await response.json();
         if (!isAvailabilityResponse(result)) throw new Error("invalid_availability_response");
+        if (cancelled || controller.signal.aborted) return;
 
         const { availability } = result;
         if (cancelled) return;
@@ -202,34 +210,46 @@ export function useSpotify(isPanelOpen: boolean) {
 
         schedule(nextBackoff(++retryAttempt));
       } catch {
-        if (cancelled) return;
+        if (cancelled || controller.signal.aborted) return;
         setIsVerifying(false);
         setAvailabilityReason("temporary_failure");
         setData(null);
         if (availabilityRef.current) setHasError(true);
         else setIsAvailable(false);
         schedule(nextBackoff(++retryAttempt));
+      } finally {
+        if (availabilityRequest === controller) availabilityRequest = null;
       }
     };
 
-    const resumeChecks = () => {
-      if (document.visibilityState !== "visible" || terminal) return;
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        window.clearTimeout(timer);
+        availabilityRequest?.abort();
+        availabilityRequest = null;
+        return;
+      }
+
+      if (terminal) return;
       window.clearTimeout(timer);
       void checkAvailability();
     };
 
     void checkAvailability();
-    document.addEventListener("visibilitychange", resumeChecks);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", resumeChecks);
+      availabilityRequest?.abort();
+      availabilityRequest = null;
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
-  const fetchActivity = useCallback(async () => {
+  const fetchActivity = useCallback(async (signal: AbortSignal) => {
     if (activityInFlightRef.current || Date.now() < activityRetryAtRef.current) return;
     activityInFlightRef.current = true;
+    const requestId = (activityRequestIdRef.current += 1);
     setIsLoading(true);
 
     try {
@@ -237,7 +257,9 @@ export function useSpotify(isPanelOpen: boolean) {
         method: "GET",
         headers: { Accept: "application/json" },
         cache: "no-store",
+        signal,
       });
+      if (signal.aborted) return;
 
       if (response.status === 429) {
         const retryAfterHeader = Number(response.headers.get("Retry-After"));
@@ -253,6 +275,7 @@ export function useSpotify(isPanelOpen: boolean) {
       if (!response.ok) throw new Error("listening_status_unavailable");
       const result: unknown = await response.json();
       if (!isWidgetData(result)) throw new Error("invalid_listening_status");
+      if (signal.aborted) return;
 
       if (!result.availability.available) {
         setData(null);
@@ -272,19 +295,25 @@ export function useSpotify(isPanelOpen: boolean) {
       setData(result);
       setHasError(false);
     } catch {
+      if (signal.aborted) return;
       setData(null);
       setHasError(true);
     } finally {
-      activityInFlightRef.current = false;
-      setIsLoading(false);
+      if (activityRequestIdRef.current === requestId) {
+        activityInFlightRef.current = false;
+        setIsLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     if (!isPanelOpen || !isAvailable) return;
 
+    const controller = new AbortController();
     const loadWhenVisible = () => {
-      if (document.visibilityState === "visible") void fetchActivity();
+      if (!controller.signal.aborted && document.visibilityState === "visible") {
+        void fetchActivity(controller.signal);
+      }
     };
     setData(null);
     setHasError(false);
@@ -294,6 +323,10 @@ export function useSpotify(isPanelOpen: boolean) {
     return () => {
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", loadWhenVisible);
+      controller.abort();
+      activityRequestIdRef.current += 1;
+      activityInFlightRef.current = false;
+      setIsLoading(false);
     };
   }, [fetchActivity, isAvailable, isPanelOpen]);
 

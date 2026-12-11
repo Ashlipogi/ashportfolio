@@ -165,7 +165,13 @@ const WorkExperience = () => {
                       />
                       <span aria-hidden="true" className={`employment-company-initials flex h-11 w-24 shrink-0 items-center justify-center overflow-hidden border transition-colors ${companyLogoClasses}`}>
                         {entry.logo ? (
-                          <img src={entry.logo} alt="" className="max-h-full max-w-full object-contain" />
+                          <img
+                            src={entry.logo}
+                            alt=""
+                            width={entry.logoWidth}
+                            height={entry.logoHeight}
+                            className="max-h-full max-w-full object-contain"
+                          />
                         ) : (
                           entry.initials
                         )}

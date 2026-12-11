@@ -141,6 +141,9 @@ function Aurora(props: {
     if (!ctn) return;
 
     const renderer = new Renderer({
+      dpr: window.matchMedia("(max-width: 959px)").matches
+        ? 1
+        : Math.min(window.devicePixelRatio || 1, 1.5),
       alpha: true,
       premultipliedAlpha: true,
       antialias: true
@@ -185,6 +188,8 @@ function Aurora(props: {
     let animateId: number | null = null;
     let isIntersecting = false;
     let lastFrameTime = 0;
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = reducedMotionQuery.matches;
 
     const update = (t) => {
       animateId = null;
@@ -206,7 +211,7 @@ function Aurora(props: {
         renderer.render({ scene: mesh });
       }
 
-      animateId = requestAnimationFrame(update);
+      if (!prefersReducedMotion) animateId = requestAnimationFrame(update);
     };
 
     const startAnimation = () => {
@@ -220,6 +225,12 @@ function Aurora(props: {
         cancelAnimationFrame(animateId);
         animateId = null;
       }
+    };
+
+    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      if (prefersReducedMotion) stopAnimation();
+      else startAnimation();
     };
 
     const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -239,6 +250,7 @@ function Aurora(props: {
     };
     visibilityObserver.observe(ctn);
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
 
     resize();
 
@@ -246,6 +258,7 @@ function Aurora(props: {
       stopAnimation();
       visibilityObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
       window.removeEventListener("resize", resize);
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);

@@ -7,6 +7,13 @@ interface CardRotateProps {
   sensitivity: number;
 }
 
+interface StackCard {
+  id: number;
+  img: string;
+  width?: number;
+  height?: number;
+}
+
 function CardRotate({ children, onSendToBack, sensitivity }: CardRotateProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -45,7 +52,7 @@ interface StackProps {
   sensitivity?: number;
   cardDimensions?: { width: number; height: number };
   sendToBackOnClick?: boolean;
-  cardsData?: { id: number; img: string }[];
+  cardsData?: StackCard[];
   animationConfig?: { stiffness: number; damping: number };
 }
 
@@ -57,7 +64,7 @@ export default function Stack({
   animationConfig = { stiffness: 260, damping: 20 },
   sendToBackOnClick = false,
 }: StackProps) {
-  const [cards, setCards] = useState(
+  const [cards, setCards] = useState<StackCard[]>(
     cardsData.length
       ? cardsData
       : [
@@ -131,6 +138,8 @@ export default function Stack({
               <img
                 src={card.img}
                 alt={`card-${card.id}`}
+                width={card.width}
+                height={card.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover pointer-events-none"

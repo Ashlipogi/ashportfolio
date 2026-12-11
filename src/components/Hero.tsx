@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useEffect, useRef } from 'react';
-import { Code, Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 
 const Aurora = lazy(() => import('./Aura'));
 
@@ -10,15 +10,23 @@ interface HeroProps {
 }
 
 const Hero = ({ lightsOn }: HeroProps) => {
-  const [nameText, setNameText] = useState('');
-  const [text, setText] = useState('');
-    const heroRef = useRef(null);
+  const [nameText, setNameText] = useState('John Ashley\nVillanueva');
+  const [text, setText] = useState('Web Developer');
+  const heroRef = useRef<HTMLElement>(null);
   const heroInViewRef = useRef(false);
-   const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [auroraReady, setAuroraReady] = useState(false);
+
+  useEffect(() => {
+    if (!visible || auroraReady) return;
+    const timer = window.setTimeout(() => setAuroraReady(true), 4_000);
+    return () => window.clearTimeout(timer);
+  }, [auroraReady, visible]);
+
 useEffect(() => {
   const names = ["John Ashley\nVillanueva"];
   let nameIndex = 0;
-  let charIndex = 0;
+  let charIndex = names[0].length;
   let isDeleting = false;
   let timer: ReturnType<typeof setTimeout>;
 
@@ -55,7 +63,7 @@ useEffect(() => {
     timer = setTimeout(typeName, isDeleting ? 50 : 100);
   };
 
-  typeName();
+  timer = setTimeout(typeName, 6_000);
 
   return () => clearTimeout(timer);
 }, []);
@@ -69,7 +77,7 @@ const titles = [
 ];
 
   let titleIndex = 0;
-  let charIndex = 0;
+  let charIndex = titles[0].length;
   let isDeleting = false;
   let timer: ReturnType<typeof setTimeout>;
 
@@ -106,7 +114,7 @@ const titles = [
     timer = setTimeout(type, isDeleting ? 50 : 100);
   };
 
-  type();
+  timer = setTimeout(type, 6_000);
 
   return () => clearTimeout(timer);
 }, []);
@@ -140,16 +148,10 @@ const scrollToSection = (sectionId: string) => {
 
   id="hero"
   ref={heroRef}
-  className={`hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
-    visible ? 'opacity-100' : 'opacity-0'
-  }`}
-  style={{
-    transform: 'translate3d(0,0,0)', // Force hardware acceleration
-    backfaceVisibility: 'hidden' // Another performance optimization
-  }}
+  className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden"
 >
 <div className="absolute inset-0 w-full h-full z-0">
-  {visible && (
+  {auroraReady && (
     <Suspense fallback={null}>
       <Aurora
         colorStops={HERO_AURORA_COLOR_STOPS}
@@ -162,12 +164,13 @@ const scrollToSection = (sectionId: string) => {
 </div>
 <div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[500px]:w-[min(200vw,800px)] max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
   <img
-    src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
+    src={lightsOn ? "/imgs/Ashley-White-Color.optimized.webp" : "/imgs/Ashley-Black-Color.optimized.webp"}
     alt=""
     aria-hidden="true"
-    width="660"
-    height="870"
-    ref={image => image?.setAttribute('fetchpriority', 'high')}
+    width="1122"
+    height="1402"
+    loading="eager"
+    fetchPriority="high"
     className="block h-auto w-full"
   />
 </div>
@@ -179,7 +182,7 @@ const scrollToSection = (sectionId: string) => {
         <div className="hidden min-[960px]:block">
           {/* Left Side Content */}
   <div className="absolute left-[var(--site-gutter)] bottom-28 z-20 max-w-md">
-            <div className={`text-left space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
+            <div className={`text-left space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : '-translate-x-4'}`}>
 
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
                 {/* CHANGED: blue dot + new badge text */}
@@ -215,11 +218,12 @@ const scrollToSection = (sectionId: string) => {
   <div className="relative z-10">
     <div className="relative overflow-hidden rounded-b-full mb-[100px]">
       <img 
-        src={lightsOn ? "/imgs/Ashley-White-Color.webp" : "/imgs/Ashley-Black-Color.webp"}
+        src={lightsOn ? "/imgs/Ashley-White-Color.optimized.webp" : "/imgs/Ashley-Black-Color.optimized.webp"}
         alt="John Ashley Villanueva - Software Engineer"
-        width="425"
-        height="560"
-        ref={image => image?.setAttribute('fetchpriority', 'high')}
+        width="1122"
+        height="1402"
+        loading="eager"
+        fetchPriority="high"
         className="w-[425px] h-[560px] object-cover object-[center_top] ml-2" 
 
       />
@@ -239,7 +243,7 @@ const scrollToSection = (sectionId: string) => {
 </div>
           {/* Right Side Content */}
           <div className="absolute right-[var(--site-gutter)] bottom-28 z-20 w-full max-w-sm">
-            <div className={`text-right space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-right' : 'animate-fade-out-right'}`}>
+            <div className={`text-right space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : 'translate-x-4'}`}>
 
               <div className="space-y-1">
                 <div className="text-2xl md:text-4xl text-white font-bold min-h-[3.5rem] leading-tight whitespace-pre-line">
@@ -296,7 +300,7 @@ const scrollToSection = (sectionId: string) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="relative isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28 animate-fade-in">
+        <div className="relative isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
           {/* Status Badge */}
           <div className="relative z-10 inline-flex mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
             {/* CHANGED: blue dot + new badge text */}
