@@ -85,7 +85,7 @@ const Skills = ({ lightsOn }: SkillsProps) => {
     <section 
       id="skills" 
       ref={skillsRef}
-      className={`py-20 px-4 transition-opacity duration-700 ${
+      className={`scroll-mt-24 py-20 px-4 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >

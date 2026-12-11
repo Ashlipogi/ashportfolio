@@ -140,7 +140,7 @@ const scrollToSection = (sectionId: string) => {
 
   id="hero"
   ref={heroRef}
-  className={`hero-section min-h-screen flex items-center justify-center relative px-4 max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
+  className={`hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative px-4 max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
     visible ? 'opacity-100' : 'opacity-0'
   }`}
   style={{
@@ -255,7 +255,7 @@ const scrollToSection = (sectionId: string) => {
               
               <div className="flex justify-end gap-3">
                 <button 
-                  onClick={() => scrollToSection('experience')}
+                  onClick={() => scrollToSection('projects')}
                   className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20"
                 >
                   View My Work
@@ -331,7 +331,7 @@ const scrollToSection = (sectionId: string) => {
           {/* Action Buttons */}
           <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full max-[640px]:flex-col">
             <button 
-              onClick={() => scrollToSection('experience')}
+              onClick={() => scrollToSection('projects')}
               className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20 max-[640px]:w-full"
             >
               View My Work

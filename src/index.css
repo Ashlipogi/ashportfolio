@@ -295,11 +295,14 @@ All colors MUST be HSL.
   }
 }
 html {
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
 }
 
 body {
   overflow-x: hidden;
+  overflow-x: clip;
   position: relative; /* Helps with fixed/absolute positioning */
 }
 
@@ -410,6 +413,15 @@ img {
   background-color: #0f172a;
 }
 
+nav .nav-contact-active {
+  outline: 2px solid rgb(255 255 255 / 55%);
+  outline-offset: 2px;
+}
+
+.light-theme nav .nav-contact-active {
+  outline-color: #0f172a;
+}
+
 .light-theme .site-card {
   border-color: #cbd5e1;
   background-color: rgb(255 255 255 / 90%);
@@ -425,6 +437,216 @@ img {
   border-color: #0f172a;
   background-color: #0f172a;
   color: #fff;
+}
+
+.academic-timeline-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 450ms ease-out, transform 450ms ease-out;
+}
+
+.academic-timeline-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.academic-journey-column {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 350ms ease-out, transform 350ms ease-out;
+}
+
+.academic-journey-column.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.academic-journey-timeline-column {
+  transition-delay: 80ms;
+}
+
+.academic-journey-details-column {
+  transition-delay: 140ms;
+}
+
+.academic-timeline-track {
+  --academic-timeline-gap: 0.75rem;
+  isolation: isolate;
+  gap: var(--academic-timeline-gap);
+}
+
+@media (min-width: 960px) {
+  .academic-timeline-track {
+    --academic-timeline-gap: 2rem;
+  }
+}
+
+.academic-timeline-connector {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  height: calc(100% + var(--academic-timeline-gap));
+  width: 1px;
+  background-color: rgb(255 255 255 / 24%);
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  transition: transform 700ms ease-out;
+}
+
+.academic-timeline-connector.is-revealed {
+  transform: translateX(-50%) scaleY(1);
+}
+
+.light-theme .academic-timeline-connector {
+  background-color: #cbd5e1;
+}
+
+.academic-timeline-indicator {
+  background-color: #080808;
+  border-color: currentColor;
+}
+
+.academic-timeline-indicator[data-active="true"] {
+  background-color: currentColor;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 14%);
+}
+
+.academic-timeline-tab:hover .academic-timeline-indicator[data-active="false"] {
+  background-color: #171717;
+}
+
+.academic-timeline-tab:focus-visible,
+.academic-timeline-panel:focus-visible,
+.academic-timeline-controls .site-icon-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.light-theme .academic-timeline-indicator[data-active="true"] {
+  color: #0f172a;
+  background-color: #0f172a;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 4px rgb(15 23 42 / 12%);
+}
+
+.light-theme .academic-timeline-indicator[data-active="false"] {
+  background-color: #f8fafc;
+}
+
+.light-theme .academic-timeline-tab:hover .academic-timeline-indicator[data-active="false"] {
+  background-color: #cbd5e1;
+}
+
+.light-theme .academic-timeline-tab[aria-selected="false"]:hover {
+  color: #0f172a;
+}
+
+.light-theme .academic-timeline-tab[aria-selected="false"]:hover > span:last-child > span {
+  color: #334155;
+}
+
+.light-theme .academic-timeline-tab[aria-selected="false"]:hover .academic-timeline-indicator[data-active="false"] {
+  border-color: #334155;
+  background-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgb(15 23 42 / 12%);
+}
+
+.academic-timeline-controls {
+  justify-content: space-between;
+}
+
+.academic-timeline-counter {
+  order: 1;
+}
+
+.academic-timeline-control-arrows {
+  order: 2;
+}
+
+@media (max-width: 959px) {
+  .academic-timeline-controls {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .academic-timeline-control-arrows {
+    display: contents;
+  }
+
+  .academic-timeline-previous {
+    order: 1;
+  }
+
+  .academic-timeline-counter {
+    order: 2;
+  }
+
+  .academic-timeline-next {
+    order: 3;
+  }
+}
+
+.light-theme .academic-timeline-tab:focus-visible,
+.light-theme .academic-timeline-panel:focus-visible,
+.light-theme .academic-timeline-controls .site-icon-button:focus-visible {
+  outline-color: #0f172a;
+}
+
+.academic-details-enter {
+  animation: academic-details-enter 300ms ease-out both;
+}
+
+.work-experience-section {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.work-experience-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work-experience-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.light-theme .work-experience-tab:focus-visible {
+  outline-color: #0f172a;
+}
+
+.light-theme .work-experience-tab:hover .employment-company-initials {
+  border-color: #64748b;
+}
+
+.light-theme .work-experience-tab[aria-selected="false"]:hover .employment-company-initials {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.light-theme .work-experience-tab[aria-selected="true"] > span:first-child {
+  background-color: #0f172a;
+}
+
+.light-theme .selected-projects-tabs [role="tab"][data-state="active"] {
+  background-color: #0f172a;
+  color: #fff;
+}
+
+.employment-details-enter {
+  animation: academic-details-enter 300ms ease-out both;
+}
+
+@keyframes academic-details-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .light-theme .site-button-secondary,

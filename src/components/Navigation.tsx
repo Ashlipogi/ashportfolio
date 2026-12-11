@@ -17,14 +17,15 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
-    { id: 'education', label: 'Education' },
+    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact Me' },
   ];
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      element.scrollIntoView({ behavior, block: 'start' });
     }
     setIsOpen(false);
   };
@@ -107,9 +108,11 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
     <button
       key={item.id}
       onClick={() => scrollToSection(item.id)}
+      aria-current={isActive ? 'location' : undefined}
+      data-active={isActive}
       className={`relative text-sm font-medium transition-colors duration-200 ${
         isContact
-          ? 'site-button site-button-primary h-10 px-4'
+          ? `site-button site-button-primary h-10 px-4 ${isActive ? 'nav-contact-active' : ''}`
           : `px-3 py-2 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'}`
       }`}
     >
@@ -149,6 +152,8 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                data-active={activeSection === item.id}
                 className={`block w-full text-left px-3 py-2 text-sm font-medium transition-colors duration-300 ${
                   activeSection === item.id
                     ? 'text-white bg-white/10'

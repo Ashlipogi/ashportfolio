@@ -4,6 +4,7 @@ import CertificationCard from './CertificationCard';
 import { useIsMobile } from '../hooks/use-mobile';
 import SpotlightCard from './SpotlightCard';
 import { lazy, Suspense } from 'react';
+import Education from './Education';
 
 const Stack = lazy(() => import('./Stack'));
 
@@ -97,7 +98,7 @@ const About = () => {
     <section 
       id="about" 
       ref={aboutRef}
-      className={`min-h-screen pt-32 pb-20 px-4 transition-opacity duration-700 ${
+      className={`min-h-screen scroll-mt-24 pt-32 pb-20 px-4 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >
@@ -147,6 +148,8 @@ const About = () => {
             )}
           </div>
         </div>
+
+        <Education />
 
         {/* Certifications Section */}
 {/* Certifications Section */}

@@ -1,0 +1,120 @@
+export type ProjectCategory = 'Client Project' | 'Academic Project' | 'Self Learning';
+export type ClientProjectGalleryKey = 'aia' | 'tmobelli';
+
+export interface ProjectRecord {
+  projectId: number;
+  title: string;
+  subtitle?: string;
+  company?: string;
+  category: ProjectCategory;
+  description: string;
+  achievements: string[];
+  technologies: string[];
+  galleryKey?: ClientProjectGalleryKey;
+  period?: string;
+}
+
+export interface SelfLearningWebsite {
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  image: string;
+  url: string;
+  technologies: string[];
+}
+
+export const projectRecords: ProjectRecord[] = [
+  {
+    projectId: 3,
+    title: 'SDA Management System',
+    company: 'AIA Philippines',
+    category: 'Client Project',
+    description: 'Assisted in developing and maintaining the company website, improving user experience and functionality.',
+    achievements: [
+      'Worked with HTML, CSS, JavaScript, and PHP to build dynamic web pages',
+      'Contributed to backend development using Laravel and managed databases',
+      'Tested and debugged applications to ensure optimal performance',
+    ],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'],
+    galleryKey: 'aia',
+  },
+  {
+    projectId: 4,
+    title: 'Purchase Order Management System (POMS)',
+    company: 'T-Mobelli Kitchens & Closets Inc.',
+    category: 'Client Project',
+    description: 'Developed an automated system to streamline product management, including inventory, costing, and purchase order systems.',
+    achievements: [
+      'Implemented the system using native PHP and SQL, with XAMPP for local development',
+      'Created user-friendly interfaces to simplify data entry and improve efficiency for employees',
+      'Collaborated with the team to ensure smooth implementation and functionality',
+    ],
+    technologies: ['Native PHP', 'SQL', 'XAMPP'],
+    galleryKey: 'tmobelli',
+  },
+  {
+    projectId: 0,
+    title: 'Capstone Project - Integrated Management System',
+    subtitle: 'Item Inventory, Transfer & Returns Management',
+    category: 'Academic Project',
+    period: '2024 - 2025',
+    description: 'A comprehensive management system that integrates three core modules: Item Inventory Management, Item Transfer System, and Returned Items Management. This project demonstrates full-stack development capabilities using React, Inertia.js, and modern web technologies.',
+    achievements: [
+      'Developed integrated dashboard with real-time statistics and analytics',
+      'Implemented comprehensive user authentication and role-based access control',
+      'Created robust inventory tracking with category management and supplier integration',
+      'Built item transfer system with approval workflows and tracking',
+      'Designed returned items management with condition tracking and reporting',
+      'Integrated print functionality for reports and transfer documents',
+      'Implemented advanced search, filtering, and pagination features',
+    ],
+    technologies: ['React.js', 'Inertia.js', 'Laravel Framework', 'MySQL Database', 'Tailwind CSS', 'PHP'],
+  },
+  {
+    projectId: 2,
+    title: 'Inventory Management System',
+    subtitle: 'Inventory, Sales & Stock Control Platform',
+    category: 'Self Learning',
+    period: '2024 - 2025',
+    description: 'An inventory and sales platform for managing item costs, selling prices, stock levels, and day-to-day transactions. Its dashboard highlights inventory value, profit, low-stock items, sales, and pull-in/pull-out activity, with dedicated workflows for each operation.',
+    achievements: [
+      'Built a dashboard for inventory value, selling value, profit, low-stock alerts, and recent activity',
+      'Created item management with categories, flexible units, cost and selling prices, and stock totals',
+      'Added sales workflows with quantity, price, revenue, and profit summaries',
+      'Implemented pull-in and pull-out workflows with stock validation and transaction history',
+      'Added search, pagination, monthly trends, and top-item analytics',
+      'Included profile management and system branding settings',
+    ],
+    technologies: ['React.js', 'TypeScript', 'Laravel Framework', 'MySQL Database', 'Tailwind CSS', 'PHP', 'JavaScript'],
+  },
+];
+
+export const selfLearningWebsites: SelfLearningWebsite[] = [
+  {
+    title: 'Maryland Tavern Website',
+    subtitle: 'Figma-to-Code • Responsive Astro Site',
+    description: 'Translated a Figma design into a responsive, multi-page Astro website for Maryland Tavern, carrying the visual layouts into reusable site components.',
+    highlights: [
+      'Built pages for Home, Menu, What’s On, Kids Corner, and Contact',
+      'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
+      'Structured the site with reusable Astro layouts and page components',
+    ],
+    image: '/imgs/Maryland Thumbnail.webp',
+    url: 'https://maryland-astro-practice-build.vercel.app/',
+    technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
+  },
+  {
+    title: 'Reusable Astro Portfolio',
+    subtitle: 'Astro Portfolio Template • Responsive Design',
+    description: 'Explored a reusable Astro portfolio layout with sections for a profile, experience, projects, certificates, and contact information. The live demo uses placeholder profile content.',
+    highlights: [
+      'Organized content into reusable portfolio sections',
+      'Included responsive navigation and project showcases',
+      'Built with Astro and a clean, editorial visual style',
+    ],
+    image: '/imgs/reusable-astro-portfolio.png',
+    url: 'https://reusable-astro-portfolio.vercel.app/',
+    technologies: ['Astro', 'Portfolio Design', 'Responsive Design'],
+  },
+];

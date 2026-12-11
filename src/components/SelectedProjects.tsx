@@ -1,16 +1,16 @@
-import { useState,useRef,useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowLeft, ArrowRight } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-const Experience = () => {
+import { projectRecords, selfLearningWebsites } from '../data/projects';
+const SelectedProjects = () => {
   const [showProjectModal, setShowProjectModal] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [modalType, setModalType] = useState<'work' | 'major' | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const modalOpenerRef = useRef<HTMLElement | null>(null);
-  const experienceRef = useRef(null);
+  const projectsRef = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const Experience = () => {
       { threshold: 0.1, rootMargin: '50px 0px -50px 0px' }
     );
 
-    const element = experienceRef.current;
+    const element = projectsRef.current;
     if (!element) return;
     observer.observe(element);
 
@@ -33,112 +33,9 @@ const Experience = () => {
     };
   }, []);
 
-  // --- Work Experience Data ---
-  // ... keep existing code (experiences array, majorProjects array, projects object, allMajorProjectImages array)
-  const experiences = [
-
-    {
-      title: 'Web Developer',
-      company: 'AIA Philippines',
-      period: 'August 2024 - November 2024',
-      description: 'Assisted in developing and maintaining the company website, improving user experience and functionality.',
-      highlights: [
-        'Website development',
-        'HTML, CSS & JavaScript',
-        'Laravel backend',
-        'Database management'
-      ],
-      achievements: [
-        'Worked with HTML, CSS, JavaScript, and PHP to build dynamic web pages',
-        'Contributed to backend development using Laravel and managed databases',
-        'Tested and debugged applications to ensure optimal performance'
-      ],
-      hasProject: true,
-      projectKey: 'aia'
-    },
-    {
-      title: 'Web Developer',
-      company: 'T-Mobelli Kitchens & Closets Inc.',
-      period: 'August 2024 - November 2024',
-      description: 'Developed an automated system to streamline product management, including inventory, costing, and purchase order systems.',
-      highlights: [
-        'Inventory management',
-        'Product costing',
-        'Purchase orders',
-        'Laravel system'
-      ],
-      achievements: [
-        'Utilized the Laravel framework to build and deploy the system locally for internal use',
-        'Created user-friendly interfaces to simplify data entry and improve efficiency for employees',
-        'Collaborated with the team to ensure smooth implementation and functionality'
-      ],
-      hasProject: true,
-      projectKey: 'tmobelli'
-    }
-  ];
-
-  
-  const majorProjects = [
-    {
-      title: 'Capstone Project - Integrated Management System',
-      subtitle: 'Item Inventory, Transfer & Returns Management',
-      period: '2024 - 2025',
-      description:
-        'A comprehensive management system that integrates three core modules: Item Inventory Management, Item Transfer System, and Returned Items Management. This project demonstrates full-stack development capabilities using React, Inertia.js, and modern web technologies.',
-      achievements: [
-        'Developed integrated dashboard with real-time statistics and analytics',
-        'Implemented comprehensive user authentication and role-based access control',
-        'Created robust inventory tracking with category management and supplier integration',
-        'Built item transfer system with approval workflows and tracking',
-        'Designed returned items management with condition tracking and reporting',
-        'Integrated print functionality for reports and transfer documents',
-        'Implemented advanced search, filtering, and pagination features'
-      ],
-      technologies: [
-        'React.js',
-        'Inertia.js',
-        'Laravel Framework',
-        'MySQL Database',
-        'Tailwind CSS',
-        'PHP',
-      ],
-      hasProject: true,
-      projectId: 0
-    },
-    {
-      title: 'Inventory Management System',
-      subtitle: 'Inventory, Sales & Stock Control Platform',
-      period: '2024 - 2025',
-      description:
-        'An inventory and sales platform for managing item costs, selling prices, stock levels, and day-to-day transactions. Its dashboard highlights inventory value, profit, low-stock items, sales, and pull-in/pull-out activity, with dedicated workflows for each operation.',
-      achievements: [
-        'Built a dashboard for inventory value, selling value, profit, low-stock alerts, and recent activity',
-        'Created item management with categories, flexible units, cost and selling prices, and stock totals',
-        'Added sales workflows with quantity, price, revenue, and profit summaries',
-        'Implemented pull-in and pull-out workflows with stock validation and transaction history',
-        'Added search, pagination, monthly trends, and top-item analytics',
-        'Included profile management and system branding settings'
-      ],
-      technologies: [
-        'React.js',
-        'TypeScript',
-        'Laravel Framework',
-        'MySQL Database',
-        'Tailwind CSS',
-        'PHP',
-        'JavaScript'
-      ],
-      hasProject: true,
-      projectId: 2
-    }
-    
-  ];
-
-  // --- Project Images (Work Experience) ---
-  const projects = {
+  // Client project galleries are shared with their Selected Projects records.
+  const clientProjectGalleries = {
     aia: {
-      title: 'AIA Philippines',
-      subtitle: 'SDA Management System',
       images: [
         {
           category: 'Authentication & Homepage',
@@ -258,8 +155,6 @@ const Experience = () => {
       ]
     },
     tmobelli: {
-      title: 'T-Mobelli Kitchens & Closets Inc.',
-      subtitle: 'Purchase Order Management System (POMS)',
       images: [
         {
           category: 'Dashboard & Overview',
@@ -449,41 +344,24 @@ const Experience = () => {
     }
   ];
 
-  const majorProjectCards = majorProjects.filter(project => project.projectId !== 2);
-  const selfLearningProjects = majorProjects.filter(project => project.projectId === 2);
-  const selfLearningWebsites = [
-    {
-      title: 'Maryland Tavern Website',
-      subtitle: 'Figma-to-Code • Responsive Astro Site',
-      description: 'Translated a Figma design into a responsive, multi-page Astro website for Maryland Tavern, carrying the visual layouts into reusable site components.',
-      highlights: [
-        'Built pages for Home, Menu, What’s On, Kids Corner, and Contact',
-        'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
-        'Structured the site with reusable Astro layouts and page components'
-      ],
-      image: '/imgs/Maryland Thumbnail.webp',
-      url: 'https://maryland-astro-practice-build.vercel.app/',
-      technologies: ['Astro', 'Figma-to-Code', 'Responsive Design']
-    }
-  ];
+  const majorProjectCards = projectRecords.filter(project => project.category !== 'Self Learning');
+  const selfLearningProjects = projectRecords.filter(project => project.category === 'Self Learning');
   const selfLearningItemCount = selfLearningProjects.length + selfLearningWebsites.length;
 
-  // --- Modal Image Logic ---
-  // ... keep existing code (getAllImages, nextImage, prevImage, openProjectModal, closeProjectModal functions)
-  const getAllImages = () => {
-    if (modalType === 'work') {
-      return projects[selectedProject].images.flatMap(category =>
-        category.images.map(img => ({ ...img, category: category.category }))
-      );
-    } else if (modalType === 'major') {
-      const projectImages = allMajorProjectImages.find(p => p.projectId === selectedProject)?.categories || [];
-      return projectImages.flatMap(category =>
-        category.images.map(img => ({ ...img, category: category.category }))
-      );
-    }
-    return [];
+  const getProjectCategories = (projectId: number) => {
+    const project = projectRecords.find(record => record.projectId === projectId);
+    if (project?.galleryKey) return clientProjectGalleries[project.galleryKey].images;
+    return allMajorProjectImages.find(imageSet => imageSet.projectId === projectId)?.categories || [];
   };
 
+  const getAllImages = () => {
+    if (selectedProject === null) return [];
+    return getProjectCategories(selectedProject).flatMap(category =>
+      category.images.map(image => ({ ...image, category: category.category }))
+    );
+  };
+  const selectedProjectRecord = projectRecords.find(project => project.projectId === selectedProject);
+  const selectedProjectCategories = selectedProject === null ? [] : getProjectCategories(selectedProject);
   const nextImage = () => {
     const allImages = getAllImages();
     setSelectedImageIndex((prev) => (prev + 1) % allImages.length);
@@ -494,12 +372,11 @@ const Experience = () => {
     setSelectedImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
   };
 
-  const openProjectModal = (projectKeyOrId, type: 'work' | 'major') => {
+  const openProjectModal = (projectId: number) => {
     modalOpenerRef.current = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
-    setSelectedProject(projectKeyOrId);
-    setModalType(type);
+    setSelectedProject(projectId);
     setShowProjectModal(true);
     setSelectedImageIndex(0);
   };
@@ -508,7 +385,6 @@ const Experience = () => {
     setShowProjectModal(false);
     setSelectedProject(null);
     setSelectedImageIndex(0);
-    setModalType(null);
   };
 
   useEffect(() => {
@@ -527,27 +403,27 @@ const Experience = () => {
     };
   }, [showProjectModal]);
 
-  const renderMajorProjectCard = (project: typeof majorProjects[number], index: number) => {
-    const projectImages = allMajorProjectImages.find(imageSet => imageSet.projectId === project.projectId);
-    const featuredImage = project.hasProject && projectImages?.categories[0]?.images[0];
+  const renderMajorProjectCard = (project: typeof projectRecords[number]) => {
+    const projectCategories = getProjectCategories(project.projectId);
+    const featuredImage = projectCategories[0]?.images[0];
 
     return (
-      <SpotlightCard key={index} className="site-card group relative p-0">
+      <SpotlightCard key={project.projectId} className="site-card group relative p-0">
         {featuredImage && (
           <button
             type="button"
             aria-label={`View ${project.title} project gallery, starting with ${featuredImage.title}`}
-            className="group relative block h-56 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-            onClick={() => openProjectModal(project.projectId, 'major')}
+            className="group/image relative block h-56 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            onClick={() => openProjectModal(project.projectId)}
           >
             <img
               src={featuredImage.src}
               alt={featuredImage.title}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/image:scale-105"
             />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100">
               <span className="font-medium text-white">{featuredImage.title}</span>
             </div>
           </button>
@@ -555,8 +431,9 @@ const Experience = () => {
 
         <div className="p-6">
           <div className="mb-4">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">{project.category}</p>
             <h3 className="mb-1 text-xl font-bold text-white">{project.title}</h3>
-            <p className="text-sm font-medium text-gray-300">{project.subtitle}</p>
+            <p className="text-sm font-medium text-gray-300">{project.company ?? project.subtitle}</p>
           </div>
 
           <p className="mb-4 line-clamp-3 text-sm text-gray-300">{project.description}</p>
@@ -587,10 +464,10 @@ const Experience = () => {
           </div>
 
           <div className="flex items-center justify-between border-t border-white/10 pt-2">
-            <span className="text-xs text-gray-400">{project.period}</span>
-            {project.hasProject && (
+            {project.period ? <span className="text-xs text-gray-400">{project.period}</span> : <span />}
+            {featuredImage && (
               <button
-                onClick={() => openProjectModal(project.projectId, 'major')}
+                onClick={() => openProjectModal(project.projectId)}
                 className="site-button site-button-primary"
               >
                 <span>Explore</span>
@@ -608,9 +485,9 @@ const Experience = () => {
   // --- Render ---
   return (
     <>
-      {/* Experience and projects */}
     <section
-      ref={experienceRef}
+      aria-labelledby="selected-projects-heading"
+      ref={projectsRef}
       className={`py-12 md:py-20 px-4 transition-all duration-700 ease-in-out ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
@@ -618,27 +495,21 @@ const Experience = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10 md:mb-12">
             <p className="mx-auto inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-              Skills &amp; Career Highlights
+              Portfolio Showcase
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-              Experience &amp; Selected Projects
+            <h2 id="selected-projects-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
+              Selected Projects
             </h2>
             <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base">
-              Explore my professional journey and the projects I've built along the way.
+              A collection of professional projects, personal applications, and technical explorations.
             </p>
           </div>
 
-          <Tabs defaultValue="work" className="w-full">
+          <Tabs defaultValue="major" className="w-full">
             <TabsList
-              aria-label="Experience and projects"
-              className="mx-auto grid h-12 w-full max-w-xl grid-cols-3 rounded-md border border-white/10 bg-white/5 p-1"
+              className="selected-projects-tabs mx-auto grid h-12 w-full max-w-xl grid-cols-2 rounded-md border border-white/10 bg-white/5 p-1"
+              aria-label="Selected projects"
             >
-              <TabsTrigger
-                value="work"
-                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
-              >
-                Work Experience
-              </TabsTrigger>
               <TabsTrigger
                 value="major"
                 className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
@@ -653,91 +524,9 @@ const Experience = () => {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="work" className="mt-8">
-<div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-  experiences.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
-}`}>
-  {experiences.map((exp, index) => {
-    // Get the first image of the project for the card
-    const featuredImage = exp.hasProject 
-      ? projects[exp.projectKey].images[0].images[0]
-      : null;
-
-    return (
-      <SpotlightCard
-        key={index}
-        className="site-card group relative p-0"
-      >
-        {/* Featured Image */}
-        {featuredImage && (
-          <button
-            type="button"
-            aria-label={`View ${exp.title} project gallery, starting with ${featuredImage.title}`}
-            className="block h-48 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-            onClick={() => openProjectModal(exp.projectKey, 'work')}
-          >
-            <img
-              src={featuredImage.src}
-              alt={featuredImage.title}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </button>
-        )}
-
-        <div className="p-6">
-          {/* Title and Company */}
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-white mb-1">{exp.title}</h3>
-            <p className="text-gray-300 font-medium">{exp.company}</p>
-          </div>
-
-          {/* Summary (shortened description) */}
-          <p className="text-gray-300 mb-4 line-clamp-2">
-            {exp.description.split('.').slice(0, 2).join('.') + '.'}
-          </p>
-
-          {/* Project highlights */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {exp.highlights.map((highlight, i) => (
-              <span 
-                key={i} 
-                className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300"
-              >
-                {highlight}
-              </span>
-            ))}
-          </div>
-
-          {/* Bottom section with period and button */}
-          <div className="flex items-center justify-between pt-2 border-t border-white/10"></div>
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-400">
-              {exp.period}
-            </span>
-            {exp.hasProject && (
-              <button
-                onClick={() => openProjectModal(exp.projectKey, 'work')}
-                 className="site-button site-button-primary"
-              >
-                  <span>Explore</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </button>
-            )}
-          </div>
-        </div>
-      </SpotlightCard>
-    );
-  })}
-</div>
-</TabsContent>
-
             <TabsContent value="major" className="mt-8">
               <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
+                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-3'
               }`}>
                 {majorProjectCards.map(renderMajorProjectCard)}
               </div>
@@ -745,7 +534,7 @@ const Experience = () => {
 
             <TabsContent value="self-learning" className="mt-8">
               <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2'
+                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-3'
               }`}>
                 {selfLearningProjects.map(renderMajorProjectCard)}
                 {selfLearningWebsites.map(website => (
@@ -755,17 +544,17 @@ const Experience = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Visit ${website.title} (opens in a new tab)`}
-                      className="relative block h-56 w-full overflow-hidden rounded-t-xl"
+                      className="group/image relative block h-56 w-full overflow-hidden rounded-t-xl"
                     >
                       <img
                         src={website.image}
                         alt={`${website.title} homepage`}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/image:scale-105"
                       />
-                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <span className="font-medium text-white">Visit Maryland Tavern</span>
+                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100">
+                        <span className="font-medium text-white">Visit {website.title}</span>
                       </div>
                     </a>
                     <div className="p-6">
@@ -849,14 +638,10 @@ const Experience = () => {
             <div className="modal-dark-surface flex items-center justify-between p-3 border-b border-white/20 bg-black/90 sticky top-0 z-20">
               <div>
                 <h3 id="project-modal-title" className="text-2xl font-bold text-white">
-                  {modalType === 'work'
-                    ? projects[selectedProject].title
-                    : majorProjects.find(p => p.projectId === selectedProject)?.title}
+                  {selectedProjectRecord?.title}
                 </h3>
                 <p className="text-gray-300">
-                  {modalType === 'work'
-                    ? projects[selectedProject].subtitle
-                    : majorProjects.find(p => p.projectId === selectedProject)?.subtitle}
+                  {selectedProjectRecord?.company ?? selectedProjectRecord?.subtitle}
                 </p>
               </div>
               <button
@@ -928,10 +713,7 @@ const Experience = () => {
               {/* Sidebar with categories and thumbnails */}
               <div className="max-h-[40vh] w-full overflow-y-auto bg-white/10 p-4 lg:max-h-none lg:w-80 lg:p-6">
                 <div className="space-y-6">
-                  {(modalType === 'work'
-                    ? projects[selectedProject].images
-                    : (allMajorProjectImages.find(p => p.projectId === selectedProject)?.categories || [])
-                  ).map((category, categoryIndex) => (
+                  {selectedProjectCategories.map((category, categoryIndex) => (
                     <div key={categoryIndex}>
                       <h4 className="text-white font-semibold mb-3">{category.category}</h4>
                       <div className="grid grid-cols-2 gap-2">
@@ -978,4 +760,4 @@ const Experience = () => {
   );
 };
 
-export default Experience;
+export default SelectedProjects;

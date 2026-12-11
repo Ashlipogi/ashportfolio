@@ -1,51 +1,23 @@
-import { lazy, memo, Suspense, useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import AnimatedBackground from '../components/AnimatedBackground';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Skills from '../components/Skills';
+import WorkExperience from '../components/WorkExperience';
+import SelectedProjects from '../components/SelectedProjects';
 // import Projects from '../components/Projects';
-import Education from '../components/Education';
 import ContactMe from '../components/ContactMe';
 
 const StaticAnimatedBackground = memo(AnimatedBackground);
 const MemoizedHero = memo(Hero);
 const MemoizedAbout = memo(About);
 const MemoizedSkills = memo(Skills);
-const MemoizedEducation = memo(Education);
 const MemoizedContactMe = memo(ContactMe);
-const Experience = lazy(() => import('../components/Experience'));
+const MemoizedWorkExperience = memo(WorkExperience);
+const MemoizedSelectedProjects = memo(SelectedProjects);
 
-const DeferredExperience = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShouldLoad(true);
-        observer.unobserve(section);
-      }
-    }, { rootMargin: '800px 0px' });
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="experience" ref={sectionRef}>
-      {shouldLoad && (
-        <Suspense fallback={null}>
-          <Experience />
-        </Suspense>
-      )}
-    </section>
-  );
-};
-const MemoizedDeferredExperience = memo(DeferredExperience);
+const NAV_SECTION_ACTIVATION_OFFSET = 120;
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState('hero');
@@ -88,7 +60,7 @@ const Index = () => {
         animationFrame = 0;
         let nextSection = sections[0];
         for (const section of sections) {
-          if (section.getBoundingClientRect().top <= 72) nextSection = section;
+          if (section.getBoundingClientRect().top <= NAV_SECTION_ACTIVATION_OFFSET) nextSection = section;
         }
         if (nextSection && activeSectionRef.current !== nextSection.id) {
           activeSectionRef.current = nextSection.id;
@@ -124,8 +96,12 @@ const Index = () => {
         <MemoizedHero lightsOn={lightsOn} />
         <MemoizedAbout />
         <MemoizedSkills lightsOn={lightsOn} />
-        <MemoizedDeferredExperience />
-        <MemoizedEducation />
+        <section id="experience" className="scroll-mt-24">
+          <MemoizedWorkExperience />
+        </section>
+        <section id="projects" className="scroll-mt-24">
+          <MemoizedSelectedProjects />
+        </section>
         <MemoizedContactMe lightsOn={lightsOn} />
       </main>
     </div>
