@@ -9,14 +9,15 @@ function vercelApiDev(): Plugin {
   return {
     name: "vercel-api-dev",
     configureServer(server) {
-      const mountApi = (path: "/api/chat" | "/api/contact", modulePath: string) => {
+      const mountApi = (path: "/api/chat" | "/api/contact" | "/api/spotify", modulePath: string) => {
         server.middlewares.use(path, async (req, res) => {
           try {
             const chunks: Buffer[] = [];
             for await (const chunk of req) chunks.push(chunk as Buffer);
             const raw = Buffer.concat(chunks).toString();
-            const apiReq = req as typeof req & { body?: unknown };
+            const apiReq = req as typeof req & { body?: unknown; query?: Record<string, string> };
             apiReq.body = raw ? JSON.parse(raw) : {};
+            apiReq.query = Object.fromEntries(new URL(req.url || "/", "http://localhost").searchParams.entries());
 
             const vres = res as typeof res & {
               status: (code: number) => typeof res;
@@ -45,6 +46,7 @@ function vercelApiDev(): Plugin {
 
       mountApi("/api/chat", "/api/chat.ts");
       mountApi("/api/contact", "/api/contact.ts");
+      mountApi("/api/spotify", "/api/spotify.ts");
     },
   };
 }

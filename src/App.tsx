@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ChatBotLoader from "./components/ChatBotLoader";
+import SpotifyWidget from "./components/SpotifyWidget";
 import Index from "./pages/Index";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -21,6 +22,7 @@ const App = () => (
       </Routes>
     </BrowserRouter>
     <ChatBotLoader />
+    <SpotifyWidget />
     <Analytics />
   </>
 );

@@ -85,11 +85,11 @@ const Skills = ({ lightsOn }: SkillsProps) => {
     <section 
       id="skills" 
       ref={skillsRef}
-      className={`scroll-mt-24 py-20 px-4 transition-opacity duration-700 ${
+      className={`content-section scroll-mt-24 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-8 min-[960px]:grid-cols-2 min-[960px]:gap-12">
           <div className="text-center min-[960px]:text-left">
             <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">

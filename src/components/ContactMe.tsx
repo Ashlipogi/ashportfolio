@@ -191,11 +191,11 @@ const socialLinks = (
  <section
       id="contact" 
       ref={contactRef}
-      className={`scroll-mt-24 py-20 px-4 transition-opacity duration-700 ${
+      className={`content-section scroll-mt-24 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="site-container">
         <div className="grid items-start gap-12 min-[960px]:grid-cols-[0.9fr_1.1fr] min-[960px]:items-center min-[960px]:gap-20">
           <div className="hidden min-[960px]:block space-y-10 pt-1">
             {contactDetails}
@@ -204,7 +204,7 @@ const socialLinks = (
 
           <div className="space-y-8 pt-1">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
                 <span className="text-gray-300">Get in touch</span>
               </div>
               <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">

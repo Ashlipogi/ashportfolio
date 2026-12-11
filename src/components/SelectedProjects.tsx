@@ -403,7 +403,7 @@ const SelectedProjects = () => {
     };
   }, [showProjectModal]);
 
-  const renderMajorProjectCard = (project: typeof projectRecords[number]) => {
+  const renderMajorProjectCard = (project: typeof projectRecords[number], showCategory = true) => {
     const projectCategories = getProjectCategories(project.projectId);
     const featuredImage = projectCategories[0]?.images[0];
 
@@ -431,7 +431,9 @@ const SelectedProjects = () => {
 
         <div className="p-6">
           <div className="mb-4">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">{project.category}</p>
+            {showCategory && (
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">{project.category}</p>
+            )}
             <h3 className="mb-1 text-xl font-bold text-white">{project.title}</h3>
             <p className="text-sm font-medium text-gray-300">{project.company ?? project.subtitle}</p>
           </div>
@@ -488,13 +490,13 @@ const SelectedProjects = () => {
     <section
       aria-labelledby="selected-projects-heading"
       ref={projectsRef}
-      className={`py-12 md:py-20 px-4 transition-all duration-700 ease-in-out ${
+      className={`content-section transition-all duration-700 ease-in-out ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >
-        <div className="max-w-6xl mx-auto">
+        <div className="site-container">
           <div className="text-center mb-10 md:mb-12">
-            <p className="mx-auto inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
+            <p className="mx-auto mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
               Portfolio Showcase
             </p>
             <h2 id="selected-projects-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
@@ -526,17 +528,17 @@ const SelectedProjects = () => {
 
             <TabsContent value="major" className="mt-8">
               <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-3'
+                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2 lg:grid-cols-3'
               }`}>
-                {majorProjectCards.map(renderMajorProjectCard)}
+                {majorProjectCards.map(project => renderMajorProjectCard(project))}
               </div>
             </TabsContent>
 
             <TabsContent value="self-learning" className="mt-8">
               <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-3'
+                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2 lg:grid-cols-3'
               }`}>
-                {selfLearningProjects.map(renderMajorProjectCard)}
+                {selfLearningProjects.map(project => renderMajorProjectCard(project, false))}
                 {selfLearningWebsites.map(website => (
                   <SpotlightCard key={website.title} className="site-card group relative p-0">
                     <a

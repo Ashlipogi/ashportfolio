@@ -16,6 +16,8 @@ Copy `.env.example` to `.env.local` for local development. Add the following val
 
 Secrets are read only by server-side API handlers. Do not prefix them with `VITE_`, add them to client code, or commit `.env.local`.
 
+For Spotify Now Playing setup, including its read-only OAuth scopes, Premium availability behavior, and Vercel variables, see [Spotify setup](./spotify-setup.md).
+
 ## Cloudflare Turnstile setup
 
 1. Sign in or create a free account at [Cloudflare](https://dash.cloudflare.com/), then open **Turnstile** and choose **Add widget**.

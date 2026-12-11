@@ -83,7 +83,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
       aria-label="Main navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="site-container">
         <div className="flex items-center justify-between h-[87px]">
           {/* Logo */}
 
@@ -99,7 +99,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
 
           {/* Desktop Navigation */}
-          <div className="hidden min-[960px]:flex items-center space-x-8 ">
+          <div className="hidden min-[960px]:flex items-center space-x-6 min-[1200px]:space-x-8">
 {navItems.map((item) => {
   const isActive = activeSection === item.id;
   const isContact = item.id === 'contact';

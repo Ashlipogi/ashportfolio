@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 300 1000 800" fill="none" role="img" aria-labelledby="title">
+  <title id="title">T-Mobeli logo mark</title>
+  <path
+    d="M456 1006C610 855 794 687 937 568C1034 487 1090 445 1138 446C1178 445 1165 490 1150 539L1003 925C999 937 1005 939 1014 927C1064 868 1164 762 1221 717C1249 695 1268 711 1259 746L1227 868C1213 921 1233 977 1255 1002"
+    stroke="#D51F2B"
+    stroke-width="30"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="1277" cy="443" r="55" fill="#29292F" />
+</svg>

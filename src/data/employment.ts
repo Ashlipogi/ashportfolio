@@ -7,6 +7,7 @@ export interface EmploymentRecord {
   id: string;
   company: string;
   initials: string;
+  logo?: string;
   position: string;
   startDate: string;
   endDate: string | null;
@@ -23,6 +24,7 @@ export const employmentRecords: EmploymentRecord[] = [
     id: 'getmilk',
     company: 'Getmilk',
     initials: 'GM',
+    logo: '/imgs/employers/getmilk.svg',
     position: 'Web Developer',
     startDate: '2025-09',
     endDate: null,
@@ -49,6 +51,7 @@ export const employmentRecords: EmploymentRecord[] = [
     id: 'aia-philippines',
     company: 'AIA Philippines',
     initials: 'AIA',
+    logo: '/imgs/employers/aia.svg',
     position: 'Web Developer',
     startDate: '2024-08',
     endDate: '2024-11',
@@ -69,6 +72,7 @@ export const employmentRecords: EmploymentRecord[] = [
     id: 't-mobelli',
     company: 'T-Mobelli Kitchens & Closets Inc.',
     initials: 'TM',
+    logo: '/imgs/employers/t-mobelli-mark.svg',
     position: 'Web Developer',
     startDate: '2024-08',
     endDate: '2024-11',

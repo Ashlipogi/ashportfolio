@@ -140,7 +140,7 @@ const scrollToSection = (sectionId: string) => {
 
   id="hero"
   ref={heroRef}
-  className={`hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative px-4 max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
+  className={`hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden transition-opacity duration-700 ${
     visible ? 'opacity-100' : 'opacity-0'
   }`}
   style={{
@@ -173,12 +173,12 @@ const scrollToSection = (sectionId: string) => {
 </div>
 <div aria-hidden="true" className="hero-section-gradient pointer-events-none absolute inset-0 z-10 hidden max-[959px]:block" />
 
-      <div className="max-w-6xl mx-auto w-full relative z-20">
+  <div className="site-container relative z-20">
         
         {/* Desktop Layout */}
         <div className="hidden min-[960px]:block">
           {/* Left Side Content */}
-  <div className="absolute left-0 bottom-28 z-20 max-w-md">
+  <div className="absolute left-[var(--site-gutter)] bottom-28 z-20 max-w-md">
             <div className={`text-left space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-left' : 'animate-fade-out-left'}`}>
 
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
@@ -238,7 +238,7 @@ const scrollToSection = (sectionId: string) => {
   </div>
 </div>
           {/* Right Side Content */}
-          <div className="absolute right-0 bottom-28 z-20 w-full max-w-sm">
+          <div className="absolute right-[var(--site-gutter)] bottom-28 z-20 w-full max-w-sm">
             <div className={`text-right space-y-3 transition-all duration-700 ${visible ? 'animate-fade-in-right' : 'animate-fade-out-right'}`}>
 
               <div className="space-y-1">

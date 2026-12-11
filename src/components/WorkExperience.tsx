@@ -42,9 +42,10 @@ const WorkExperience = () => {
       const tabRect = element.getBoundingClientRect();
       if (tabRect.left >= containerRect.left && tabRect.right <= containerRect.right) return;
 
-      element.scrollIntoView({
-        block: 'nearest',
-        inline: 'center',
+      const tabLeft = container.scrollLeft + tabRect.left - containerRect.left;
+      const centeredScrollLeft = tabLeft - (container.clientWidth - element.offsetWidth) / 2;
+      container.scrollTo({
+        left: Math.max(0, centeredScrollLeft),
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
     };
@@ -107,9 +108,9 @@ const WorkExperience = () => {
     <section
       ref={sectionRef}
       aria-labelledby="work-experience-heading"
-      className={`work-experience-section py-12 px-4 md:py-20 transition-all duration-700 ease-out ${isVisible ? 'is-visible' : ''}`}
+      className={`content-section work-experience-section transition-all duration-700 ease-out ${isVisible ? 'is-visible' : ''}`}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="site-container">
         <header className="mb-10 text-center md:mb-12">
           <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
             Professional Journey
@@ -136,6 +137,9 @@ const WorkExperience = () => {
               >
                 {sortedEmployment.map((entry, index) => {
                   const isActive = entry.id === activeId;
+                  const companyLogoClasses = entry.logo
+                    ? 'border-gray-200 bg-white p-1'
+                    : `text-xs font-semibold tracking-wide ${isActive ? 'border-white/30 bg-white/10 text-white' : 'border-white/15 text-gray-400 group-hover:border-white/30'}`;
 
                   return (
                     <button
@@ -159,8 +163,12 @@ const WorkExperience = () => {
                         aria-hidden="true"
                         className={`absolute bottom-3 left-0 top-3 w-0.5 transition-colors duration-300 ${isActive ? 'bg-white' : 'bg-transparent group-hover:bg-white/30'}`}
                       />
-                      <span className={`employment-company-initials flex h-11 w-11 shrink-0 items-center justify-center border text-xs font-semibold tracking-wide transition-colors ${isActive ? 'border-white/30 bg-white/10 text-white' : 'border-white/15 text-gray-400 group-hover:border-white/30'}`}>
-                        {entry.initials}
+                      <span aria-hidden="true" className={`employment-company-initials flex h-11 w-24 shrink-0 items-center justify-center overflow-hidden border transition-colors ${companyLogoClasses}`}>
+                        {entry.logo ? (
+                          <img src={entry.logo} alt="" className="max-h-full max-w-full object-contain" />
+                        ) : (
+                          entry.initials
+                        )}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className={`block whitespace-normal text-sm leading-snug ${isActive ? 'font-semibold' : 'font-medium'}`}>

@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "spotify:authorize": "node scripts/spotify-authorize.mjs",
+    "test:spotify": "node --test scripts/spotify-availability.test.mjs",
     "build": "vite build && node scripts/generate-seo.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",

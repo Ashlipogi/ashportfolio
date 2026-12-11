@@ -98,11 +98,11 @@ const About = () => {
     <section 
       id="about" 
       ref={aboutRef}
-      className={`min-h-screen scroll-mt-24 pt-32 pb-20 px-4 transition-opacity duration-700 ${
+      className={`content-section min-h-screen scroll-mt-24 transition-opacity duration-700 ${
         visible ? 'animate-fade-in' : 'animate-fade-out'
       }`}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="site-container">
         <div className="grid min-[960px]:grid-cols-2 gap-8 min-[960px]:gap-12 items-center mb-12 md:mb-16">
           <div className="space-y-4 md:space-y-6">
             <div>
@@ -236,12 +236,6 @@ const About = () => {
     ))}
   </div>
 
-  {/* Call to action */}
-  <div className="text-center mt-8 md:mt-12">
-    <p className="text-gray-400 text-xs md:text-sm">
-      Click on certification cards to view official credentials
-    </p>
-  </div>
 </div>
       </div>
     </section>
