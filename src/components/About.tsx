@@ -92,6 +92,18 @@ const About = () => {
       link: 'https://www.credly.com/badges/c6689405-2f10-4bb3-aeed-1a2cbf016d66',
     },
     {
+      title: 'Claude Academy Completion Badge',
+      organization: 'Claude Academy',
+      period: 'December 15, 2026',
+      type: 'AI Certification',
+      extra: 'Verified credential',
+      icon: Award,
+            image: '/imgs/cert/Claude Code 101.png',
+      imageWidth: 900,
+      imageHeight: 610,
+      link: 'https://academy.claude.com/verify/5ea95bb01ea5f4097daebae2d52fea11',
+    },
+    {
       title: 'Web Development (Full-Stack)',
       organization: 'Sto. Domingo Associates - AIA Philippines',
       duration: '600 hours',
@@ -209,11 +221,12 @@ const About = () => {
             <cert.icon className="w-4 h-4" />
             <span>{cert.type}</span>
             {cert.duration && <span>• {cert.duration}</span>}
+            
           </div>
 
           {/* Skills/Topics Covered - Using type as fallback */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {[cert.type].map((skill, i) => (
+            {[cert.type, cert.extra].filter(Boolean).map((skill, i) => (
               <span 
                 key={i} 
                 className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300"
@@ -222,6 +235,7 @@ const About = () => {
               </span>
             ))}
           </div>
+
 
           {/* Bottom section with period and button */}
           <div className="flex items-center justify-between pt-2 border-t border-white/10">
