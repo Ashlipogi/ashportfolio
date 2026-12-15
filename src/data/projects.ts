@@ -100,8 +100,21 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
       'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
       'Structured the site with reusable Astro layouts and page components',
     ],
-    image: '/imgs/Maryland Thumbnail.optimized.webp',
-    url: 'https://maryland-astro-practice-build.vercel.app/',
+    image: '/imgs/maryland-astro-practice.webp',
+    url: 'https://maryland-astro-practice-oq8d88ut1.vercel.app/',
+    technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
+  },
+  {
+    title: 'Salt & Sand Website',
+    subtitle: 'Figma-to-Code • Responsive Astro Site',
+    description: 'Built a five-page property care website from a Figma design, with responsive photo layouts, service listings, and a contact form.',
+    highlights: [
+      'Created reusable Astro components for page banners, navigation, and testimonials',
+      'Optimized photos for different screen sizes with Astro’s image tools',
+      'Built an animated mobile menu and a testimonial carousel',
+    ],
+    image: '/imgs/salt-and-sand.webp',
+    url: 'https://salt-and-salt-astro-practice.vercel.app/',
     technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
   },
   {
