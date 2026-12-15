@@ -127,7 +127,7 @@ const WorkExperience = () => {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.3fr)_minmax(0,0.7fr)] lg:gap-12">
             <div
               ref={selectorRef}
-              className={`employment-selector ${isCompact ? 'flex gap-2 overflow-x-auto pb-3' : 'flex flex-col'}`}
+              className={`employment-selector flex lg:sticky lg:top-28 lg:self-start ${isCompact ? 'gap-2 overflow-x-auto pb-3' : 'flex-col'}`}
             >
               <div
                 role="tablist"
@@ -235,7 +235,7 @@ const WorkExperience = () => {
                     <ul className="mt-4 space-y-3">
                       {activeEntry.responsibilities.map((responsibility) => (
                         <li key={responsibility} className="flex items-start gap-3 text-sm leading-relaxed text-gray-300">
-                          <span aria-hidden="true" className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
+                          <span aria-hidden="true" className="achievement-bullet mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
                           <span>{responsibility}</span>
                         </li>
                       ))}
