@@ -92,7 +92,7 @@ const About = () => {
       link: 'https://www.credly.com/badges/c6689405-2f10-4bb3-aeed-1a2cbf016d66',
     },
     {
-      title: 'Claude Academy Completion Badge',
+      title: 'Claude Claude Code 101',
       organization: 'Claude Academy',
       period: 'December 15, 2026',
       type: 'AI Certification',
@@ -102,6 +102,18 @@ const About = () => {
       imageWidth: 900,
       imageHeight: 610,
       link: 'https://academy.claude.com/verify/5ea95bb01ea5f4097daebae2d52fea11',
+    },
+    {
+      title: 'Claude Code in Action',
+      organization: 'Claude Academy',
+      period: 'December 15, 2026',
+      type: 'AI Certification',
+      extra: 'Verified credential',
+      icon: Award,
+            image: '/imgs/cert/Claude Code in Action.png',
+      imageWidth: 900,
+      imageHeight: 610,
+      link: 'https://academy.claude.com/verify/c1898af21bb729d779aedbc7e6d20833',
     },
     {
       title: 'Web Development (Full-Stack)',
