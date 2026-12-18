@@ -469,14 +469,14 @@ const SelectedProjects = () => {
       <section aria-labelledby="selected-projects-heading" ref={projectsRef}
         className={`content-section transition-all duration-700 ease-in-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <div className="site-container">
-          <div className="mb-7 text-center">
+          <div className="scroll-items mb-7 text-center">
             <p className="striped-label mb-3 justify-center text-gray-300">Projects</p>
             <h2 id="selected-projects-heading" className="section-headline text-white">
               Selected <span>Work</span>
             </h2>
           </div>
           <Tabs defaultValue="All" onValueChange={() => setLimit(pageSize)}>
-            <TabsList aria-label="Filter projects" className="selected-projects-tabs flex h-auto flex-wrap justify-center gap-1 bg-transparent p-0">
+            <TabsList aria-label="Filter projects" className="scroll-panel selected-projects-tabs flex h-auto flex-wrap justify-center gap-1 bg-transparent p-0">
               {filters.map(({ label, items }) => (
                 <TabsTrigger key={label} value={label}
                   className="button-label rounded-full px-2 py-2 text-gray-400 transition-colors hover:text-white data-[state=active]:bg-white data-[state=active]:text-black sm:px-5 sm:py-2.5">
@@ -486,12 +486,12 @@ const SelectedProjects = () => {
             </TabsList>
             {filters.map(({ label, items }) => (
               <TabsContent key={label} value={label} className="mt-9">
-                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="scroll-cards grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                   {items.slice(0, limit).map(renderCard)}
                 </div>
                 <p role="status" className="sr-only">Showing {Math.min(limit, items.length)} of {items.length} projects</p>
                 {limit < items.length && (
-                  <div className="mt-9 flex justify-center">
+                  <div className="scroll-panel mt-9 flex justify-center">
                     <button type="button" onClick={() => setLimit(count => count + pageSize)}
                       className="button-label flex items-center gap-2 rounded-full border border-current px-5 py-2.5 text-white transition-colors hover:bg-zinc-500/15">
                       <Plus aria-hidden className="h-4 w-4" /> Load More

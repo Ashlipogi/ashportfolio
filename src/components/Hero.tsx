@@ -1,9 +1,5 @@
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Github, Linkedin } from 'lucide-react';
-
-const Aurora = lazy(() => import('./Aura'));
-
-const HERO_AURORA_COLOR_STOPS = ["#000000", "#888888", "#333333"];
 
 interface HeroProps {
   lightsOn: boolean;
@@ -15,13 +11,7 @@ const Hero = ({ lightsOn }: HeroProps) => {
   const heroRef = useRef<HTMLElement>(null);
   const heroInViewRef = useRef(false);
   const [visible, setVisible] = useState(false);
-  const [auroraReady, setAuroraReady] = useState(false);
 
-  useEffect(() => {
-    if (!visible || auroraReady) return;
-    const timer = window.setTimeout(() => setAuroraReady(true), 4_000);
-    return () => window.clearTimeout(timer);
-  }, [auroraReady, visible]);
 
 useEffect(() => {
   const names = ["John Ashley\nVillanueva"];
@@ -174,39 +164,27 @@ const scrollToSection = (sectionId: string) => {
   ref={heroRef}
   className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden"
 >
-<div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0 z-0">
-  {auroraReady && (
-    <Suspense fallback={null}>
-      <Aurora
-        colorStops={HERO_AURORA_COLOR_STOPS}
-        blend={0.3}
-        amplitude={0.8}
-        speed={0.3}
-      />
-    </Suspense>
-  )}
-</div>
-<div className="pointer-events-none absolute bottom-0 left-1/2 z-0 hidden w-[min(100vw,660px)] max-w-full -translate-x-1/2 max-[959px]:block max-[500px]:w-[min(200vw,800px)] max-[640px]:w-[min(150vw,750px)] max-[640px]:max-w-none">
-  <img
-    src={lightsOn ? "/imgs/Ashley-White-Color.optimized.webp" : "/imgs/Ashley-Black-Color.optimized.webp"}
-    alt=""
-    aria-hidden="true"
-    width="1122"
-    height="1402"
-    loading="eager"
-    fetchPriority="high"
-    className="block h-auto w-full"
-  />
-</div>
-<div aria-hidden="true" className="hero-section-gradient pointer-events-none absolute inset-0 z-10 hidden max-[959px]:block" />
 
   <div className="site-container relative z-20">
-        
+    <svg aria-hidden="true" className="hero-wordmark text-white" viewBox="0 0 1000 160">
+      <text x="0" y="137" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor">
+        PORTFOLIO
+      </text>
+    </svg>
+    <img
+      className="hero-portrait"
+      src={lightsOn ? "/imgs/Ashley-White-Color.optimized.webp" : "/imgs/Ashley-Black-Color.optimized.webp"}
+      alt="John Ashley Villanueva"
+      width="1122"
+      height="1402"
+      fetchPriority="high"
+    />
+
         {/* Desktop Layout */}
         <div className="hidden min-[960px]:block">
           {/* Left Side Content */}
-  <div className="absolute left-[var(--site-gutter)] bottom-28 z-20 max-w-md">
-            <div className={`text-left space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : '-translate-x-4'}`}>
+  <div className="absolute left-[var(--site-gutter)] bottom-[9%] z-20 max-w-md">
+            <div className={`hero-content text-left space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : '-translate-x-4'}`}>
 
               {workLabel}
               
@@ -224,44 +202,9 @@ const scrollToSection = (sectionId: string) => {
             </div>
           </div>
 
-          {/* Center Photo with Shape Background */}
-<div className="flex justify-center items-center relative">
-  {/* Large circular background shape */}
-  <div className="absolute w-80 h-80 md:w-[450px] md:h-[450px] rounded-full bg-gradient-to-br from-white/5 to-transparent border border-white/10 animate-glow-pulse"></div>
-  
-  {/* Secondary circular accent */}
-  <div className="absolute w-80 h-80 md:w-96 md:h-96 rounded-full border-2 border-white/20 animate-glow-pulse"></div>
-  
-  {/* Photo container - Now with a cropped bottom */}
-  <div className="relative z-10">
-    <div className="relative overflow-hidden rounded-b-full mb-[100px]">
-      <img 
-        src={lightsOn ? "/imgs/Ashley-White-Color.optimized.webp" : "/imgs/Ashley-Black-Color.optimized.webp"}
-        alt="John Ashley Villanueva - Software Engineer"
-        width="1122"
-        height="1402"
-        loading="eager"
-        fetchPriority="high"
-        className="w-[425px] h-[560px] object-cover object-[center_top] ml-2" 
-
-      />
-      <div
-        className={`pointer-events-none absolute inset-0 ${
-          lightsOn
-            ? 'bg-[linear-gradient(to_top,#fff_0%,transparent_10%)]'
-            : 'bg-[linear-gradient(to_top,#000_0%,transparent_10%)]'
-        }`}
-      />
-    </div>
-    
-    {/* Floating accent dots */}
-    <div className="absolute -top-4 -right-4 w-3 h-3 bg-white rounded-full animate-pulse shadow-lg shadow-white/50"></div>
-    <div className="absolute -bottom-6 -left-6 w-2 h-2 bg-white/70 rounded-full animate-pulse delay-700"></div>
-  </div>
-</div>
           {/* Right Side Content */}
-          <div className="absolute right-[var(--site-gutter)] bottom-28 z-20 w-full max-w-sm">
-            <div className={`text-right space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : 'translate-x-4'}`}>
+          <div className="absolute right-[var(--site-gutter)] bottom-[9%] z-20 w-full max-w-sm">
+            <div className={`hero-content text-right space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : 'translate-x-4'}`}>
 
               <div className="space-y-1">
                 {roleHeading}
@@ -315,7 +258,7 @@ const scrollToSection = (sectionId: string) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="relative isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
+        <div className="hero-content relative z-10 isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
           {/* Status Badge */}
           {workLabel}
           

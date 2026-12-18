@@ -84,10 +84,10 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
       <div className="site-container">
-        <div className="flex items-center justify-between h-[87px]">
+        <div className="flex items-center justify-between h-[87px] min-[960px]:grid min-[960px]:grid-cols-[1fr_auto_1fr]">
           {/* Logo */}
 
-<button type="button" onClick={() => scrollToSection('hero')} aria-label="AshDev home">
+<button className="justify-self-start" type="button" onClick={() => scrollToSection('hero')} aria-label="AshDev home">
   <img
     src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
     alt="AshDev logo"
@@ -103,30 +103,34 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
 
           {/* Desktop Navigation */}
-          <div className="hidden min-[960px]:flex items-center gap-2 min-[1100px]:gap-5 min-[1200px]:gap-8">
-{navItems.map((item) => {
-  const isActive = activeSection === item.id;
-  const isContact = item.id === 'contact';
-
-  return (
-    <button
-      key={item.id}
-      onClick={() => scrollToSection(item.id)}
-      aria-current={isActive ? 'location' : undefined}
-      data-active={isActive}
-      className={`button-label whitespace-nowrap relative transition-colors duration-200 ${
-        isContact
-          ? `site-button site-button-primary h-10 px-4 ${isActive ? 'nav-contact-active' : ''}`
-          : `px-3 py-2 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'}`
-      }`}
-    >
-      {item.label}
-      {isActive && !isContact && (
-        <div className="nav-active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-white rounded-full" />
-      )}
-    </button>
-  );
-})}
+          <div className="hidden items-center gap-1 min-[960px]:flex min-[1100px]:gap-3 min-[1200px]:gap-5">
+            {navItems.filter(item => item.id !== 'contact').map(item => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  aria-current={isActive ? 'location' : undefined}
+                  data-active={isActive}
+                  className={`button-label relative whitespace-nowrap px-1 py-2 transition-colors duration-200 min-[1100px]:px-2 min-[1200px]:px-3 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'}`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <div className="nav-active-indicator absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="hidden items-center justify-self-end gap-2 min-[960px]:flex min-[1100px]:gap-5">
+            <button
+              onClick={() => scrollToSection('contact')}
+              aria-current={activeSection === 'contact' ? 'location' : undefined}
+              data-active={activeSection === 'contact'}
+              className={`site-button site-button-primary h-10 whitespace-nowrap px-3 min-[1100px]:px-4 ${activeSection === 'contact' ? 'nav-contact-active' : ''}`}
+            >
+              Contact Me
+            </button>
             {lightsToggle}
           </div>
 

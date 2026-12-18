@@ -122,7 +122,7 @@ const Skills = ({ lightsOn }: SkillsProps) => {
     >
       <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-8 min-[960px]:grid-cols-2 min-[960px]:gap-12">
-          <div className="text-left">
+          <div className="scroll-items text-left">
             <p className="striped-label mb-3 text-gray-300">Skills</p>
             <h2 className="section-headline text-white">
               Tools &amp; <span>Technologies</span>
@@ -200,7 +200,7 @@ const Skills = ({ lightsOn }: SkillsProps) => {
             </div>
           </div>
 
-          <div className="relative h-[26rem] w-full md:h-[32rem]">
+          <div className="scroll-art relative h-[26rem] w-full md:h-[32rem]">
             {visible && (
               <Suspense fallback={null}>
                 <IconCloud

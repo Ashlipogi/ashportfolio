@@ -138,7 +138,7 @@ const About = () => {
     >
       <div className="site-container">
         <div className="grid min-[960px]:grid-cols-2 gap-8 min-[960px]:gap-12 items-center mb-12 md:mb-16">
-          <div className="about-intro min-w-0 space-y-5 md:space-y-6">
+          <div className="about-intro scroll-items min-w-0 space-y-5 md:space-y-6">
             <p className="striped-label text-gray-300">
               About Me
             </p>
@@ -169,7 +169,7 @@ const About = () => {
             </div>
           </div>
 
-          <div className="flex justify-center items-center">
+          <div className="scroll-art flex justify-center items-center">
             {visible ? (
               <Suspense fallback={<div aria-hidden="true" style={{ width: isMobile ? 300 : 380, height: isMobile ? 260 : 320 }} />}>
                 <Stack
@@ -189,19 +189,19 @@ const About = () => {
         <Education />
 
         <section className="mt-16 md:mt-20" aria-labelledby="certifications-heading">
-          <div className="mb-9 text-center">
+          <div className="scroll-items mb-9 text-center">
             <p className="striped-label mb-3 justify-center text-gray-300">Continuous Learning</p>
             <h3 id="certifications-heading" className="section-headline text-white">
               Certifications <span>&amp; Training</span>
             </h3>
           </div>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="scroll-cards grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.slice(0, certificateCount).map(cert => (
               <CertificationCard key={cert.title} {...cert} />
             ))}
           </div>
           {certificateCount < certifications.length && (
-            <div className="mt-9 flex justify-center">
+            <div className="scroll-panel mt-9 flex justify-center">
               <button type="button" onClick={() => setCertificateCount(count => count + 3)}
                 aria-label="Load More certifications"
                 className="button-label flex items-center gap-2 rounded-full border border-current px-5 py-2.5 text-white transition-colors hover:bg-zinc-500/15">

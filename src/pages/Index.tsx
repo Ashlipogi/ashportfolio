@@ -10,7 +10,6 @@ const WorkExperience = lazy(() => import('../components/WorkExperience'));
 const SelectedProjects = lazy(() => import('../components/SelectedProjects'));
 const ContactMe = lazy(() => import('../components/ContactMe'));
 
-const StaticAnimatedBackground = memo(AnimatedBackground);
 const MemoizedHero = memo(Hero);
 const MemoizedAbout = memo(About);
 const MemoizedSkills = memo(Skills);
@@ -84,7 +83,7 @@ const Index = () => {
 
   return (
     <div className={`relative min-h-screen text-white ${lightsOn ? 'light-theme' : ''}`}>
-      <StaticAnimatedBackground lightsOn={lightsOn} />
+      <AnimatedBackground />
       {/* <CustomCursor activeSection={activeSection} /> */}
       <a
         href="#main-content"

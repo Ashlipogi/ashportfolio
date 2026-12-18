@@ -73,7 +73,7 @@ const Education = () => {
       className={`academic-timeline-section mt-16 md:mt-20 ${isVisible ? 'is-visible' : ''}`}
     >
       {chronologicalEducation.length > 0 ? (
-        <div className="academic-journey-layout grid grid-cols-1 gap-y-6 max-[640px]:gap-y-4 min-[960px]:grid-cols-[2fr_3fr] min-[960px]:gap-x-16 min-[960px]:gap-y-0">
+        <div className="scroll-items academic-journey-layout grid grid-cols-1 gap-y-6 max-[640px]:gap-y-4 min-[960px]:grid-cols-[2fr_3fr] min-[960px]:gap-x-16 min-[960px]:gap-y-0">
           <header className={`academic-journey-column academic-journey-intro order-1 min-[960px]:col-start-2 min-[960px]:row-start-1 ${entranceState}`}>
             <p className="striped-label mb-3 text-gray-300">Academic Background</p>
             <h3 id="academic-journey-heading" className="section-headline text-white">

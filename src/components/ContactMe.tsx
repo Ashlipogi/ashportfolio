@@ -196,13 +196,13 @@ const socialLinks = (
     >
       <div className="site-container">
         <div className="grid items-start gap-12 min-[960px]:grid-cols-[0.9fr_1.1fr] min-[960px]:items-center min-[960px]:gap-20">
-          <div className="hidden min-[960px]:block space-y-10 pt-1">
+          <div className="scroll-items hidden min-[960px]:block space-y-10 pt-1">
             {contactDetails}
             {socialLinks}
           </div>
 
           <div className="space-y-8 pt-1">
-            <div>
+            <div className="scroll-items">
               <p className="striped-label mb-3 text-gray-300">Get in touch</p>
               <h2 className="section-headline text-white">
                 Ready to start a <span>conversation?</span>
@@ -212,12 +212,12 @@ const socialLinks = (
               </p>
             </div>
 
-            <div className="min-[960px]:hidden space-y-10">
+            <div className="scroll-items min-[960px]:hidden space-y-10">
               {contactDetails}
               {socialLinks}
             </div>
 
-            <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-5">
+            <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="scroll-items space-y-5">
               <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
                 <label htmlFor="website">Leave this field empty</label>
                 <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />

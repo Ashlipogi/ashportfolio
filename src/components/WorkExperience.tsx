@@ -111,7 +111,7 @@ const WorkExperience = () => {
       className={`content-section work-experience-section transition-all duration-700 ease-out ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="site-container">
-        <header className="mb-10 text-center md:mb-12">
+        <header className="scroll-items mb-10 text-center md:mb-12">
           <p className="striped-label mb-3 justify-center text-gray-300">Experience</p>
           <h2 id="work-experience-heading" className="section-headline text-white">
             Where I've <span>Worked</span>
@@ -122,7 +122,7 @@ const WorkExperience = () => {
         </header>
 
         {sortedEmployment.length > 0 ? (
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.3fr)_minmax(0,0.7fr)] lg:gap-12">
+          <div className="scroll-items grid gap-8 lg:grid-cols-[minmax(0,0.3fr)_minmax(0,0.7fr)] lg:gap-12">
             <div
               ref={selectorRef}
               className={`employment-selector flex lg:sticky lg:top-28 lg:self-start ${isCompact ? 'gap-2 overflow-x-auto pb-3' : 'flex-col'}`}
