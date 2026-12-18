@@ -1,9 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ArrowLeft, ArrowRight } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, ArrowUpRight, Images, Check, Plus } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { projectRecords, selfLearningWebsites } from '../data/projects';
+const pageSize = 3;
+const projects = [
+  ...projectRecords,
+  ...selfLearningWebsites.map(site => ({ ...site, category: 'Self Learning' as const })),
+];
+const labels = { 'Client Project': 'Client Work', 'Academic Project': 'Academic', 'Self Learning': 'Self Learning' };
+const filters = ['All', ...Object.values(labels)].map(label => ({
+  label,
+  items: projects.filter(project => label === 'All' || labels[project.category] === label),
+}));
+
 const SelectedProjects = () => {
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
@@ -344,9 +355,7 @@ const SelectedProjects = () => {
     }
   ];
 
-  const majorProjectCards = projectRecords.filter(project => project.category !== 'Self Learning');
-  const selfLearningProjects = projectRecords.filter(project => project.category === 'Self Learning');
-  const selfLearningItemCount = selfLearningProjects.length + selfLearningWebsites.length;
+  const [limit, setLimit] = useState(pageSize);
 
   const getProjectCategories = (projectId: number) => {
     const project = projectRecords.find(record => record.projectId === projectId);
@@ -403,201 +412,94 @@ const SelectedProjects = () => {
     };
   }, [showProjectModal]);
 
-  const renderMajorProjectCard = (project: typeof projectRecords[number], showCategory = true) => {
-    const projectCategories = getProjectCategories(project.projectId);
-    const featuredImage = projectCategories[0]?.images[0];
+  const renderCard = (project: typeof projects[number]) => {
+    const website = 'url' in project;
+    const image = website ? project.image : getProjectCategories(project.projectId)[0]?.images[0]?.src;
+    const preview = (
+      <>
+        <img src={image} alt="" loading="lazy" decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.03]" />
+        <span className="button-label absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/90 px-3.5 py-2 text-zinc-50 shadow-md backdrop-blur-sm transition-colors group-hover:bg-zinc-950">
+          {website ? <ArrowUpRight aria-hidden size={16} /> : <Images aria-hidden size={16} />}
+          {website ? 'Visit Site' : 'View Gallery'}
+          <span className="sr-only"> for {project.title}{website && ' (opens in a new tab)'}</span>
+        </span>
+      </>
+    );
+    const frame = 'group relative block aspect-video w-full overflow-hidden rounded-2xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
 
     return (
-      <SpotlightCard key={project.projectId} className="site-card group relative p-0">
-        {featuredImage && (
-          <button
-            type="button"
-            aria-label={`View ${project.title} project gallery, starting with ${featuredImage.title}`}
-            className="group/image relative block h-56 w-full overflow-hidden rounded-t-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-            onClick={() => openProjectModal(project.projectId)}
-          >
-            <img
-              src={featuredImage.src}
-              alt={featuredImage.title}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/image:scale-105"
-            />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100">
-              <span className="font-medium text-white">{featuredImage.title}</span>
-            </div>
+      <article key={project.title} className="flex min-w-0 flex-col text-white">
+        {website ? (
+          <a className={frame} href={project.url} target="_blank" rel="noopener noreferrer">
+            {preview}
+          </a>
+        ) : (
+          <button className={frame} type="button" aria-haspopup="dialog"
+            onClick={() => openProjectModal(project.projectId)}>
+            {preview}
           </button>
         )}
-
-        <div className="p-6">
-          <div className="mb-4">
-            {showCategory && (
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">{project.category}</p>
-            )}
-            <h3 className="mb-1 text-xl font-bold text-white">{project.title}</h3>
-            <p className="text-sm font-medium text-gray-300">{project.company ?? project.subtitle}</p>
-          </div>
-
-          <p className="mb-4 line-clamp-3 text-sm text-gray-300">{project.description}</p>
-
-          <div className="mb-4">
-            <h4 className="mb-2 text-sm font-medium text-white">Highlights:</h4>
-            <ul className="space-y-1">
-              {project.achievements.slice(0, 3).map((achievement, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs text-gray-400">
-                  <div className="achievement-bullet mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white" />
-                  <span>{achievement.length > 80 ? `${achievement.substring(0, 80)}...` : achievement}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mb-6 flex flex-wrap gap-2">
-            {project.technologies.slice(0, 5).map((tech, i) => (
-              <span key={i} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300">
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 5 && (
-              <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300">
-                +{project.technologies.length - 5}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between border-t border-white/10 pt-2">
-            {project.period ? <span className="text-xs text-gray-400">{project.period}</span> : <span />}
-            {featuredImage && (
-              <button
-                onClick={() => openProjectModal(project.projectId)}
-                className="site-button site-button-primary"
-              >
-                <span>Explore</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            )}
-          </div>
+        <div className="mt-4 flex flex-wrap justify-between gap-2 text-xs text-gray-400">
+          <span>{labels[project.category]}</span>
+          <span className="tabular-nums">{website ? `Added ${project.portfolioYear}` : project.period}</span>
         </div>
-      </SpotlightCard>
+        <h3 className="mt-1.5 text-xl font-semibold leading-7 tracking-tight">{project.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-400">{project.summary}</p>
+        <ul className="space-y-1 py-3 text-sm text-gray-300">
+          {project.cardHighlights.map(item => (
+            <li key={item} className="flex items-start gap-2">
+              <Check aria-hidden className="mt-1 h-3.5 w-3.5 shrink-0 text-gray-400" />{item}
+            </li>
+          ))}
+        </ul>
+        <ul aria-label="Tech stack" className="mt-auto flex flex-wrap gap-1.5">
+          {project.technologies.map(tech => (
+            <li key={tech} className="rounded-md bg-zinc-500/10 px-2 py-1 text-xs text-gray-300">
+              {tech}
+            </li>
+          ))}
+        </ul>
+      </article>
     );
   };
 
-  // --- Render ---
   return (
     <>
-    <section
-      aria-labelledby="selected-projects-heading"
-      ref={projectsRef}
-      className={`content-section transition-all duration-700 ease-in-out ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
-    >
+      <section aria-labelledby="selected-projects-heading" ref={projectsRef}
+        className={`content-section transition-all duration-700 ease-in-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <div className="site-container">
-          <div className="text-center mb-10 md:mb-12">
-            <p className="mx-auto mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-              Portfolio Showcase
-            </p>
-            <h2 id="selected-projects-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-              Selected Projects
+          <div className="mb-7 text-center">
+            <p className="striped-label mb-3 justify-center text-gray-300">Projects</p>
+            <h2 id="selected-projects-heading" className="section-headline text-white">
+              Selected <span>Work</span>
             </h2>
-            <p className="text-gray-400 max-w-2xl mt-4 mx-auto text-sm md:text-base">
-              A collection of professional projects, personal applications, and technical explorations.
-            </p>
           </div>
-
-          <Tabs defaultValue="major" className="w-full">
-            <TabsList
-              className="selected-projects-tabs mx-auto grid h-12 w-full max-w-xl grid-cols-2 rounded-md border border-white/10 bg-white/5 p-1"
-              aria-label="Selected projects"
-            >
-              <TabsTrigger
-                value="major"
-                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
-              >
-                Major Projects
-              </TabsTrigger>
-              <TabsTrigger
-                value="self-learning"
-                className="w-full rounded-md px-4 py-2 text-sm text-gray-400 transition-colors hover:text-white focus-visible:ring-white/70 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:shadow-sm"
-              >
-                Self Learning
-              </TabsTrigger>
+          <Tabs defaultValue="All" onValueChange={() => setLimit(pageSize)}>
+            <TabsList aria-label="Filter projects" className="selected-projects-tabs flex h-auto flex-wrap justify-center gap-1 bg-transparent p-0">
+              {filters.map(({ label, items }) => (
+                <TabsTrigger key={label} value={label}
+                  className="button-label rounded-full px-2 py-2 text-gray-400 transition-colors hover:text-white data-[state=active]:bg-white data-[state=active]:text-black sm:px-5 sm:py-2.5">
+                  {label}<sup className="ml-1 opacity-70">{items.length}</sup>
+                </TabsTrigger>
+              ))}
             </TabsList>
-
-            <TabsContent value="major" className="mt-8">
-              <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                majorProjectCards.length === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2 lg:grid-cols-3'
-              }`}>
-                {majorProjectCards.map(project => renderMajorProjectCard(project))}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="self-learning" className="mt-8">
-              <div className={`grid grid-cols-1 gap-6 md:gap-8 ${
-                selfLearningItemCount === 1 ? 'md:mx-auto md:max-w-2xl' : 'md:grid-cols-2 lg:grid-cols-3'
-              }`}>
-                {selfLearningProjects.map(project => renderMajorProjectCard(project, false))}
-                {selfLearningWebsites.map(website => (
-                  <SpotlightCard key={website.title} className="site-card group relative p-0">
-                    <a
-                      href={website.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${website.title} (opens in a new tab)`}
-                      className="group/image relative block h-56 w-full overflow-hidden rounded-t-xl"
-                    >
-                      <img
-                        src={website.image}
-                        alt={`${website.title} homepage`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/image:scale-105"
-                      />
-                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100">
-                        <span className="font-medium text-white">Visit {website.title}</span>
-                      </div>
-                    </a>
-                    <div className="p-6">
-                      <div className="mb-4">
-                        <h3 className="mb-1 text-xl font-bold text-white">{website.title}</h3>
-                        <p className="text-sm font-medium text-gray-300">{website.subtitle}</p>
-                      </div>
-                      <p className="mb-4 text-sm text-gray-300">{website.description}</p>
-                      <ul className="mb-6 space-y-1">
-                        {website.highlights.map(highlight => (
-                          <li key={highlight} className="flex items-start gap-2 text-xs text-gray-400">
-                            <div className="achievement-bullet mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white" />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap gap-2">
-                          {website.technologies.map(technology => (
-                            <span
-                              key={technology}
-                              className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300"
-                            >
-                              {technology}
-                            </span>
-                          ))}
-                        </div>
-                        <a
-                          href={website.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="site-button site-button-primary"
-                        >
-                          Visit Live Site
-                        </a>
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                ))}
-              </div>
-            </TabsContent>
+            {filters.map(({ label, items }) => (
+              <TabsContent key={label} value={label} className="mt-9">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.slice(0, limit).map(renderCard)}
+                </div>
+                <p role="status" className="sr-only">Showing {Math.min(limit, items.length)} of {items.length} projects</p>
+                {limit < items.length && (
+                  <div className="mt-9 flex justify-center">
+                    <button type="button" onClick={() => setLimit(count => count + pageSize)}
+                      className="button-label flex items-center gap-2 rounded-full border border-current px-5 py-2.5 text-white transition-colors hover:bg-zinc-500/15">
+                      <Plus aria-hidden className="h-4 w-4" /> Load More
+                    </button>
+                  </div>
+                )}
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </section>
@@ -657,8 +559,8 @@ const SelectedProjects = () => {
 
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
               {/* Image Viewer */}
-              <div className="modal-dark-surface flex min-h-0 min-w-0 flex-1 flex-col bg-black">
-                <div className="relative flex min-h-[40vh] flex-1 items-center justify-center p-0 lg:min-h-0">
+              <div className="modal-dark-surface flex min-w-0 flex-none flex-col bg-black lg:min-h-0 lg:flex-1">
+                <div className="relative flex h-[40dvh] flex-none items-center justify-center lg:h-auto lg:min-h-0 lg:flex-1">
                   {(() => {
                     const allImages = getAllImages();
                     const currentImage = allImages[selectedImageIndex];
@@ -699,7 +601,7 @@ const SelectedProjects = () => {
                   const currentImage = getAllImages()[selectedImageIndex];
                   if (!currentImage) return null;
                   return (
-                    <div className="modal-dark-surface border-t border-white/10 bg-white/[0.03] px-4 py-4 lg:px-6">
+                    <div className="modal-dark-surface shrink-0 border-t border-white/10 bg-white/[0.03] px-4 py-4 lg:px-6">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-semibold text-white">{currentImage.title}</h4>
                         <span className="text-xs text-gray-400">{currentImage.category}</span>
@@ -713,7 +615,7 @@ const SelectedProjects = () => {
               </div>
 
               {/* Sidebar with categories and thumbnails */}
-              <div className="max-h-[40vh] w-full overflow-y-auto bg-white/10 p-4 lg:max-h-none lg:w-80 lg:p-6">
+              <div className="max-h-[40dvh] w-full shrink-0 overflow-y-auto bg-white/10 p-4 lg:max-h-none lg:w-80 lg:p-6">
                 <div className="space-y-6">
                   {selectedProjectCategories.map((category, categoryIndex) => (
                     <div key={categoryIndex}>
@@ -742,7 +644,7 @@ const SelectedProjects = () => {
                                 className="w-full h-16 object-cover"
                               />
                               <div className="modal-dark-surface absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                <span className="text-xs text-white text-center px-1">{image.title}</span>
+                                <span className="button-label text-white text-center px-1">{image.title}</span>
                               </div>
                             </button>
                           );

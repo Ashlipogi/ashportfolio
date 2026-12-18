@@ -203,11 +203,9 @@ const socialLinks = (
 
           <div className="space-y-8 pt-1">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
-                <span className="text-gray-300">Get in touch</span>
-              </div>
-              <h2 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
-                Ready to start a conversation?
+              <p className="striped-label mb-3 text-gray-300">Get in touch</p>
+              <h2 className="section-headline text-white">
+                Ready to start a <span>conversation?</span>
               </h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-gray-400">
                 Have a project in mind or want to collaborate? I'd love to hear from you!

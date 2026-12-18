@@ -103,7 +103,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
 
           {/* Desktop Navigation */}
-          <div className="hidden min-[960px]:flex items-center space-x-6 min-[1200px]:space-x-8">
+          <div className="hidden min-[960px]:flex items-center gap-2 min-[1100px]:gap-5 min-[1200px]:gap-8">
 {navItems.map((item) => {
   const isActive = activeSection === item.id;
   const isContact = item.id === 'contact';
@@ -114,7 +114,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
       onClick={() => scrollToSection(item.id)}
       aria-current={isActive ? 'location' : undefined}
       data-active={isActive}
-      className={`relative text-sm font-medium transition-colors duration-200 ${
+      className={`button-label whitespace-nowrap relative transition-colors duration-200 ${
         isContact
           ? `site-button site-button-primary h-10 px-4 ${isActive ? 'nav-contact-active' : ''}`
           : `px-3 py-2 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'}`
@@ -158,7 +158,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
                 onClick={() => scrollToSection(item.id)}
                 aria-current={activeSection === item.id ? 'location' : undefined}
                 data-active={activeSection === item.id}
-                className={`block w-full text-left px-3 py-2 text-sm font-medium transition-colors duration-300 ${
+                className={`button-label whitespace-nowrap block w-full text-left px-3 py-2 transition-colors duration-300 ${
                   activeSection === item.id
                     ? 'text-white bg-white/10'
                     : 'text-gray-300 hover:text-white hover:bg-white/5'

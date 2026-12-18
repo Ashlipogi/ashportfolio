@@ -3,6 +3,115 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk/space-grotesk-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Orbitron;
+  src: url('/fonts/orbitron/orbitron-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.about-intro {
+  container-type: inline-size;
+}
+
+@layer components {
+  .striped-label {
+    @apply flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em];
+  }
+}
+
+.striped-label::before {
+  flex-shrink: 0;
+  content: "";
+  width: 30px;
+  height: 13px;
+  background: repeating-linear-gradient(115deg, currentColor 0 3px, transparent 3px 6px);
+}
+
+.section-headline {
+  font: 700 min(8vw, 2.5rem)/1.22 Orbitron, sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@media (min-width: 960px) {
+  .section-headline {
+    font-size: min(3.4vw, 2.5rem);
+  }
+}
+
+.about-headline {
+  font: 700 min(5.4cqw, 2.5rem)/1.23 Orbitron, sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.hero-section .hero-intro-text {
+  color: #fff;
+}
+
+.hero-role,
+.hero-name {
+  font: 700 min(8vw, 2.1rem)/1.2 Orbitron, sans-serif;
+  min-height: 2.4em;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.hero-role {
+  font-size: min(6.5vw, 1.65rem);
+}
+
+@media (min-width: 960px) {
+  .hero-role {
+    font-size: min(3.2vw, 2.25rem);
+  }
+
+  .hero-name {
+    font-size: min(4vw, 3rem);
+  }
+}
+
+.hero-role .outlined-role,
+.hero-name .outlined-name,
+.section-headline span,
+.about-headline span {
+  white-space: nowrap;
+  -webkit-text-stroke: 0.035em currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+@container (max-width: 510px) {
+  .about-headline {
+    font-size: 7cqw;
+  }
+
+  .about-break {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-headline span {
+    background: linear-gradient(110deg, transparent 40%, currentColor 50%, transparent 60%) 100% 0 / 300% 100%;
+    background-clip: text;
+    animation: about-shine 1.6s ease-out 0.6s both;
+  }
+
+  @keyframes about-shine {
+    to { background-position: 0 0; }
+  }
+}
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */
@@ -119,7 +228,7 @@ All colors MUST be HSL.
   }
 
   .site-button {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-50;
   }
 
   .site-button-primary {
@@ -342,6 +451,12 @@ img {
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
+}
+
+/* Keep the animated alpha mask, but turn even the darkest pixels white. */
+.light-theme .hero-aurora {
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
 }
 
 .hero-section-gradient {
@@ -1126,4 +1241,19 @@ nav .nav-contact-active {
 .circular-gallery-container {
   user-select: none;
   -webkit-user-select: none;
+}
+
+.button-label,
+.site-button,
+.spotify-open-link {
+  font: 600 0.8125rem/1.5 'Space Grotesk', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .selected-projects-tabs .button-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
 }

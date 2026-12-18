@@ -123,11 +123,9 @@ const Skills = ({ lightsOn }: SkillsProps) => {
       <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-8 min-[960px]:grid-cols-2 min-[960px]:gap-12">
           <div className="text-left">
-            <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-              My Toolkit
-            </p>
-            <h2 className="text-4xl font-bold text-white md:text-5xl">
-              Skills, Tools &amp; Technologies
+            <p className="striped-label mb-3 text-gray-300">Skills</p>
+            <h2 className="section-headline text-white">
+              Tools &amp; <span>Technologies</span>
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-base">
               Here are the technologies and tools I work with to bring ideas to life.
@@ -161,7 +159,7 @@ const Skills = ({ lightsOn }: SkillsProps) => {
                         }`}
                       >
                         <CategoryIcon aria-hidden="true" size={16} strokeWidth={1.8} className="shrink-0 text-gray-400 transition-colors group-hover:text-current" />
-                        <span className="min-w-0 flex-1 font-medium">{category.title}</span>
+                        <span className="button-label min-w-0 flex-1">{category.title}</span>
                         <span className="text-xs tabular-nums text-gray-400">
                           {categorySkills.length}
                           <span className="sr-only"> technologies</span>

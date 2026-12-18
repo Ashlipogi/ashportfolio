@@ -7,6 +7,8 @@ export interface ProjectRecord {
   subtitle?: string;
   company?: string;
   category: ProjectCategory;
+  summary: string;
+  cardHighlights: string[];
   description: string;
   achievements: string[];
   technologies: string[];
@@ -16,7 +18,10 @@ export interface ProjectRecord {
 
 export interface SelfLearningWebsite {
   title: string;
+  portfolioYear: string;
   subtitle: string;
+  summary: string;
+  cardHighlights: string[];
   description: string;
   highlights: string[];
   image: string;
@@ -29,7 +34,10 @@ export const projectRecords: ProjectRecord[] = [
     projectId: 3,
     title: 'SDA Management System',
     company: 'AIA Philippines',
+    period: '2024',
     category: 'Client Project',
+    summary: 'I helped develop and maintain a portal for AIA Philippines where staff can manage member profiles, publish agency news, and share upcoming events.',
+    cardHighlights: ['Built dynamic pages with PHP', 'Tested and debugged Laravel features'],
     description: 'Assisted in developing and maintaining the company website, improving user experience and functionality.',
     achievements: [
       'Worked with HTML, CSS, JavaScript, and PHP to build dynamic web pages',
@@ -43,7 +51,10 @@ export const projectRecords: ProjectRecord[] = [
     projectId: 4,
     title: 'Purchase Order Management System (POMS)',
     company: 'T-Mobelli Kitchens & Closets Inc.',
+    period: '2024',
     category: 'Client Project',
+    summary: 'I built a purchasing system for T-Mobelli that brings supplier records, inventory, and purchase orders together so staff can check costs before placing an order.',
+    cardHighlights: ['Tracked stock and product costs', 'Simplified data entry for employees'],
     description: 'Developed an automated system to streamline product management, including inventory, costing, and purchase order systems.',
     achievements: [
       'Implemented the system using native PHP and SQL, with XAMPP for local development',
@@ -59,6 +70,8 @@ export const projectRecords: ProjectRecord[] = [
     subtitle: 'Item Inventory, Transfer & Returns Management',
     category: 'Academic Project',
     period: '2024 - 2025',
+    summary: 'For my capstone, I built a system that lets staff follow an item from inventory through transfers and returns, with printable records for each transfer.',
+    cardHighlights: ['Added role-based access and approvals', 'Tracked item condition on return'],
     description: 'A comprehensive management system that integrates three core modules: Item Inventory Management, Item Transfer System, and Returned Items Management. This project demonstrates full-stack development capabilities using React, Inertia.js, and modern web technologies.',
     achievements: [
       'Developed integrated dashboard with real-time statistics and analytics',
@@ -77,6 +90,8 @@ export const projectRecords: ProjectRecord[] = [
     subtitle: 'Inventory, Sales & Stock Control Platform',
     category: 'Self Learning',
     period: '2024 - 2025',
+    summary: 'I built a dashboard that connects daily sales with incoming and outgoing stock so users can see how each transaction affects inventory value and profit.',
+    cardHighlights: ['Flags low-stock items', 'Shows revenue and profit by sale'],
     description: 'An inventory and sales platform for managing item costs, selling prices, stock levels, and day-to-day transactions. Its dashboard highlights inventory value, profit, low-stock items, sales, and pull-in/pull-out activity, with dedicated workflows for each operation.',
     achievements: [
       'Built a dashboard for inventory value, selling value, profit, low-stock alerts, and recent activity',
@@ -93,7 +108,10 @@ export const projectRecords: ProjectRecord[] = [
 export const selfLearningWebsites: SelfLearningWebsite[] = [
   {
     title: 'Maryland Tavern Website',
+    portfolioYear: '2026',
     subtitle: 'Figma-to-Code • Responsive Astro Site',
+    summary: 'I turned a Figma design into a five-page Astro website where visitors can browse the menu, check upcoming events, and find activities for kids.',
+    cardHighlights: ['Created menu and events pages', 'Adapted navigation for mobile screens'],
     description: 'Translated a Figma design into a responsive, multi-page Astro website for Maryland Tavern, carrying the visual layouts into reusable site components.',
     highlights: [
       'Built pages for Home, Menu, What’s On, Kids Corner, and Contact',
@@ -101,12 +119,15 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
       'Structured the site with reusable Astro layouts and page components',
     ],
     image: '/imgs/maryland-astro-practice.webp',
-    url: 'https://maryland-astro-practice-oq8d88ut1.vercel.app/',
+    url: 'https://maryland-astro-practice.vercel.app/',
     technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
   },
   {
     title: 'Salt & Sand Website',
+    portfolioYear: '2026',
     subtitle: 'Figma-to-Code • Responsive Astro Site',
+    summary: 'I built a website for Salt & Sand that pairs property care services with photos of the work and gives visitors a contact form for inquiries.',
+    cardHighlights: ['Optimized photos for each screen size', 'Built a testimonial carousel'],
     description: 'Built a five-page property care website from a Figma design, with responsive photo layouts, service listings, and a contact form.',
     highlights: [
       'Created reusable Astro components for page banners, navigation, and testimonials',
@@ -119,7 +140,10 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
   },
   {
     title: 'Reusable Astro Portfolio',
+    portfolioYear: '2026',
     subtitle: 'Astro Portfolio Template • Responsive Design',
+    summary: 'I created an Astro portfolio template that developers can personalize with their own experience, projects, and certificates. The demo uses sample profile content.',
+    cardHighlights: ['Built reusable project sections', 'Added responsive navigation'],
     description: 'Explored a reusable Astro portfolio layout with sections for a profile, experience, projects, certificates, and contact information. The live demo uses placeholder profile content.',
     highlights: [
       'Organized content into reusable portfolio sections',

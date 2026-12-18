@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Award, BookOpen } from 'lucide-react';
+import { Award, BookOpen, Plus } from 'lucide-react';
 import CertificationCard from './CertificationCard';
 import { useIsMobile } from '../hooks/use-mobile';
 import SpotlightCard from './SpotlightCard';
@@ -46,6 +46,7 @@ const About = () => {
     
   ];
 
+  const [certificateCount, setCertificateCount] = useState(3);
   const certifications = [
     {
       title: 'HTML Essentials',
@@ -92,7 +93,7 @@ const About = () => {
       link: 'https://www.credly.com/badges/c6689405-2f10-4bb3-aeed-1a2cbf016d66',
     },
     {
-      title: 'Claude Claude Code 101',
+      title: 'Claude Code 101',
       organization: 'Claude Academy',
       period: 'December 15, 2026',
       type: 'AI Certification',
@@ -137,29 +138,32 @@ const About = () => {
     >
       <div className="site-container">
         <div className="grid min-[960px]:grid-cols-2 gap-8 min-[960px]:gap-12 items-center mb-12 md:mb-16">
-          <div className="space-y-4 md:space-y-6">
-            <div>
-              <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-                Get to know me
-              </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-                About Me
-              </h2>
-            </div>
-
-            <p
-              className="text-sm md:text-base text-gray-400 leading-relaxed"
-            >
-              I am a motivated and detail-oriented IT professional with experience in web development and WordPress website customization. I have hands-on experience using WordPress and YOOtheme Builder to create responsive and user-friendly websites, along with skills in HTML, CSS, and modern development tools. I am a fast learner, adaptable, and committed to problem-solving, continuous learning, and delivering quality work. I aim to contribute my technical skills and creativity to a team while continuing to grow professionally in the IT industry.
+          <div className="about-intro min-w-0 space-y-5 md:space-y-6">
+            <p className="striped-label text-gray-300">
+              About Me
             </p>
-
-            <div className="flex flex-wrap gap-3 md:gap-4">
-              {['Problem Solver', 'Fast Learner', 'Team Player'].map((skill, index) => (
-                <SpotlightCard 
-                  key={skill}
-                  className="px-3 md:px-4 py-1.5 md:py-2 bg-gradient-to-r from-white/10 to-white/5 border border-white/20 rounded-full hover:from-white/20 hover:to-white/10 hover:border-white/40 transition-all duration-300"
-                >
-                  <span className="text-white text-sm md:text-base">{skill}</span>
+            <h2 className="about-headline text-white">
+              I build websites that <br className="about-break" />
+              feel right on <span>every screen.</span>
+            </h2>
+            <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-gray-300">
+              <p>
+                I am a motivated and detail-oriented IT professional with experience in{' '}
+                <strong className="text-white">web development</strong> and WordPress website customization.
+                I have hands-on experience using <strong className="text-white">WordPress</strong> and{' '}
+                <strong className="text-white">YOOtheme Builder</strong> to create responsive and user-friendly websites,
+                along with skills in <strong className="text-white">HTML, CSS</strong>, and modern development tools.
+              </p>
+              <p>
+                I am a fast learner, adaptable, and committed to <strong className="text-white">problem-solving</strong>,{' '}
+                <strong className="text-white">continuous learning</strong>, and delivering quality work.
+                I aim to contribute my technical skills and creativity to a team while continuing to grow professionally in the IT industry.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              {['Problem Solver', 'Fast Learner', 'Team Player'].map(skill => (
+                <SpotlightCard key={skill} className="rounded border border-white/20 bg-white/5 px-2.5 py-2 sm:px-4">
+                  <span className="block font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-white sm:text-xs">{skill}</span>
                 </SpotlightCard>
               ))}
             </div>
@@ -184,96 +188,28 @@ const About = () => {
 
         <Education />
 
-        {/* Certifications Section */}
-{/* Certifications Section */}
-<div className="mt-16 md:mt-20">
-  <div className="text-center mb-8 md:mb-12">
-    <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-      Continuous Learning
-    </p>
-    <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-white">
-      Certifications & Training
-    </h3>
-    <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
-      Professional certifications and specialized training that demonstrate my commitment to continuous learning and technical excellence.
-    </p>
-  </div>
-
-  {/* Modified grid to match Work Experience style */}
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-    {certifications.map((cert, index) => (
-      <SpotlightCard
-        key={index}
-        className="site-card group relative p-0"
-      >
-        {/* Certification Image */}
-        {cert.image && (
-          <div className="h-48 w-full overflow-hidden rounded-t-xl">
-            <img
-              src={cert.image}
-              alt={cert.title}
-              width={cert.imageWidth}
-              height={cert.imageHeight}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
+        <section className="mt-16 md:mt-20" aria-labelledby="certifications-heading">
+          <div className="mb-9 text-center">
+            <p className="striped-label mb-3 justify-center text-gray-300">Continuous Learning</p>
+            <h3 id="certifications-heading" className="section-headline text-white">
+              Certifications <span>&amp; Training</span>
+            </h3>
           </div>
-        )}
-
-        <div className="p-6">
-          {/* Title and Organization */}
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-white mb-1">{cert.title}</h3>
-            <p className="text-gray-300 font-medium">{cert.organization}</p>
-          </div>
-
-          {/* Type and Duration */}
-          <div className="flex items-center gap-2 text-sm text-gray-400 mb-3">
-            <cert.icon className="w-4 h-4" />
-            <span>{cert.type}</span>
-            {cert.duration && <span>• {cert.duration}</span>}
-            
-          </div>
-
-          {/* Skills/Topics Covered - Using type as fallback */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {[cert.type, cert.extra].filter(Boolean).map((skill, i) => (
-              <span 
-                key={i} 
-                className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300"
-              >
-                {skill}
-              </span>
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {certifications.slice(0, certificateCount).map(cert => (
+              <CertificationCard key={cert.title} {...cert} />
             ))}
           </div>
-
-
-          {/* Bottom section with period and button */}
-          <div className="flex items-center justify-between pt-2 border-t border-white/10">
-            <span className="text-xs text-gray-400">
-              {cert.period}
-            </span>
-            {cert.link && (
-              <a
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-button site-button-primary"
-              >
-                <span>View</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
-            )}
-          </div>
-        </div>
-      </SpotlightCard>
-    ))}
-  </div>
-
-</div>
+          {certificateCount < certifications.length && (
+            <div className="mt-9 flex justify-center">
+              <button type="button" onClick={() => setCertificateCount(count => count + 3)}
+                aria-label="Load More certifications"
+                className="button-label flex items-center gap-2 rounded-full border border-current px-5 py-2.5 text-white transition-colors hover:bg-zinc-500/15">
+                <Plus aria-hidden size={16} /> Load More
+              </button>
+            </div>
+          )}
+        </section>
       </div>
     </section>
   );

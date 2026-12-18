@@ -11,7 +11,7 @@ interface HeroProps {
 
 const Hero = ({ lightsOn }: HeroProps) => {
   const [nameText, setNameText] = useState('John Ashley\nVillanueva');
-  const [text, setText] = useState('Web Developer');
+  const [text, setText] = useState('Web\nDeveloper');
   const heroRef = useRef<HTMLElement>(null);
   const heroInViewRef = useRef(false);
   const [visible, setVisible] = useState(false);
@@ -70,9 +70,9 @@ useEffect(() => {
 
 useEffect(() => {
 const titles = [
-  "Web Developer",
-  "WordPress Developer",
-  "Front-End Developer",
+  "Web\nDeveloper",
+  "WordPress\nDeveloper",
+  "Front-End\nDeveloper",
   "YOOtheme Pro\nSpecialist"
 ];
 
@@ -143,6 +143,30 @@ const scrollToSection = (sectionId: string) => {
   }
 };
 
+  const [specialty, role] = text.split('\n');
+  const workLabel = (
+    <p className="hero-intro-text striped-label relative z-10 text-gray-300 max-[359px]:text-[0.65rem]">
+      Currently working at Getmilk
+    </p>
+  );
+
+  const roleHeading = (
+    <div className="hero-role text-white">
+      {specialty}
+      {role !== undefined && <><br /><span className="outlined-role">{role}</span></>}
+      <span aria-hidden className="animate-cursor-blink">|</span>
+    </div>
+  );
+
+  const [firstName, lastName] = nameText.split('\n');
+  const nameHeading = (
+    <h1 className="hero-name text-white" aria-label="John Ashley Villanueva">
+      {firstName}
+      {lastName !== undefined && <><br /><span className="outlined-name">{lastName}</span></>}
+      <span aria-hidden className="animate-cursor-blink">|</span>
+    </h1>
+  );
+
   return (
 <section
 
@@ -150,7 +174,7 @@ const scrollToSection = (sectionId: string) => {
   ref={heroRef}
   className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden"
 >
-<div className="absolute inset-0 w-full h-full z-0">
+<div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0 z-0">
   {auroraReady && (
     <Suspense fallback={null}>
       <Aurora
@@ -184,24 +208,18 @@ const scrollToSection = (sectionId: string) => {
   <div className="absolute left-[var(--site-gutter)] bottom-28 z-20 max-w-md">
             <div className={`text-left space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : '-translate-x-4'}`}>
 
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
-                {/* CHANGED: blue dot + new badge text */}
-                <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
-                <span className="text-gray-300">Currently working at Getmilk</span>
-              </div>
+              {workLabel}
               
               <div>
-                <p className="text-lg text-gray-400 mb-1">Hey there! I'm</p>
-              <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight min-h-[3.5rem] whitespace-pre-line">
-                <span>{nameText}</span>
-                <span className="animate-cursor-blink">|</span>
-              </h1>
+                <p className="hero-intro-text text-lg text-gray-400 mb-1">Hey there! I'm</p>
+              {nameHeading}
 
               </div>
               
               {/* CHANGED: new tagline */}
               <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-                Building responsive, client-focused websites with WordPress, YOOtheme Pro, and clean code.
+                Building responsive, client-focused websites with <strong className="text-white">WordPress</strong>,{' '}
+                <strong className="text-white">YOOtheme Pro</strong>, and clean code.
               </p>
             </div>
           </div>
@@ -246,14 +264,11 @@ const scrollToSection = (sectionId: string) => {
             <div className={`text-right space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : 'translate-x-4'}`}>
 
               <div className="space-y-1">
-                <div className="text-2xl md:text-4xl text-white font-bold min-h-[3.5rem] leading-tight whitespace-pre-line">
-                  <span>{text}</span>
-                  <span className="animate-cursor-blink">|</span>
-                </div>
+                {roleHeading}
                 {/* CHANGED: new description */}
                 <div className="space-y-1 text-sm text-gray-400">
-                  <p>Web Developer at Getmilk</p>
-                  <p>BS in Information Technology</p>
+                  <p>Web Developer at <strong className="text-white">Getmilk</strong></p>
+                  <p>BS in <strong className="text-white">Information Technology</strong></p>
                 </div>
               </div>
               
@@ -302,33 +317,23 @@ const scrollToSection = (sectionId: string) => {
         {/* Mobile Layout */}
         <div className="relative isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
           {/* Status Badge */}
-          <div className="relative z-10 inline-flex mb-0 items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
-            {/* CHANGED: blue dot + new badge text */}
-            <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
-            <span className="text-gray-300">Currently working at Getmilk</span>
-          </div>
+          {workLabel}
           
           {/* Name and Introduction */}
           <div className="relative z-10 space-y-1">
             <div>
-              <p className="text-sm text-gray-400 mb-1">Hey there! I'm</p>
-            <h1 className="text-2xl font-bold text-white leading-tight min-h-[2.5rem] whitespace-pre-line">
-              <span>{nameText}</span>
-              <span className="animate-cursor-blink">|</span>
-            </h1>
+              <p className="hero-intro-text text-sm text-gray-400 mb-1">Hey there! I'm</p>
+            {nameHeading}
 
             </div>
             
             {/* Animated Title */}
-            <div className="text-xl text-white font-bold min-h-[2.5rem] leading-tight whitespace-pre-line">
-              <span>{text}</span>
-              <span className="animate-cursor-blink">|</span>
-            </div>
+            {roleHeading}
             
             {/* CHANGED: new description */}
             <div className="space-y-1 px-4 text-sm text-gray-400">
-              <p>Web Developer at Getmilk</p>
-              <p>BS in Information Technology</p>
+              <p>Web Developer at <strong className="text-white">Getmilk</strong></p>
+              <p>BS in <strong className="text-white">Information Technology</strong></p>
             </div>
           </div>
           

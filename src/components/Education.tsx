@@ -75,11 +75,9 @@ const Education = () => {
       {chronologicalEducation.length > 0 ? (
         <div className="academic-journey-layout grid grid-cols-1 gap-y-6 max-[640px]:gap-y-4 min-[960px]:grid-cols-[2fr_3fr] min-[960px]:gap-x-16 min-[960px]:gap-y-0">
           <header className={`academic-journey-column academic-journey-intro order-1 min-[960px]:col-start-2 min-[960px]:row-start-1 ${entranceState}`}>
-            <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-              Academic Background
-            </p>
-            <h3 id="academic-journey-heading" className="text-3xl font-bold text-white md:text-4xl">
-              My Academic Journey
+            <p className="striped-label mb-3 text-gray-300">Academic Background</p>
+            <h3 id="academic-journey-heading" className="section-headline text-white">
+              My Academic <span>Journey</span>
             </h3>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-base">
               The educational foundation behind my professional growth.
@@ -136,7 +134,7 @@ const Education = () => {
                         <span className={`block text-base leading-snug transition-all duration-300 sm:text-lg ${isActive ? 'font-semibold' : 'font-medium'}`}>
                           {formatPeriod(entry.period)}
                         </span>
-                        <span className={`mt-1 block text-sm transition-colors duration-300 ${isActive ? 'font-semibold text-white' : 'font-normal text-gray-400 group-hover/timeline:text-gray-200'}`}>
+                        <span className={`button-label mt-1 block transition-colors duration-300 ${isActive ? 'text-white' : 'text-gray-400 group-hover/timeline:text-gray-200'}`}>
                           {entry.level}
                         </span>
                       </span>

@@ -112,11 +112,9 @@ const WorkExperience = () => {
     >
       <div className="site-container">
         <header className="mb-10 text-center md:mb-12">
-          <p className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-gray-300">
-            Professional Journey
-          </p>
-          <h2 id="work-experience-heading" className="text-3xl font-bold text-white md:text-4xl lg:text-5xl">
-            Work Experience
+          <p className="striped-label mb-3 justify-center text-gray-300">Experience</p>
+          <h2 id="work-experience-heading" className="section-headline text-white">
+            Where I've <span>Worked</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 md:text-base">
             The companies, experiences, and challenges that shaped my career.
@@ -177,7 +175,7 @@ const WorkExperience = () => {
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={`block whitespace-normal text-sm leading-snug ${isActive ? 'font-semibold' : 'font-medium'}`}>
+                        <span className="button-label block whitespace-normal">
                           {entry.company}
                         </span>
                         <span className="mt-1 block text-xs text-gray-400">{entry.dateRange}</span>

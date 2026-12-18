@@ -478,7 +478,7 @@ const ChatBot = ({ initiallyOpen = false }: { initiallyOpen?: boolean }) => {
                         variant="outline"
                         size="sm"
                         disabled={isLoading}
-                        className="h-auto min-h-9 w-full justify-start whitespace-normal break-words border-gray-200 bg-white px-3 py-2 text-left text-xs leading-snug transition-colors hover:border-gray-400 hover:bg-gray-100 hover:text-gray-900"
+                        className="button-label h-auto min-h-9 w-full justify-start whitespace-normal break-words border-gray-200 bg-white px-3 py-2 text-left transition-colors hover:border-gray-400 hover:bg-gray-100 hover:text-gray-900"
                       >
                         {question}
                       </Button>
