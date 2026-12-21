@@ -56,6 +56,24 @@ const Index = () => {
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section instanceof HTMLElement);
 
+    // Keep a shared link aligned while lazy sections above it replace their placeholders.
+    const anchor = sections.find(section => section.id === window.location.hash.slice(1));
+    let layoutObserver: ResizeObserver | undefined;
+    if (anchor) {
+      const align = () => anchor.scrollIntoView({ block: 'start' });
+      align();
+      let anchorScroll = window.scrollY;
+      layoutObserver = new ResizeObserver(() => {
+        if (window.scrollY !== anchorScroll) {
+          layoutObserver.disconnect();
+          return;
+        }
+        align();
+        anchorScroll = window.scrollY;
+      });
+      sections.slice(0, sections.indexOf(anchor)).forEach(section => layoutObserver.observe(section));
+    }
+
     const observer = new IntersectionObserver((entries) => {
       const visibleSections = entries.filter((entry) => entry.isIntersecting);
       if (visibleSections.length === 0) return;
@@ -78,7 +96,10 @@ const Index = () => {
     });
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      layoutObserver?.disconnect();
+    };
   }, []);
 
   return (
