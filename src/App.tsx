@@ -29,7 +29,8 @@ function DeferredSpotifyWidget() {
 
 function shouldPlayIntro() {
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-  return window.location.pathname === "/" && !window.location.hash && navigation?.type !== "back_forward"
+  return window.location.pathname === "/" && navigation?.type !== "back_forward"
+    && (!window.location.hash || navigation?.type === "reload")
     && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     && typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototype.showModal === "function"
     && typeof Element.prototype.animate === "function";

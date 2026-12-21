@@ -19,7 +19,7 @@ export default function PortfolioIntro({ lightsOn, onFinish }: IntroProps) {
     const target = document.querySelector<HTMLImageElement>('.nav-logo');
     const portrait = document.querySelector<HTMLImageElement>('.hero-portrait');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!target || !portrait || motion.matches || window.scrollY > 0) {
+    if (!target || !portrait || motion.matches) {
       onFinish();
       return;
     }

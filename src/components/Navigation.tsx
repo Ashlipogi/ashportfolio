@@ -42,6 +42,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights, onNavigate }: Nav
       });
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {

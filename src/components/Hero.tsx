@@ -97,7 +97,7 @@ const Hero = ({ lightsOn, onNavigate }: HeroProps) => {
 
   id="hero"
   ref={heroRef}
-  className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:min-h-0 max-[959px]:overflow-hidden"
+  className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden"
 >
 
   <div className="site-container relative z-20">
@@ -193,7 +193,7 @@ const Hero = ({ lightsOn, onNavigate }: HeroProps) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="hero-content relative z-10 isolate min-[960px]:hidden h-full flex flex-col items-center justify-end text-center space-y-3 pb-8">
+        <div className="hero-content relative z-10 isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
           {/* Status Badge */}
           {workLabel}
           
@@ -216,17 +216,17 @@ const Hero = ({ lightsOn, onNavigate }: HeroProps) => {
           </div>
           
           {/* Action Buttons */}
-          <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full">
+          <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full max-[640px]:flex-col">
             <button 
               onClick={() => onNavigate('projects')}
-              className="site-button site-button-primary h-11 px-3 shadow-lg shadow-black/20 max-[640px]:flex-1"
+              className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20 max-[640px]:w-full"
             >
               View My Work
             </button>
             <a
               href="/Villanueva, John Ashley D. CV2.pdf"
               download
-              className="site-button site-button-secondary h-11 px-3 max-[640px]:flex-1"
+              className="site-button site-button-secondary h-12 px-6 max-[640px]:w-full"
             >
               Download CV
             </a>

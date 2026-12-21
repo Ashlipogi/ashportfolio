@@ -21,6 +21,21 @@ const MemoizedSelectedProjects = memo(SelectedProjects);
 
 const NAV_SECTION_ACTIVATION_OFFSET = 120;
 const NAV_SECTION_IDS = ['hero', 'about', 'skills', 'experience', 'projects', 'contact'];
+const RELOAD_POSITION = 'ashdev-reload-position';
+
+function takeReloadPosition() {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  try {
+    const saved = sessionStorage.getItem(RELOAD_POSITION);
+    sessionStorage.removeItem(RELOAD_POSITION);
+    if (navigation?.type === 'reload' && saved) {
+      const { id, top } = JSON.parse(saved);
+      if (NAV_SECTION_IDS.includes(id) && Number.isFinite(top)) return { id, top };
+    }
+  } catch {
+    // Let the browser handle restoration if tab storage is unavailable.
+  }
+}
 
 const Index = ({ onIntroFinish }: { onIntroFinish?: () => void }) => {
   const navigate = useSectionNavigation();
@@ -59,8 +74,27 @@ const Index = ({ onIntroFinish }: { onIntroFinish?: () => void }) => {
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section instanceof HTMLElement);
 
-    const anchor = sections.find(section => section.id === window.location.hash.slice(1));
-    if (anchor) navigate(anchor.id, true);
+    // A pixel offset from the top of the document can point at the wrong lazy section.
+    const followHash = () => {
+      const anchor = sections.find(section => section.id === window.location.hash.slice(1));
+      if (anchor) navigate(anchor.id, true);
+    };
+    const saved = takeReloadPosition();
+    if (saved) navigate(saved.id, true, saved.top);
+    else followHash();
+    window.addEventListener('hashchange', followHash);
+
+    const storePosition = () => {
+      const current = sections.find(section => section.getBoundingClientRect().bottom > NAV_SECTION_ACTIVATION_OFFSET);
+      if (!current) return;
+      try {
+        const top = current.getBoundingClientRect().top;
+        sessionStorage.setItem(RELOAD_POSITION, JSON.stringify({ id: current.id, top }));
+      } catch {
+        // Storage may be disabled.
+      }
+    };
+    window.addEventListener('pagehide', storePosition);
 
     const observer = new IntersectionObserver((entries) => {
       const visibleSections = entries.filter((entry) => entry.isIntersecting);
@@ -84,7 +118,11 @@ const Index = ({ onIntroFinish }: { onIntroFinish?: () => void }) => {
     });
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('hashchange', followHash);
+      window.removeEventListener('pagehide', storePosition);
+    };
   }, [navigate]);
 
   return (

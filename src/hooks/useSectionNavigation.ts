@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from 'react';
 export function useSectionNavigation() {
   const cancel = useRef<() => void>();
 
-  const navigate = useCallback((id: string, instant = false) => {
+  const navigate = useCallback((id: string, instant = false, restoredTop?: number) => {
     const section = document.getElementById(id);
     if (!section) return;
     cancel.current?.();
@@ -11,7 +11,18 @@ export function useSectionNavigation() {
     const controller = new AbortController();
     let frame = 0;
     let timer = 0;
-    const align = () => section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const align = () => {
+      if (restoredTop === undefined) {
+        section.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
+      }
+      // Keep part of the placeholder in view so the section loads even after a deep scroll.
+      const rect = section.getBoundingClientRect();
+      const top = restoredTop + rect.height > 0 ? restoredTop : window.innerHeight / 2 - rect.height;
+      if (Math.abs(rect.top - top) >= 1) {
+        window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+      }
+    };
     const observer = new ResizeObserver(align);
     const stop = () => {
       controller.abort();
@@ -26,6 +37,12 @@ export function useSectionNavigation() {
 
     function settle() {
       align();
+      if (restoredTop !== undefined) {
+        observer.observe(section);
+        // A browser can restore its old pixel offset after the initial layout.
+        // Reconcile that scroll until the first user input or the end of loading.
+        window.addEventListener('scroll', align, { passive: true, signal: controller.signal });
+      }
       // Keep the destination aligned if an earlier lazy section finishes loading late.
       for (let prev = section.previousElementSibling; prev; prev = prev.previousElementSibling) {
         observer.observe(prev);
