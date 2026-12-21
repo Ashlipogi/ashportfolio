@@ -20,6 +20,7 @@ SKILLS
 - Tools: Git, GitHub, Node.js, Vercel, XAMPP, cPanel, FileZilla, Microsoft Office, Canva, AnyDesk.
 
 PROJECTS
+- Ashley built Fintrack, a personal finance app for tracking income, expenses, budgets, recurring bills, and installments. It uses Laravel, React, TypeScript, Inertia.js, PostgreSQL, and Tailwind CSS. Visitors can try the demo with sample data at https://fintrack-ledger-ph.vercel.app/about without signing in.
 - Capstone Integrated Management System: inventory, item transfers/borrowing, and returned-item workflows; React, Inertia.js, Laravel, MySQL, Tailwind CSS.
 - Inventory Management System: stock control, categories, alerts, analytics, transactions, and inventory valuation; React, TypeScript, Laravel, MySQL, Tailwind CSS.
 - AIA Philippines SDA Management System: authentication, news/media, member and employee management, branch views, and profile editing.

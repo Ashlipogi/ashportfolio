@@ -18,6 +18,7 @@ export interface ProjectRecord {
 
 export interface SelfLearningWebsite {
   title: string;
+  featured?: boolean;
   portfolioYear: string;
   subtitle: string;
   summary: string;
@@ -106,6 +107,23 @@ export const projectRecords: ProjectRecord[] = [
 ];
 
 export const selfLearningWebsites: SelfLearningWebsite[] = [
+  {
+    title: 'Fintrack',
+    featured: true,
+    portfolioYear: '2026',
+    subtitle: 'Personal Finance & Bill Tracker',
+    summary: 'I built Fintrack to show how much money is left after bills. People can log income and expenses, set monthly budgets, and check upcoming payments on a calendar.',
+    cardHighlights: ['Reschedule one bill without moving the rest', 'Try the demo without signing in'],
+    description: 'Fintrack brings accounts, transactions, budgets, and bill schedules into one dashboard. The public demo shows how paying a sample bill changes the amount left for the month.',
+    highlights: [
+      'Built a ledger for income, expenses, and transfers between accounts',
+      'Added recurring bills with flexible due dates and optional Gmail reminders',
+      'Created a guided walkthrough with fictional transactions',
+    ],
+    image: '/imgs/fintrack.webp',
+    url: 'https://fintrack-ledger-ph.vercel.app/about',
+    technologies: ['Laravel', 'React', 'TypeScript', 'Inertia.js', 'PostgreSQL', 'Tailwind CSS'],
+  },
   {
     title: 'Maryland Tavern Website',
     portfolioYear: '2026',

@@ -5,9 +5,11 @@ import SpotlightCard from './SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { projectRecords, selfLearningWebsites } from '../data/projects';
 const pageSize = 3;
+const websites = selfLearningWebsites.map(site => ({ ...site, category: 'Self Learning' as const }));
 const projects = [
+  ...websites.filter(site => site.featured),
   ...projectRecords,
-  ...selfLearningWebsites.map(site => ({ ...site, category: 'Self Learning' as const })),
+  ...websites.filter(site => !site.featured),
 ];
 const labels = { 'Client Project': 'Client Work', 'Academic Project': 'Academic', 'Self Learning': 'Self Learning' };
 const filters = ['All', ...Object.values(labels)].map(label => ({
