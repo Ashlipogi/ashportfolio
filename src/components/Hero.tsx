@@ -3,135 +3,70 @@ import { Github, Linkedin } from 'lucide-react';
 
 interface HeroProps {
   lightsOn: boolean;
+  onNavigate: (id: string) => void;
 }
 
-const Hero = ({ lightsOn }: HeroProps) => {
-  const [nameText, setNameText] = useState('John Ashley\nVillanueva');
-  const [text, setText] = useState('Web\nDeveloper');
+const names = ['John Ashley\nVillanueva'];
+const titles = ['Web\nDeveloper', 'WordPress\nDeveloper', 'Front-End\nDeveloper', 'YOOtheme Pro\nSpecialist'];
+
+function useTypedHeading(words: string[], active: boolean, firstDelay: number) {
+  const [text, setText] = useState(words[0]);
+
+  useEffect(() => {
+    if (!active) {
+      setText(words[0]);
+      return;
+    }
+
+    let index = 0;
+    let length = words[0].length;
+    let deleting = true;
+    const tick = () => {
+      const word = words[index];
+      length += deleting ? -1 : 1;
+      setText(word.slice(0, length));
+      let delay = deleting ? 75 : 135;
+
+      if (length === 0) {
+        deleting = false;
+        index = (index + 1) % words.length;
+        delay = 450;
+      } else if (length === word.length) {
+        deleting = true;
+        delay = words.length === 1 ? 8000 : 4000;
+      }
+      timer = window.setTimeout(tick, delay);
+    };
+
+    let timer = window.setTimeout(tick, firstDelay);
+    return () => window.clearTimeout(timer);
+  }, [active, firstDelay, words]);
+
+  return text;
+}
+
+const Hero = ({ lightsOn, onNavigate }: HeroProps) => {
   const heroRef = useRef<HTMLElement>(null);
-  const heroInViewRef = useRef(false);
-  const [visible, setVisible] = useState(false);
+  const [animateHeadings, setAnimateHeadings] = useState(false);
+  const nameText = useTypedHeading(names, animateHeadings, 14000);
+  const text = useTypedHeading(titles, animateHeadings, 9500);
 
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    const sync = () => setAnimateHeadings(visible && !motion.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.3 });
 
-useEffect(() => {
-  const names = ["John Ashley\nVillanueva"];
-  let nameIndex = 0;
-  let charIndex = names[0].length;
-  let isDeleting = false;
-  let timer: ReturnType<typeof setTimeout>;
-
-  const typeName = () => {
-    if (!heroInViewRef.current) {
-      timer = setTimeout(typeName, 500);
-      return;
-    }
-
-    const currentName = names[nameIndex];
-    if (isDeleting) {
-      charIndex = Math.max(0, charIndex - 1);
-      setNameText(currentName.slice(0, charIndex));
-    } else {
-      charIndex = Math.min(currentName.length, charIndex + 1);
-      setNameText(currentName.slice(0, charIndex));
-    }
-
-    if (!isDeleting && charIndex === currentName.length) {
-      timer = setTimeout(() => {
-        isDeleting = true;
-        typeName();
-      }, 1000);
-      return;
-    }
-
-    if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      nameIndex = (nameIndex + 1) % names.length;
-      timer = setTimeout(typeName, 500);
-      return;
-    }
-
-    timer = setTimeout(typeName, isDeleting ? 50 : 100);
-  };
-
-  timer = setTimeout(typeName, 6_000);
-
-  return () => clearTimeout(timer);
-}, []);
-
-useEffect(() => {
-const titles = [
-  "Web\nDeveloper",
-  "WordPress\nDeveloper",
-  "Front-End\nDeveloper",
-  "YOOtheme Pro\nSpecialist"
-];
-
-  let titleIndex = 0;
-  let charIndex = titles[0].length;
-  let isDeleting = false;
-  let timer: ReturnType<typeof setTimeout>;
-
-  const type = () => {
-    if (!heroInViewRef.current) {
-      timer = setTimeout(type, 500);
-      return;
-    }
-
-    const currentTitle = titles[titleIndex];
-    if (isDeleting) {
-      charIndex = Math.max(0, charIndex - 1);
-      setText(currentTitle.slice(0, charIndex));
-    } else {
-      charIndex = Math.min(currentTitle.length, charIndex + 1);
-      setText(currentTitle.slice(0, charIndex));
-    }
-
-    if (!isDeleting && charIndex === currentTitle.length) {
-      timer = setTimeout(() => {
-        isDeleting = true;
-        type();
-      }, 1000);
-      return;
-    }
-
-    if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      titleIndex = (titleIndex + 1) % titles.length;
-      timer = setTimeout(type, 500);
-      return;
-    }
-
-    timer = setTimeout(type, isDeleting ? 50 : 100);
-  };
-
-  timer = setTimeout(type, 6_000);
-
-  return () => clearTimeout(timer);
-}, []);
- useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        heroInViewRef.current = entry.isIntersecting;
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.3 }
-    );
-
-    const element = heroRef.current;
-    if (!element) return;
-    observer.observe(element);
-
+    observer.observe(heroRef.current!);
+    motion.addEventListener('change', sync);
     return () => {
-      observer.unobserve(element);
+      observer.disconnect();
+      motion.removeEventListener('change', sync);
     };
   }, []);
-const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId);
-  if (element) {
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    element.scrollIntoView({ behavior: isIOS ? 'auto' : 'smooth' });
-  }
-};
 
   const [specialty, role] = text.split('\n');
   const workLabel = (
@@ -162,7 +97,7 @@ const scrollToSection = (sectionId: string) => {
 
   id="hero"
   ref={heroRef}
-  className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:h-[800px] max-[959px]:min-h-0 max-[640px]:h-[900px] max-[959px]:overflow-hidden"
+  className="hero-section scroll-mt-24 min-h-screen flex items-center justify-center relative max-[959px]:min-h-0 max-[959px]:overflow-hidden"
 >
 
   <div className="site-container relative z-20">
@@ -184,7 +119,7 @@ const scrollToSection = (sectionId: string) => {
         <div className="hidden min-[960px]:block">
           {/* Left Side Content */}
   <div className="absolute left-[var(--site-gutter)] bottom-[9%] z-20 max-w-md">
-            <div className={`hero-content text-left space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : '-translate-x-4'}`}>
+            <div className="hero-content text-left space-y-3">
 
               {workLabel}
               
@@ -204,7 +139,7 @@ const scrollToSection = (sectionId: string) => {
 
           {/* Right Side Content */}
           <div className="absolute right-[var(--site-gutter)] bottom-[9%] z-20 w-full max-w-sm">
-            <div className={`hero-content text-right space-y-3 transition-transform duration-700 ${visible ? 'translate-x-0' : 'translate-x-4'}`}>
+            <div className="hero-content text-right space-y-3">
 
               <div className="space-y-1">
                 {roleHeading}
@@ -217,7 +152,7 @@ const scrollToSection = (sectionId: string) => {
               
               <div className="flex justify-end gap-3">
                 <button 
-                  onClick={() => scrollToSection('projects')}
+                  onClick={() => onNavigate('projects')}
                   className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20"
                 >
                   View My Work
@@ -258,7 +193,7 @@ const scrollToSection = (sectionId: string) => {
         </div>
 
         {/* Mobile Layout */}
-        <div className="hero-content relative z-10 isolate min-[960px]:hidden min-h-[760px] max-[640px]:min-h-[900px] flex flex-col items-center justify-end text-center space-y-3 pb-12 pt-28">
+        <div className="hero-content relative z-10 isolate min-[960px]:hidden h-full flex flex-col items-center justify-end text-center space-y-3 pb-8">
           {/* Status Badge */}
           {workLabel}
           
@@ -281,17 +216,17 @@ const scrollToSection = (sectionId: string) => {
           </div>
           
           {/* Action Buttons */}
-          <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full max-[640px]:flex-col">
+          <div className="relative z-10 flex justify-center gap-3 max-[640px]:w-full">
             <button 
-              onClick={() => scrollToSection('projects')}
-              className="site-button site-button-primary h-12 px-6 shadow-lg shadow-black/20 max-[640px]:w-full"
+              onClick={() => onNavigate('projects')}
+              className="site-button site-button-primary h-11 px-3 shadow-lg shadow-black/20 max-[640px]:flex-1"
             >
               View My Work
             </button>
             <a
               href="/Villanueva, John Ashley D. CV2.pdf"
               download
-              className="site-button site-button-secondary h-12 px-6 max-[640px]:w-full"
+              className="site-button site-button-secondary h-11 px-3 max-[640px]:flex-1"
             >
               Download CV
             </a>

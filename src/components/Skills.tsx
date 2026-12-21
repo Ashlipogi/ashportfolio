@@ -117,7 +117,7 @@ const Skills = ({ lightsOn }: SkillsProps) => {
     <section
       ref={skillsRef}
       className={`content-section scroll-mt-24 transition-opacity duration-700 ${
-        visible ? 'animate-fade-in' : 'animate-fade-out'
+        visible ? 'animate-fade-in' : 'opacity-0'
       }`}
     >
       <div className="site-container">

@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
 interface NavigationProps {
+  onNavigate: (id: string) => void;
   activeSection: string;
   lightsOn: boolean;
   onToggleLights: () => void;
 }
 
-const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps) => {
+const Navigation = ({ activeSection, lightsOn, onToggleLights, onNavigate }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
@@ -22,11 +23,7 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
   ];
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      element.scrollIntoView({ behavior, block: 'start' });
-    }
+    onNavigate(sectionId);
     setIsOpen(false);
   };
 
@@ -84,23 +81,18 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${backgroundClass}`}
     >
       <div className="site-container">
-        <div className="flex items-center justify-between h-[87px] min-[960px]:grid min-[960px]:grid-cols-[1fr_auto_1fr]">
-          {/* Logo */}
-
-<button className="justify-self-start" type="button" onClick={() => scrollToSection('hero')} aria-label="AshDev home">
-  <img
-    src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
-    alt="AshDev logo"
-    width="980"
-    height="626"
-    loading="eager"
-    fetchPriority="high"
-    className="h-20 w-auto"
-  />
-</button>
-
-
-
+        <div className="nav-row flex items-center justify-between h-[87px] min-[960px]:grid min-[960px]:grid-cols-[1fr_auto_1fr]">
+          <button className="justify-self-start" type="button" onClick={() => scrollToSection('hero')} aria-label="AshDev home">
+            <img
+              src={lightsOn ? "/imgs/Logo-Black.svg" : "/imgs/Logo-White.svg"}
+              alt="AshDev logo"
+              width="980"
+              height="626"
+              loading="eager"
+              fetchPriority="high"
+              className="nav-logo h-20 w-auto"
+            />
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-1 min-[960px]:flex min-[1100px]:gap-3 min-[1200px]:gap-5">
@@ -155,10 +147,11 @@ const Navigation = ({ activeSection, lightsOn, onToggleLights }: NavigationProps
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div id="mobile-navigation" className="min-[960px]:hidden py-4 space-y-2">
-            {navItems.map((item) => (
+          <div id="mobile-navigation" className="min-[960px]:hidden max-h-[calc(100dvh-88px)] overflow-y-auto py-4 space-y-2">
+            {navItems.map((item, index) => (
               <button
                 key={item.id}
+                style={{ animationDelay: `${index * 75}ms` }}
                 onClick={() => scrollToSection(item.id)}
                 aria-current={activeSection === item.id ? 'location' : undefined}
                 data-active={activeSection === item.id}

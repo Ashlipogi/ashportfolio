@@ -3,6 +3,8 @@ import AnimatedBackground from '../components/AnimatedBackground';
 import DeferredRegion from '../components/DeferredRegion';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
+import PortfolioIntro from '../components/PortfolioIntro';
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 
 const About = lazy(() => import('../components/About'));
 const Skills = lazy(() => import('../components/Skills'));
@@ -20,7 +22,8 @@ const MemoizedSelectedProjects = memo(SelectedProjects);
 const NAV_SECTION_ACTIVATION_OFFSET = 120;
 const NAV_SECTION_IDS = ['hero', 'about', 'skills', 'experience', 'projects', 'contact'];
 
-const Index = () => {
+const Index = ({ onIntroFinish }: { onIntroFinish?: () => void }) => {
+  const navigate = useSectionNavigation();
   const [activeSection, setActiveSection] = useState('hero');
   const activeSectionRef = useRef(activeSection);
   const [systemPrefersDark, setSystemPrefersDark] = useState(
@@ -56,23 +59,8 @@ const Index = () => {
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section instanceof HTMLElement);
 
-    // Keep a shared link aligned while lazy sections above it replace their placeholders.
     const anchor = sections.find(section => section.id === window.location.hash.slice(1));
-    let layoutObserver: ResizeObserver | undefined;
-    if (anchor) {
-      const align = () => anchor.scrollIntoView({ block: 'start' });
-      align();
-      let anchorScroll = window.scrollY;
-      layoutObserver = new ResizeObserver(() => {
-        if (window.scrollY !== anchorScroll) {
-          layoutObserver.disconnect();
-          return;
-        }
-        align();
-        anchorScroll = window.scrollY;
-      });
-      sections.slice(0, sections.indexOf(anchor)).forEach(section => layoutObserver.observe(section));
-    }
+    if (anchor) navigate(anchor.id, true);
 
     const observer = new IntersectionObserver((entries) => {
       const visibleSections = entries.filter((entry) => entry.isIntersecting);
@@ -96,15 +84,13 @@ const Index = () => {
     });
 
     sections.forEach((section) => observer.observe(section));
-    return () => {
-      observer.disconnect();
-      layoutObserver?.disconnect();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [navigate]);
 
   return (
     <div className={`relative min-h-screen text-white ${lightsOn ? 'light-theme' : ''}`}>
       <AnimatedBackground />
+      {onIntroFinish && <PortfolioIntro lightsOn={lightsOn} onFinish={onIntroFinish} />}
       {/* <CustomCursor activeSection={activeSection} /> */}
       <a
         href="#main-content"
@@ -113,12 +99,13 @@ const Index = () => {
         Skip to main content
       </a>
       <Navigation
+        onNavigate={navigate}
         activeSection={activeSection}
         lightsOn={lightsOn}
         onToggleLights={() => setLightsOverride(!lightsOn)}
       />
       <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
-        <MemoizedHero lightsOn={lightsOn} />
+        <MemoizedHero lightsOn={lightsOn} onNavigate={navigate} />
         <DeferredRegion id="about" minHeight="100vh">
           <MemoizedAbout />
         </DeferredRegion>

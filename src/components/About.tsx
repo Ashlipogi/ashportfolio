@@ -133,7 +133,7 @@ const About = () => {
     <section 
       ref={aboutRef}
       className={`content-section min-h-screen scroll-mt-24 transition-opacity duration-700 ${
-        visible ? 'animate-fade-in' : 'animate-fade-out'
+        visible ? 'animate-fade-in' : 'opacity-0'
       }`}
     >
       <div className="site-container">

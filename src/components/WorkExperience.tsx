@@ -108,7 +108,7 @@ const WorkExperience = () => {
     <section
       ref={sectionRef}
       aria-labelledby="work-experience-heading"
-      className={`content-section work-experience-section transition-all duration-700 ease-out ${isVisible ? 'is-visible' : ''}`}
+      className={`content-section work-experience-section section-reveal ease-out ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="site-container">
         <header className="scroll-items mb-10 text-center md:mb-12">

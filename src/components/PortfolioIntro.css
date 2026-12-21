@@ -1,0 +1,168 @@
+html:has(.portfolio-intro[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.portfolio-intro {
+  --paper: #08090b;
+  --sky: #17232f;
+  --sand: #2b2621;
+  --intro-width: clamp(155px, min(20vw, 31svh), 280px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #f9f9f8;
+  border: none;
+  font: 600 11px/1.4 'Space Grotesk', sans-serif;
+}
+
+.light-theme .portfolio-intro {
+  --paper: #f3f5f8;
+  --sky: #d1deee;
+  --sand: #e8ded4;
+  color: #0b1019;
+}
+
+.portfolio-intro[open] {
+  display: grid;
+  place-items: center;
+}
+
+.portfolio-intro::backdrop {
+  background: transparent;
+}
+
+.intro-surface, .intro-surface::before, .intro-guides {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-surface {
+  background:
+    radial-gradient(ellipse 49% 80% at 2% 72%, var(--sky), transparent),
+    radial-gradient(ellipse 50% 81% at 102% 32%, var(--sand), transparent),
+    var(--paper);
+  transition: opacity 1.06s ease-in-out 120ms;
+}
+
+.intro-surface::before {
+  content: '';
+  background: radial-gradient(currentColor 0.72px, transparent 1px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse, transparent 10%, black);
+  opacity: .14;
+}
+
+.intro-logo {
+  position: relative;
+  width: var(--intro-width);
+  height: auto;
+  animation: ash-focus 720ms ease-out;
+}
+
+@keyframes ash-focus {
+  from { opacity: .2; filter: blur(5px); scale: .91; }
+}
+
+.intro-guides {
+  display: grid;
+  place-items: center;
+  animation: ash-focus 720ms ease-out;
+  transition: opacity 430ms ease-out;
+}
+
+.intro-corners {
+  position: relative;
+  width: clamp(245px, min(31vw, 48svh), 410px);
+  height: clamp(168px, min(25vw, 38svh), 325px);
+}
+
+.intro-corners i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: .62;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+.intro-corners i:nth-child(even) { right: 0; }
+.intro-corners i:nth-child(n+3) { bottom: 0; }
+
+.intro-meter, .portfolio-intro button {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+
+.intro-meter {
+  top: calc(50% + min(31svh, clamp(120px, min(16vw, 25svh), 214px)));
+  width: min(76vw, 360px);
+  gap: clamp(12px, 3vw, 19px);
+}
+
+.intro-track {
+  flex: 1;
+  height: 2px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.intro-track span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  box-shadow: 0 0 15px color-mix(in srgb, currentColor 50%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.intro-count {
+  width: 4.1em;
+  text-align: right;
+  font: 700 14px Orbitron, sans-serif;
+  letter-spacing: .035em;
+}
+
+.portfolio-intro button {
+  right: max(3vw, env(safe-area-inset-right));
+  bottom: max(2svh, env(safe-area-inset-bottom));
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 11px;
+  letter-spacing: .13em;
+  transition: opacity 430ms ease-out;
+}
+
+.portfolio-intro button:focus-visible {
+  outline: 2px solid currentColor;
+  border-radius: 6px;
+}
+
+.portfolio-intro.is-departing :is(.intro-surface, .intro-guides, button) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-wordmark {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-navigation button {
+    animation: menu-drop .65s cubic-bezier(.22,.68,.26,1) backwards;
+  }
+}
+
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-14px); }
+}

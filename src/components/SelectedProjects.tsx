@@ -469,7 +469,7 @@ const SelectedProjects = () => {
   return (
     <>
       <section aria-labelledby="selected-projects-heading" ref={projectsRef}
-        className={`content-section transition-all duration-700 ease-in-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        className={`content-section section-reveal ease-in-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <div className="site-container">
           <div className="scroll-items mb-7 text-center">
             <p className="striped-label mb-3 justify-center text-gray-300">Projects</p>
