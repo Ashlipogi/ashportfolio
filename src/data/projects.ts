@@ -125,12 +125,12 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
     technologies: ['Laravel', 'React', 'TypeScript', 'Inertia.js', 'PostgreSQL', 'Tailwind CSS'],
   },
   {
-    title: 'Maryland Tavern Website',
+    title: 'Lorem Ipsum Tavern',
     portfolioYear: '2026',
     subtitle: 'Figma-to-Code • Responsive Astro Site',
     summary: 'I turned a Figma design into a five-page Astro website where visitors can browse the menu, check upcoming events, and find activities for kids.',
     cardHighlights: ['Created menu and events pages', 'Adapted navigation for mobile screens'],
-    description: 'Translated a Figma design into a responsive, multi-page Astro website for Maryland Tavern, carrying the visual layouts into reusable site components.',
+    description: 'Translated a Figma design into a responsive, multi-page Astro website for Lorem Ipsum Tavern, carrying the visual layouts into reusable site components.',
     highlights: [
       'Built pages for Home, Menu, What’s On, Kids Corner, and Contact',
       'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
@@ -141,10 +141,10 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
     technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
   },
   {
-    title: 'Salt & Sand Website',
+    title: 'Lorem Ipsum Property Care',
     portfolioYear: '2026',
     subtitle: 'Figma-to-Code • Responsive Astro Site',
-    summary: 'I built a website for Salt & Sand that pairs property care services with photos of the work and gives visitors a contact form for inquiries.',
+    summary: 'I built a website for Lorem Ipsum Property Care that pairs each service with photos of the work and gives visitors a contact form for inquiries.',
     cardHighlights: ['Optimized photos for each screen size', 'Built a testimonial carousel'],
     description: 'Built a five-page property care website from a Figma design, with responsive photo layouts, service listings, and a contact form.',
     highlights: [

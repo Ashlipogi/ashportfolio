@@ -24,7 +24,8 @@ PROJECTS
 - Capstone Integrated Management System: inventory, item transfers/borrowing, and returned-item workflows; React, Inertia.js, Laravel, MySQL, Tailwind CSS.
 - Inventory Management System: stock control, categories, alerts, analytics, transactions, and inventory valuation; React, TypeScript, Laravel, MySQL, Tailwind CSS.
 - AIA Philippines SDA Management System: authentication, news/media, member and employee management, branch views, and profile editing.
-- Maryland website built with Astro; ASH STORE e-commerce learning project; StockBox inventory application built with React Native.
+- Lorem Ipsum Tavern and Lorem Ipsum Property Care are responsive practice websites built with Astro from Figma designs.
+- ASH STORE is an e-commerce learning project. StockBox is an inventory application built with React Native.
 
 CERTIFICATIONS
 - Cisco Networking Academy: HTML Essentials, CSS Essentials, JavaScript Essentials 1, and JavaScript Essentials 2 (July 2025).
