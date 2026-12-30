@@ -136,8 +136,8 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
       'Adapted navigation, imagery, and layouts for mobile, tablet, and desktop',
       'Structured the site with reusable Astro layouts and page components',
     ],
-    image: '/imgs/maryland-astro-practice.webp',
-    url: 'https://maryland-astro-practice.vercel.app/',
+    image: '/imgs/lorem-ipsum-tavern.webp',
+    url: 'https://lorem-ipsum-tavern.vercel.app/',
     technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
   },
   {
@@ -152,8 +152,8 @@ export const selfLearningWebsites: SelfLearningWebsite[] = [
       'Optimized photos for different screen sizes with Astro’s image tools',
       'Built an animated mobile menu and a testimonial carousel',
     ],
-    image: '/imgs/salt-and-sand.webp',
-    url: 'https://salt-and-salt-astro-practice.vercel.app/',
+    image: '/imgs/lorem-ipsum-property-care.webp',
+    url: 'https://lorem-ipsum-property-care.vercel.app/',
     technologies: ['Astro', 'Figma-to-Code', 'Responsive Design'],
   },
   {
